@@ -7,6 +7,14 @@ pixel-art v2.0.0 (MIT: downscale NEAREST → Floyd-Steinberg no grid),
 
 Ferramenta: `prepare_sms_pixel_art.py`.
 
+Para cutscenes e gráficos concebidos diretamente em cel shading, use o
+[fluxo de cores chapadas e camadas](../workflows/artwork-to-rom-lifecycle.md#cutscenes-e-grafismos-em-cores-chapadas).
+Fixe as tintas físicas e os papéis de cada material antes da autoria.
+Conserve os índices no recorte e no empacotamento. Nessa rota, faces de
+cel shading exigem tintas absolutas, borda dura e camadas independentes.
+Use `audit_art_review_checklist.py --require-cel-cutscene` no checkpoint
+de promoção. A conversão geral de conceitos continua abaixo.
+
 ## O que entra
 
 - Foto ou PNG truecolor em `rascunho/` (sha256 no manifesto).

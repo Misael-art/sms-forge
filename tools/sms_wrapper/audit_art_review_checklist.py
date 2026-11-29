@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require complete, hash-bound human review axes for character art.
+"""Require complete, hash-bound human review axes for SMS art.
 
 This gate validates that a reviewer inspected every declared art axis and that
 the candidate cannot be promoted while any axis is failed/pending or owner
@@ -8,6 +8,7 @@ approval is absent. It does not infer artistic correctness from pixels.
 Usage:
   audit_art_review_checklist.py --manifest <checklist.json> --project-root <dir>
   audit_art_review_checklist.py --manifest <checklist.json> --verify-hashes
+  audit_art_review_checklist.py --manifest <checklist.json> --require-cel-cutscene
   audit_art_review_checklist.py --self-check
 
 Exit: 0 passed | 1 invalid/failed | 2 review pending | 3 usage error
@@ -55,6 +56,12 @@ CONCEPT_SHEET_REQUIRED_AXES = {
     "pose_anatomy_and_joint_continuity",
     "visual_cohesion_and_distinction",
 }
+CEL_CUTSCENE_KIND = "sms_cel_cutscene"
+CEL_CUTSCENE_AXES = {
+    "palette_before_art", "material_shadow_flow_coherence",
+    "semantic_palette_role_confinement", "pixel_clusters",
+    "native_size_readability", "layered_motion",
+}
 
 
 def _is_sha(value):
@@ -85,6 +92,119 @@ def _verify_ref(reference, label, root, verify_hashes, problems):
             problems.append(f"{label}: file missing: {path}")
         elif _is_sha(expected) and _file_sha(full) != expected:
             problems.append(f"{label}: sha256 mismatch: {path}")
+
+
+def _audit_cel_cutscene(proof, asset, root, problems):
+    """Check palette, sampled flat planes and exact registered alpha composite."""
+    from PIL import Image
+
+    def read_png(ref, label):
+        _verify_ref(ref, label, root, True, problems)
+        with Image.open(os.path.join(root, ref["path"])) as png:
+            if png.format != "PNG":
+                raise ValueError(f"{label}: PNG required")
+            return png.convert("RGBA")
+
+    def color(code):
+        if type(code) is not int or not 0 <= code <= 63:
+            raise ValueError("CRAM color must be an integer from 0 to 63")
+        return tuple(85 * ((code >> shift) & 3) for shift in (0, 2, 4)) + (255,)
+
+    def palette(codes, limit):
+        if not isinstance(codes, list) or not 1 <= len(codes) <= limit:
+            raise ValueError(f"palette requires 1–{limit} opaque CRAM entries")
+        entries = set(map(color, codes))
+        if len(entries) != len(codes):
+            raise ValueError("duplicate CRAM entries")
+        return entries
+
+    def check_pixels(image, allowed, *, transparent=False):
+        read_pixels = getattr(image, "get_flattened_data", image.getdata)
+        pixels = set(read_pixels())
+        opaque = {pixel for pixel in pixels if pixel[3] == 255}
+        if not opaque or opaque - allowed or any(p[3] not in (0, 255) for p in pixels):
+            raise ValueError("empty layer, non-binary alpha or pixel outside planned CRAM")
+        if transparent != any(p[3] == 0 for p in pixels):
+            raise ValueError("background must be opaque and foreground must have transparency")
+        return len(opaque)
+
+    def crop(image, box):
+        x0, y0, x1, y1 = box
+        if (any(type(n) is not int for n in box) or
+                not (0 <= x0 < x1 <= image.width and 0 <= y0 < y1 <= image.height)):
+            raise ValueError("sample box outside image")
+        return image.crop(box)
+
+    def singletons(image):
+        width, height = image.size
+        values = image.load()
+        return sum(
+            all(values[x, y] != values[nx, ny]
+                for ny in range(max(y - 1, 0), min(y + 2, height))
+                for nx in range(max(x - 1, 0), min(x + 2, width))
+                if (nx, ny) != (x, y))
+            for y in range(height) for x in range(width)
+        )
+
+    try:
+        for name in ("authorship_plan", "motion_plan"):
+            _verify_ref(proof[name], f"cutscene_cel.{name}", root, True, problems)
+        p0 = palette(proof["p0"], 16)
+        p1 = palette(proof["p1_opaque"], 15)
+        layers = {"background": read_png(proof["background"], "cutscene_cel.background")}
+        counts = {"background": check_pixels(layers["background"], p0 | p1)}
+        composed = layers["background"].copy()
+        foreground = proof["foreground"]
+        if not isinstance(foreground, list) or not foreground:
+            raise ValueError("separate foreground PNGs required")
+        for layer in foreground:
+            name = layer["id"]
+            if not isinstance(name, str) or not name.strip() or name in layers:
+                raise ValueError("foreground requires unique layer IDs")
+            image = read_png(layer, f"cutscene_cel.{name}")
+            x, y = layer["origin"]
+            if (type(x) is not int or type(y) is not int or not
+                    (0 <= x <= composed.width - image.width and 0 <= y <= composed.height - image.height)):
+                raise ValueError(f"{name}: unregistered layer outside composition")
+            plane = layer["plane"]
+            if plane not in ("background", "sprite"):
+                raise ValueError(f"{name}: plane must be background or sprite")
+            counts[name] = check_pixels(image, p1 if plane == "sprite" else p0 | p1,
+                                         transparent=True)
+            layers[name] = image
+            composed.alpha_composite(image, (x, y))
+        candidate = read_png(asset, "cutscene_cel.composition")
+        if (candidate.size, candidate.tobytes()) != (composed.size, composed.tobytes()):
+            raise ValueError("candidate differs from the registered PNG composition")
+
+        sampled = set()
+        for sample in proof["flat_samples"]:
+            name = sample["layer"]
+            if not isinstance(sample["material"], str) or not sample["material"].strip():
+                raise ValueError("flat sample requires a material name")
+            patch = crop(layers[name], sample["box"])
+            if patch.getcolors(1) != [(patch.width * patch.height, color(sample["cram"]))]:
+                raise ValueError(f"{name}: shade sample is not a solid planned color")
+            sampled.add(name)
+        if sampled != layers.keys():
+            raise ValueError("flat material samples required on every layer")
+
+        mode = proof["mode"]
+        if mode not in ("new_art", "grain_correction"):
+            raise ValueError("mode must be new_art or grain_correction")
+        result = {"opaque_colors_by_layer": counts, "flat_samples": len(proof["flat_samples"])}
+        if mode == "grain_correction":
+            comparison = proof["comparison"]
+            before = read_png(comparison["before"], "cutscene_cel.comparison.before")
+            if before.size != candidate.size:
+                raise ValueError("grain comparison requires aligned, equal-size before and after")
+            box = comparison["box"]
+            result["isolated_pixels"] = {"before": singletons(crop(before, box)),
+                                         "after": singletons(crop(candidate, box))}
+        return result
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        problems.append(f"cutscene_cel: {exc}")
+        return None
 
 
 def _audit_edit_boundary(boundary, root, problems):
@@ -317,8 +437,9 @@ def audit_temporal(manifest, project_root=".", verify_hashes=False):
             "claim_ceiling": "declared_observation_scope_and_custody_only; not perception_authentication_or_artistic_quality"}
 
 
-def audit(manifest, project_root=".", verify_hashes=False):
-    if isinstance(manifest, dict) and manifest.get("schema") == TEMPORAL_SCHEMA:
+def audit(manifest, project_root=".", verify_hashes=False, *, require_cel_cutscene=False):
+    if (not require_cel_cutscene and isinstance(manifest, dict) and
+            manifest.get("schema") == TEMPORAL_SCHEMA):
         return audit_temporal(manifest, project_root, True)
     problems, failures, pending = [], [], []
     if not isinstance(manifest, dict):
@@ -327,6 +448,11 @@ def audit(manifest, project_root=".", verify_hashes=False):
         problems.append(f"schema must be {SCHEMA}")
 
     asset = manifest.get("asset")
+    asset_kind = asset.get("kind") if isinstance(asset, dict) else None
+    is_cutscene = asset_kind == CEL_CUTSCENE_KIND
+    if require_cel_cutscene and not is_cutscene:
+        problems.append(f"asset.kind must be {CEL_CUTSCENE_KIND} for cutscene curation")
+    verify_hashes = verify_hashes or is_cutscene
     _verify_ref(asset, "asset", project_root, verify_hashes, problems)
     if isinstance(asset, dict) and not asset.get("kind"):
         problems.append("asset: kind missing")
@@ -346,13 +472,19 @@ def audit(manifest, project_root=".", verify_hashes=False):
         required_axes = []
     if len(set(required_axes)) != len(required_axes):
         problems.append("required_axes contains duplicates")
-    asset_kind = asset.get("kind") if isinstance(asset, dict) else None
+    cutscene_result = None
     if asset_kind in PIXEL_SPRITE_KINDS:
         missing_pixel_axes = sorted(PIXEL_SPRITE_REQUIRED_AXES - set(required_axes))
         if missing_pixel_axes:
             problems.append(
                 "pixel sprite review requires explicit micro-axes: "
                 + ", ".join(missing_pixel_axes))
+    elif is_cutscene:
+        missing_cel_axes = sorted(CEL_CUTSCENE_AXES - set(required_axes))
+        if missing_cel_axes:
+            problems.append("cutscene review requires explicit axes: " + ", ".join(missing_cel_axes))
+        cutscene_result = _audit_cel_cutscene(manifest.get("cutscene_cel"), asset,
+                                             project_root, problems)
     elif asset_kind == "character_concept_model_sheet":
         missing_concept_axes = sorted(CONCEPT_SHEET_REQUIRED_AXES - set(required_axes))
         if missing_concept_axes:
@@ -426,6 +558,8 @@ def audit(manifest, project_root=".", verify_hashes=False):
                 problems.append(f"{char_id}.{axis}: reviewer note required")
             if status == "not_applicable" and asset_kind == "character_concept_model_sheet" and axis == "document_and_layout":
                 problems.append(f"{char_id}.{axis}: concept sheet layout cannot be exempted")
+            if status == "not_applicable" and is_cutscene and axis in CEL_CUTSCENE_AXES:
+                problems.append(f"{char_id}.{axis}: required cutscene axis cannot be exempted")
             if status == "not_applicable" and not row.get("reason"):
                 problems.append(f"{char_id}.{axis}: not_applicable requires reason")
             if status == "fail":
@@ -509,7 +643,7 @@ def audit(manifest, project_root=".", verify_hashes=False):
     else:
         status, exit_code = "pass", 0
 
-    return {
+    report = {
         "schema": "sms_art_review_checklist_report_v1",
         "status": status,
         "exit_code": exit_code,
@@ -521,21 +655,27 @@ def audit(manifest, project_root=".", verify_hashes=False):
         "problems": problems,
         "claim_ceiling": "checklist_completeness_only; artistic_truth_requires_human_review",
     }
+    if cutscene_result is not None:
+        report["cutscene_cel"] = cutscene_result
+        report["claim_ceiling"] = "verified_palette_samples_and_composition; artistic_truth_requires_human_review"
+    return report
 
 
 def _self_check():
-    # The same CLI owns both static checklists and temporal observation scope.
+    from pathlib import Path
+    from tests.test_art_cel_cutscene import test_cel_cutscene_promotion
     from tests.test_art_temporal_review import (
         temporal_fixture, check_temporal_cases,
         test_report_contents_cannot_contradict_declared_observation,
         test_indexed_edit_boundary_preserves_non_roi_pixels_and_palette,
         test_owner_closure_preserves_perception_pending_and_checks_real_decision)
     with tempfile.TemporaryDirectory(prefix="sms_temporal_") as temporal_root:
-        from pathlib import Path
         check_temporal_cases(temporal_fixture(Path(temporal_root)), temporal_root)
         test_report_contents_cannot_contradict_declared_observation(Path(temporal_root))
         test_indexed_edit_boundary_preserves_non_roi_pixels_and_palette(Path(temporal_root))
         test_owner_closure_preserves_perception_pending_and_checks_real_decision(Path(temporal_root))
+    with tempfile.TemporaryDirectory(prefix="sms_cel_cutscene_") as cel_root:
+        test_cel_cutscene_promotion(Path(cel_root))
     axes = sorted(PIXEL_SPRITE_REQUIRED_AXES) + ["hands", "equipment"]
     characters = ["alpha", "beta"]
     with tempfile.TemporaryDirectory(prefix="sms_art_review_") as root:
@@ -658,7 +798,7 @@ def _self_check():
 
     print("[SELF-CHECK OK] audit_art_review_checklist "
           "(eixos conceituais, fluxo sombra/material obrigatório, cobertura, "
-          "revisão independente, fail/pending e hashes)")
+          "composição cel, revisão independente, fail/pending e hashes)")
     return 0
 
 
@@ -669,6 +809,8 @@ def main():
                         help="root for relative artifact/reference paths")
     parser.add_argument("--verify-hashes", action="store_true",
                         help="verify candidate, evidence and source-reference SHA-256")
+    parser.add_argument("--require-cel-cutscene", action="store_true",
+                        help="require the measured cel cutscene profile for promotion")
     parser.add_argument("--json", help="optional output report path")
     parser.add_argument("--self-check", action="store_true")
     args = parser.parse_args()
@@ -683,7 +825,8 @@ def main():
     except (OSError, json.JSONDecodeError) as exc:
         print(f"[FAIL] cannot load manifest: {exc}", file=sys.stderr)
         return 1
-    report = audit(manifest, args.project_root, args.verify_hashes)
+    report = audit(manifest, args.project_root, args.verify_hashes,
+                   require_cel_cutscene=args.require_cel_cutscene)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as stream:
             json.dump(report, stream, indent=2, ensure_ascii=False)

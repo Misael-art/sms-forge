@@ -528,6 +528,19 @@ def main():
     results.append(run([art_gate, "--manifest", art_unknown,
                         "--project-root", art_unknown_root, "--verify-hashes"],
                        1, "gate artístico reprova tipo pixel_sprite desconhecido"))
+    from tests.test_art_cel_cutscene import cel_cutscene_fixture
+
+    cel_root = Path(tmp) / "cel_cutscene"
+    cel_root.mkdir()
+    cel_manifest = cel_cutscene_fixture(cel_root)
+    cel_path = cel_root / "review.json"
+    cel_path.write_text(json.dumps(cel_manifest))
+    cel_args = [art_gate, "--manifest", str(cel_path),
+                "--project-root", str(cel_root), "--require-cel-cutscene"]
+    results.append(run(cel_args, 0, "cutscene: camadas e paleta conferem"))
+    cel_manifest["cutscene_cel"]["foreground"].clear()
+    cel_path.write_text(json.dumps(cel_manifest))
+    results.append(run(cel_args, 1, "cutscene: composição sem camadas reprova"))
 
     print("== Fase 4: bootstrap materializa a hierarquia de verdade ==")
     # O contrato do new_project.sh: projeto novo nasce com os niveis 1-7 do

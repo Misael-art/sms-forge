@@ -1,0 +1,158 @@
+{
+  "curation_id": "2026-11-29_l124_cutscenes_cel_sms",
+  "date": "2026-11-29",
+  "title": "Paleta definida na autoria e montagem por camadas em cutscenes cel",
+  "kind": "application_of_existing_lesson",
+  "authorization": "O proprietário pediu que a premissa da Cena 02 fosse obrigatória na curadoria futura e dominada pelo agente construtor.",
+  "lessons": [],
+  "applied_lesson_ids": [
+    "L124"
+  ],
+  "rule_section": "SMS_GLOBAL §114",
+  "scope": "Autoria e promoção de cutscenes Master System com direção cel",
+  "entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+    "tools/sms_wrapper/.agent/workflows/art-review.md",
+    "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
+    "tools/sms_wrapper/.agent/workflows/curation-learning.md"
+  ],
+  "tool_that_measures": [
+    "tools/sms_wrapper/audit_art_review_checklist.py --require-cel-cutscene",
+    "tools/sms_wrapper/audit_visual_delivery.py"
+  ],
+  "requirements": [
+    "Autorizar a paleta CRAM de sombra, base e luz por material antes da pintura.",
+    "Conservar corredor, modelo e paleta entre planos contíguos. Usar cores absolutas em faces chapadas.",
+    "Entregar cenário e atores separados. Usar background para massas e sprites para partes independentes. Provar a atuação numa cena antes de replicar.",
+    "Comparar pixels isolados no mesmo recorte na correção de granulação. Vínculo de hashes, composição e amostras não substituem a revisão artística."
+  ],
+  "evidence": {
+    "historical_color_conversion": {
+      "path": "SMS_projects/master_of_fighters/out/diagnostics/alis_fera_cor/conversao.json",
+      "isolated_pixels_8_connected": {
+        "before": 1053,
+        "after": 510
+      },
+      "patterns": {
+        "before": 402,
+        "after": 390
+      },
+      "scope": "Correção intermediária. O controle da segunda janela de FPS reprovou o piso de 58."
+    },
+    "final_planes": {
+      "source": {
+        "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/proveniencia.json",
+        "sha256": "cca7d1a4ffef8d6b516567c8d6fa35ff72d8c6677c5d40b75e9a77e3f6633183"
+      },
+      "export": {
+        "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/exportacao.json",
+        "sha256": "0f30603062b29e567f00a79ca189fddf8333319b0013c6f44691fe69fd62be1f"
+      },
+      "composition": {
+        "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/cena.png",
+        "sha256": "a459febcaf296a4722353ec9002dd23bc21eb76f8bbb4c7b36b063d9f727307f",
+        "kind": "sms_cel_cutscene"
+      },
+      "static_calibration_input": {
+        "mode": "new_art",
+        "authorship_plan": {
+          "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/proveniencia.json",
+          "sha256": "cca7d1a4ffef8d6b516567c8d6fa35ff72d8c6677c5d40b75e9a77e3f6633183"
+        },
+        "motion_plan": {
+          "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/idle-contract.json",
+          "sha256": "e420ca2d4771b2f7db30c96f7667e493b36173f07580e830ffe6f5719a2a97d6"
+        },
+        "p0": [
+          0,
+          1,
+          5,
+          6,
+          9,
+          10,
+          11,
+          16,
+          17,
+          20,
+          21,
+          27,
+          31,
+          47
+        ],
+        "p1_opaque": [
+          20,
+          27,
+          31,
+          47,
+          63
+        ],
+        "background": {
+          "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/fundo.png",
+          "sha256": "878120f402dd60756dd0da21e382041c46325adc24e097b44ca59b027d2d9eb2"
+        },
+        "foreground": [
+          {
+            "path": "SMS_projects/master_of_fighters/data/source_art/scenes/alis_prologue/fera_cel_shading/inimigo.png",
+            "sha256": "097b876e8be7a31fc4e4be27db1bb8058c3bd07bc65367a299ba40db15f3c7f7",
+            "id": "fera",
+            "origin": [
+              43,
+              6
+            ],
+            "plane": "background"
+          }
+        ],
+        "flat_samples": [
+          {
+            "layer": "background",
+            "material": "teto em sombra",
+            "box": [
+              99,
+              2,
+              130,
+              7
+            ],
+            "cram": 16
+          },
+          {
+            "layer": "fera",
+            "material": "pele verde-petróleo",
+            "box": [
+              83,
+              44,
+              88,
+              47
+            ],
+            "cram": 20
+          }
+        ]
+      },
+      "static_calibration": {
+        "opaque_colors_by_layer": {
+          "background": 9,
+          "fera": 13
+        },
+        "flat_samples": 2
+      },
+      "static_composition_colors": 14,
+      "historical_roof_samples": {
+        "planes": 11,
+        "pixels": 543
+      },
+      "negative_control": [
+        "cutscene_cel: background: shade sample is not a solid planned color"
+      ],
+      "promotion": "pending",
+      "scope": "Reprodução técnica nos PNGs do acervo local. A aprovação histórica do experimento visual não preenche um checklist novo nem certifica o idle na ROM recente."
+    },
+    "runtime_idle_decode": {
+      "path": "SMS_projects/master_of_fighters/out/diagnostics/alis_fera_idle/decoded-proof.json",
+      "sha256": "689a3d90285226b25c7fc4364957d6bfdfeefef39e1a231bcb8c9a783cce3df1"
+    }
+  },
+  "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "ampliação da aplicação de L124 ao método de cutscenes"
+  }
+}

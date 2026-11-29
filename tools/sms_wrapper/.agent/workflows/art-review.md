@@ -211,6 +211,47 @@ Inspect every character individually, then the full roster board:
   conformance, animation semantics, integration, and emulator validation remain
   separate gates; an art review never implies a delivery claim.
 
+## Curadoria de cutscene em cel shading
+
+Antes de promover uma cutscene SMS com direção cel, rode
+`audit_art_review_checklist.py --manifest <checklist.json> --project-root <raiz> --require-cel-cutscene`.
+Use `asset.kind: sms_cel_cutscene` e o PNG da montagem como `asset`. Declare
+`palette_before_art`, `material_shadow_flow_coherence`,
+`semantic_palette_role_confinement`, `pixel_clusters`,
+`native_size_readability` e `layered_motion`. Use o identificador do plano
+em `required_characters` e na linha correspondente em `characters`. Os seis
+eixos exigem parecer, revisão independente e aceite do dono.
+
+No objeto `cutscene_cel`, registre:
+
+- `authorship_plan` e `motion_plan`, cada um com `path` e `sha256`. O plano de
+  autoria fixa as tintas por material antes da produção. O plano de atuação
+  diz quais partes usam tiles de fundo e quais usam sprites, com registro,
+  cadência, prioridade e orçamento.
+- `p0` e `p1_opaque` com os códigos CRAM planejados. O índice transparente
+  do sprite fica fora da lista opaca.
+- `background` com `path` e `sha256`. Cada PNG independente em `foreground`
+  acrescenta `id`, `origin: [x,y]` e `plane: background` ou `sprite`.
+  A ordem dessa lista é a ordem da sobreposição.
+- `flat_samples` com `layer`, `material`, `box: [x0,y0,x1,y1]` de fim
+  exclusivo e `cram`. Inclua amostras nos planos de cor de cada camada,
+  sobretudo onde a gradação ou o ruído apareceram.
+- `mode: new_art` para arte nova ou `mode: grain_correction` para correção de
+  granulação. Na correção, `comparison.before` aponta para o PNG anterior
+  por caminho e SHA. Use `comparison.box` para a mesma janela nos dois PNGs.
+
+O gate verifica hashes, tintas, alfa binário, amostras de cor sólida e
+composição pixel a pixel. Ele conta pixels isolados no recorte comparável.
+O revisor verifica continuidade, nitidez e detalhe intencional a 1× e
+4× por vizinho mais próximo, e confere a leitura das partes em movimento.
+A medição de pixels isolados auxilia o parecer, sem taxa universal de aceite.
+
+Na entrega visual, o contrato identifica `scene_kind: sms_cel_cutscene`,
+`cutscene_review` com o caminho do checklist e
+`cutscene_composition_sha256` com o SHA da composição atual. Ausência,
+pendência ou divergência bloqueiam `audit_visual_delivery.py`.
+Os gates do VDP e o replay vinculado à ROM provam timing, scanline e render.
+
 ## Current Master of Fighters review
 
 The user-supplied 2026-10-04 board had reported defects on all seven characters.

@@ -30,6 +30,11 @@ Quando algo dá errado (gate furado, lição paga cara, regressão):
    região no contrato; `audit_sprite_cutout.py` mede componentes e cores fora
    do perfil. Registre também o limite do gate: ele não julga fidelidade visual
    total (L104).
+   Em cutscenes de direção cel, aplique L124 com
+   `audit_art_review_checklist.py --require-cel-cutscene` antes da promoção.
+   Exija paleta planejada, fundo e atores em camadas, amostras de cor chapada
+   e prova de movimento da cena piloto. Use o
+   [checklist de cutscene](art-review.md#curadoria-de-cutscene-em-cel-shading).
 8. Atualizar learning ledger com dedup_key. Rode `audit_learning_capture.py`
    para conferir JSON, furos, ferramentas, IDs e doutrina.
    Atualize também `doc/agent_learning/lesson_routes.json`: cada ID emitido

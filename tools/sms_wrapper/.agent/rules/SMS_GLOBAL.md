@@ -2081,6 +2081,38 @@ do dono.
 
 ## 114. Revisar fluxo espacial de sombra por material, além da paleta (L124)
 
+### Autoria cel e composição de cutscenes
+
+Em cutscenes Master System com direção cel, o agente construtor fixa, antes
+de pintar, a paleta física e os papéis sombra/base/luz por material. Cada
+face ocupa uma tinta absoluta com fronteira nítida. É obrigatório conservar
+modelo, arquitetura e famílias de cor entre planos que compartilham cena.
+Uma fonte RGB só entra pelo mapeamento explícito das amostras de material
+para CRAM. A redução mantém os índices por vizinho mais próximo. Gradientes,
+dithering, halos e confete em uma face são defeitos de execução.
+
+O agente entrega o fundo, os atores e os efeitos como camadas separadas.
+Nos planos animados, combina massas e arquitetura no background com cels
+em sprites para ações independentes. Demonstra o domínio da técnica em
+uma cena representativa, com registro de apoios, prioridade SAT, exposições,
+scanlines e bytes de mapa no pior quadro. Ao corrigir granulação, fixa o
+enquadramento e compara a conectividade de oito vizinhos no mesmo recorte,
+explicando quais detalhes intencionais foram preservados.
+
+A curadoria deve exigir `audit_art_review_checklist.py --require-cel-cutscene`.
+A falta de origem registrada da paleta, camadas, prova de montagem,
+amostras chapadas ou revisão bloqueia a promoção. O checklist verifica
+amostras e vínculos. O revisor independente confirma a arte inteira a 1× e
+4× por vizinho mais próximo e a atuação em movimento. Para entrega visual,
+declare `scene_kind: sms_cel_cutscene` e vincule a revisão ao SHA da
+composição em `audit_visual_delivery.py`. O SHA da ROM e o replay continuam
+obrigatórios para provar o que o VDP apresentou.
+
+Caso de referência: aparição da fera no Fates of Masters. A conversão
+intermediária caiu de 1.053 para 510 pixels isolados. A direção aprovada
+veio depois, com 9 cores no fundo, 13 opacas na fera e 14 na composição.
+Esses números são resultados históricos daquela cena.
+
 Pertencer à paleta do personagem prova somente que os valores RGB são
 permitidos; não prova que roupa, pele ou metal tenham volume e luz coerentes.
 Para todo pixel sprite, declare e revise sombra/base/luz por material, direção

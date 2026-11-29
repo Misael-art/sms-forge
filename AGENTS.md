@@ -129,6 +129,14 @@ Regras:
 
 ## ORDEM DE TRABALHO DE CENA
 
+Para cutscenes de direção cel, o agente construtor fixa as tintas físicas
+por material antes de pintar e demonstra, numa cena, a montagem de fundo
+e atores separados com atuação em tiles e sprites. A curadoria exige
+`audit_art_review_checklist.py --require-cel-cutscene` e a entrega visual
+declara `scene_kind: sms_cel_cutscene` com a revisão do SHA atual. Ver
+[SMS_GLOBAL §114](tools/sms_wrapper/.agent/rules/SMS_GLOBAL.md#114-revisar-fluxo-espacial-de-sombra-por-material-além-da-paleta-l124)
+e [art-review.md](tools/sms_wrapper/.agent/workflows/art-review.md#curadoria-de-cutscene-em-cel-shading).
+
 Decisão barata antes de arte cara. Cada transição tem gate executável:
 
 ```

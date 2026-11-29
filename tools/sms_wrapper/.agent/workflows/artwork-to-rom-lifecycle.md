@@ -124,6 +124,38 @@ aprovação de um estágio para outro nem de um hash para outro.
     regional. Mudança/relink da ROM exige evidência fresca. Declarar apenas
     eixos pagos e dentro do teto de claims aprovado.
 
+## Cutscenes e grafismos em cores chapadas
+
+Checkpoint obrigatório de autoria e curadoria (L124, SMS_GLOBAL §114).
+O agente construtor demonstra a técnica numa cena representativa antes de
+replicá-la. Se o lote corrige granulação, congele o enquadramento, registre
+o antes e depois e compare pixels isolados no mesmo recorte.
+
+Defina as tintas CRAM e o papel de cada tom antes da autoria. Preserve a
+paleta e os materiais estabelecidos ao passar de um plano para outro. Em
+cel shading, cada face usa uma cor do conjunto definido, com sombra, base e
+luz separadas por bordas. Resolva os detalhes por planos de cor, sem gradiente
+ou difusão de erro. Ao partir de uma fonte RGB, registre as amostras de cada
+material e o índice físico a que correspondem. Empacote os PNGs indexados por
+vizinho mais próximo e confira as arestas em escala nativa.
+
+Entregue e vincule pelo hash as placas de cenário, os cels dos atores e os
+efeitos. Use padrões e mapas de fundo para arquitetura e massas largas. Use
+sprites para partes móveis independentes ou ações de leitura rápida, como
+boca, olhos, cursor e descarga. Defina os apoios, a prioridade na SAT, o
+intervalo das exposições e os bytes de mapa em cada troca. Navegação, falas e
+mudanças de câmera mantêm suas marcas de entrada e saída.
+
+Para promover, use o [checklist obrigatório de cutscene](art-review.md#curadoria-de-cutscene-em-cel-shading).
+O agente construtor fornece a composição verificável, as amostras de
+material e o plano de atuação. O revisor independente confere a cena a
+1×, a 4× por vizinho mais próximo e em movimento antes do aceite do dono.
+
+Compare a composição com o framebuffer da mesma ROM. Em movimento, compare
+a ordem e a duração das exposições e observe a consequência do controle.
+Registre o pior VBlank e meça cada janela válida de FPS junto com o trecho
+funcional. Use o mesmo processo para fundo, figura e efeitos de outras cenas.
+
 ## Curadoria
 
 Preservar fontes aprovadas e tentativas rejeitadas. Registrar falha observada,
