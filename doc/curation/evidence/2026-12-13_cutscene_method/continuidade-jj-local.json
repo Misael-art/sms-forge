@@ -1,0 +1,82 @@
+{
+  "schema": "sms_cutscene_timing_v1",
+  "total_frames": 1359,
+  "events": [
+    {
+      "id": "entrada",
+      "frame": 783
+    },
+    {
+      "id": "inicio_pan",
+      "frame": 809
+    },
+    {
+      "id": "fim_pan",
+      "frame": 897
+    },
+    {
+      "id": "trava",
+      "frame": 999
+    }
+  ],
+  "relations": [
+    {
+      "gap": [
+        88,
+        88
+      ],
+      "from": "inicio_pan",
+      "to": "fim_pan"
+    }
+  ],
+  "regions": [],
+  "continuity": {
+    "psg": {
+      "reference": {
+        "path": "SMS_projects/master_of_fighters/out/diagnostics/mundos_choque_encontro_irq/mundos.psg",
+        "sha256": "9fbf54965e28e487f277f2c63f2c20666771cdb00d0718981c50225ed371a697"
+      },
+      "candidate": {
+        "path": "SMS_projects/master_of_fighters/out/diagnostics/jj_piloto_atuacao_r17/jj_piloto_atuacao_psg.psg",
+        "sha256": "2a9165a7f0a1be6d6a0942d985af8fd2c110993e736e5c3e16ce99d6603fc5ff"
+      },
+      "channels": [
+        0,
+        1,
+        2
+      ],
+      "ticks": 1121
+    },
+    "camera": {
+      "source": {
+        "path": "SMS_projects/master_of_fighters/out/diagnostics/jj_piloto_atuacao_r17/camadas/set-dorso-zillion.png",
+        "sha256": "d386de9f347a29bef5179408c2285fbcc0a5f585f89b4471efd66d12230d1cea"
+      },
+      "rgb24": {
+        "path": "SMS_projects/master_of_fighters/out/qa/jj_piloto_atuacao_r17/jj_piloto_atuacao_stepped.rgb",
+        "sha256": "29a426182b513ecaabf8c7e2a3f01055f28120658a286bb2e574ef18ce49827a"
+      },
+      "viewport": [
+        256,
+        192
+      ],
+      "boxes": [
+        [
+          8,
+          0,
+          236,
+          192
+        ],
+        [
+          244,
+          0,
+          256,
+          192
+        ]
+      ],
+      "first_field": 810,
+      "max_step_px": 2,
+      "offsets": [[0, 0], [0, 1], [0, 1], [0, 1], [0, 2], [0, 2], [0, 3], [0, 3], [0, 4], [0, 5], [0, 5], [0, 6], [0, 7], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [0, 15], [0, 16], [0, 17], [0, 18], [0, 19], [0, 20], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25], [0, 27], [0, 28], [0, 29], [0, 30], [0, 31], [0, 33], [0, 34], [0, 35], [0, 36], [0, 38], [0, 39], [0, 40], [0, 41], [0, 42], [0, 44], [0, 45], [0, 46], [0, 47], [0, 49], [0, 50], [0, 51], [0, 52], [0, 53], [0, 55], [0, 56], [0, 57], [0, 58], [0, 59], [0, 60], [0, 61], [0, 62], [0, 63], [0, 64], [0, 65], [0, 66], [0, 67], [0, 68], [0, 69], [0, 70], [0, 71], [0, 72], [0, 73], [0, 73], [0, 74], [0, 75], [0, 75], [0, 76], [0, 77], [0, 77], [0, 78], [0, 78], [0, 79], [0, 79], [0, 79], [0, 80], [0, 80], [0, 80], [0, 80], [0, 80], [0, 80], [0, 80]]
+    }
+  }
+}

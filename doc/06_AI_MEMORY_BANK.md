@@ -4,6 +4,28 @@
 > memory bank de CADA projeto (`SMS_projects/<proj>/doc/10-memory-bank.md`).
 
 ## Última atualização
+
+### 2026-12-13 · Curadoria de cutscenes
+
+O [fluxo central](../tools/sms_wrapper/.agent/workflows/cutscene-production.md)
+orienta a decupagem, o plano piloto e a revisão audiovisual em S1, S2 e S8.
+O [registro de aplicação](curation/2026-12-13_cutscenes_e_atuacao_sms.json)
+reúne as lacunas, fontes e contraprovas do §135. A referência de Master of
+Fighters segue em v002. As capturas locais da R17 serviram para verificar
+a trajetória e a continuidade da frase. A revisão artística e a escuta
+do piloto continuam pendentes. A ROM permaneceu intacta.
+
+Verificação local no Jupiter com Fôlego, um job, reserva de 1500 MiB
+de RAM e 500 MiB em disco, mais de 8 GiB de RAM disponíveis no início
+e temperatura observada de até 56 °C (limiar preventivo de 90 °C).
+Passaram 158/158 testes de base, 78/78 medidores, sincronização documental
+e captura das lições. O probe opcional de projeto ficou fora deste lote
+de metodologia. Para repetir os testes portáteis, execute o autoteste do
+verificador pelo fluxo central. As calibrações reais exigem os arquivos
+locais identificados nos manifestos.
+
+### Histórico de 2026-11-02
+
 Fechamento2026-11-02: `declared_probes` recusa arrays/declarações __at omitidos,
 com exceções SDK por intervalo completo e compatibilidade16/32KiB. L089 aplicada
 no follow-upL138, sem ID novo. Parser16, identidade+parser56, rev2 307,

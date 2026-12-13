@@ -126,6 +126,9 @@ aprovação de um estágio para outro nem de um hash para outro.
 
 ## Cutscenes e grafismos em cores chapadas
 
+Para decupagem, piloto, atuação e validação audiovisual, siga
+[produção de cutscenes](cutscene-production.md).
+
 Checkpoint obrigatório de autoria e curadoria (L124, SMS_GLOBAL §114).
 O agente construtor demonstra a técnica numa cena representativa antes de
 replicá-la. Se o lote corrige granulação, congele o enquadramento, registre

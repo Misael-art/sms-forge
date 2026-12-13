@@ -60,6 +60,32 @@ universais de música. Exceções exigem decisão registrada e evidência auditi
 sem alterar números para obter um verde. **PASS de eventos não aprova música,
 fidelidade, mix, gameplay ou qualidade AAA.**
 
+## Continuidade entre planos
+
+Para uma [cutscene](../workflows/cutscene-production.md), escreva o arco
+musical sobre a tabela de exposição. Identifique o motivo que chega, a
+pergunta, a resposta e a resolução. Marque notas de apoio, pausas e
+ataques em ticks. Para sustentar energia entre cortes, mantenha pulsação
+e baixo, varie a resposta e guarde a mudança de registro para o clímax.
+Para intimidade, deixe a melodia respirar entre pulsações, com ataque
+curto e cauda graduada. Acentue a virada principal. Dobrar cada gesto
+pode esconder a frase.
+
+- Cante a linha principal sobre o baixo antes de preencher a terceira voz.
+  Confira andamento, centro tonal e fase da frase dos dois lados da emenda.
+  Se houver mudança de andamento, escreva e ouça a preparação.
+- Verifique o divisor de cada nota tonal antes de empacotar (1–1023).
+  Se extrapolar, reveja a oitava ou a distribuição das vozes. Mascarar
+  bits pode converter um grave em nota aguda. Confira o stream decodificado.
+- Quando o tema continua, preserve o cursor do player e planeje onde a
+  variação começa. Declare por trecho os canais protegidos, o que o efeito
+  pode ocupar e quando devolver volume e período. Confira a dependência
+  do ruído com o canal 2. Compare também a retomada após o efeito.
+- Ouça a frase desde antes do corte até a resolução, primeiro isolada e
+  depois com efeitos no PCM do emulador. Compare versões no mesmo nível
+  de reprodução, mantendo as capturas originais. Se o motivo sumir, abra
+  espaço no arranjo ou na duração do efeito antes de elevar o volume.
+
 ## Produção e prova
 
 - Partitura antes de bytes: notas, durações, canal, ritmo, loop e efeito desejado.

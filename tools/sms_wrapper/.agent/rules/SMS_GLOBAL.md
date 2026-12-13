@@ -2870,6 +2870,16 @@ confere cores e amostras por posição e quadro (§89). A direção julga se o
 jogador reconhece a ação em movimento e se o cenário ajuda a lê-la.
 O checkpoint de produto reúne essa revisão e o orçamento medido (§133).
 
+Para consolidar a aplicação de L113 e L124 em cutscenes, use
+`workflows/cutscene-production.md`. Em ações sensíveis à cadência,
+`audit_cutscene_timing.py` confere intervalos entre marcas declaradas
+em quadros. Em cels registrados, também confere recortes que devem
+ficar firmes ou mudar. Quando o plano exige translação fiel ou preservação
+da frase, declare os respectivos trechos de continuidade. O mesmo gate
+compara a trajetória com RGB24 e os eventos protegidos do PSG com a
+referência. A aprovação depende do piloto em execução,
+da revisão da atuação e da evidência no SHA integrado.
+
 ## 136. Ficha ilustrada do personagem e sua edição publicada (L141)
 
 Cada personagem em produção tem uma ficha Word editável e seu PDF exportado.

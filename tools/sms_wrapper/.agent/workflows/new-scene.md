@@ -6,6 +6,10 @@ Cena inclui qualquer tela com orçamento próprio: menu, abertura, treino,
 combate, resultado ou créditos. Só criar telas/cenários listados no GDD; se o
 escopo exclui cenário, não inserir um para preencher a composição.
 
+Para apresentação, diálogo ou atuação, aplique o
+[fluxo de cutscenes](cutscene-production.md) em S1–S2 e S8. Planeje
+a prova do movimento e da trilha junto com o storyboard.
+
 Ordem NÃO negociável:
 roteiro → storyboard (grid 8×8) → coreografia → **simulador de sprites** →
 orçamento (`scene_budget_v1`) → contrato de asset → model sheet → assets

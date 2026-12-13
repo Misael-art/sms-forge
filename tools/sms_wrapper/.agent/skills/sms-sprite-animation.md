@@ -49,6 +49,25 @@ autoriza redesenhar atuação ou reduzir individualmente a pose larga.
 
 ## Decisão temporal
 
+Em [cutscenes](../workflows/cutscene-production.md), separe três trilhas.
+
+1. **Trajetória.** Trace posição por exposição e confira os deltas depois
+   de arredondar. Para uma entrada veloz, diminua o passo até o assentamento.
+   Controle a distância da sombra em relação ao ator. Faça o nome acompanhar
+   a direção de entrada sem cobrir a leitura. Confira ambos os lados.
+2. **Gesto.** Na passagem, reveja a inversão de sobreposição e o contato.
+   Para uma guarda viva, distribua o peso entre apoios e anime respiração
+   com ritmos próprios para peito e pálpebras. Para uma reação, preserve
+   a feição de partida tempo suficiente para que se perceba a mudança.
+3. **Movimento secundário.** Inicie o vento ainda na entrada. Fixe raiz e
+   costura, atrase as pontas de cabelo, manga ou faixa e deixe-as recuperar.
+   Anime o recorte local por padrões ou sprites. Alinhe os cels ao pivô do
+   ator e compare a área firme com a móvel sob a mesma iluminação.
+
+Veja a sequência contínua a 1×. Confira se o trecho efetivamente visível
+permite ler antecipação, mudança e repouso. Uma pose isolada pode passar
+na comparação de identidade e ainda perder a ação na montagem.
+
 Aplicar o checkpoint de `workflows/art-review.md`: imagens, análise quadro a
 quadro, ordem/exposição, percepção contínua, apresentação ROM e aceite do dono
 são eixos separados. Uma interface que só entrega stills deixa percepção em

@@ -226,7 +226,7 @@ def main():
               "audit_audio_provenance.py",
               "measure_worst_frame.py",
               "audit_header_claims.py", "audit_mugen_engine_contract.py",
-              "audit_art_review_checklist.py",
+              "audit_art_review_checklist.py", "audit_cutscene_timing.py",
               "audit_composition_gate.py", "audit_sole_alignment.py",
               "host_bootstrap.py",
               "recovery_bundle.py",
@@ -541,6 +541,37 @@ def main():
     cel_manifest["cutscene_cel"]["foreground"].clear()
     cel_path.write_text(json.dumps(cel_manifest))
     results.append(run(cel_args, 1, "cutscene: composição sem camadas reprova"))
+
+    # The generic scene path must still route motion and sound to temporal evidence.
+    agent = Path(HERE) / ".agent"
+    pipeline = json.loads((agent / "pipelines/aaa_scene_v1.json").read_text())
+    steps = {step["id"]: step for step in pipeline["steps"]}
+    flow = steps["S1_storyboard"].get("conditional_workflow", {}).get("cutscene", "")
+    routed = bool(flow and (agent / flow).is_file())
+    for stage, condition, required in (
+        ("S2_choreography", "cutscene", {"audit_cutscene_timing.py"}),
+        ("S8_evidence", "motion_or_light", {"capture_video.py"}),
+        ("S8_evidence", "audio", {"capture_audio.py", "audit_audio.py"}),
+    ):
+        gates = steps[stage].get("conditional_gates", {}).get(condition, [])
+        tools = {Path(g["tool"]).name for g in gates}
+        routed &= required <= tools and all((Path(HERE) / name).is_file() for name in tools)
+    results.append(routed)
+    print(f"  [{'OK ' if routed else 'XX '}] cutscene: roteiro, marcas, vídeo e áudio no pipeline")
+
+    from audit_cutscene_timing import continuity_fixture
+    timing_args = ["audit_cutscene_timing.py", "--manifest", str(cel_path),
+                   "--project-root", str(cel_root)]
+    for key, code, label in [(None, 0, "trajetória e frase preservadas"),
+                             ("camera", 1, "perda do campo intermediário"),
+                             ("psg", 1, "mudança de ruído em canal protegido")]:
+        timing = continuity_fixture(cel_root)
+        if key == "camera":
+            timing["continuity"]["camera"]["offsets"][1] = [0, 0]
+        if key == "psg":
+            timing["continuity"]["psg"]["channels"].append(3)
+        cel_path.write_text(json.dumps(timing))
+        results.append(run(timing_args, code, "cutscene: " + label))
 
     print("== Fase 4: bootstrap materializa a hierarquia de verdade ==")
     # O contrato do new_project.sh: projeto novo nasce com os niveis 1-7 do

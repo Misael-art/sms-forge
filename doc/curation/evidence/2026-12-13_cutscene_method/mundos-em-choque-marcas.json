@@ -1,0 +1,203 @@
+{
+  "schema": "sms_cutscene_timing_v1",
+  "scope": "Mapa de projeto com marcas da abertura aprovada. Cels de composição, não framebuffer.",
+  "total_frames": 1571,
+  "events": [
+    {
+      "id": "ceu-tremula",
+      "frame": 117
+    },
+    {
+      "id": "clarao",
+      "frame": 141
+    },
+    {
+      "id": "ataque-do-clarao",
+      "frame": 141
+    },
+    {
+      "id": "arco-eletrificado",
+      "frame": 150
+    },
+    {
+      "id": "reflexo",
+      "frame": 157
+    },
+    {
+      "id": "reiki-prepara",
+      "frame": 479
+    },
+    {
+      "id": "reiki-sobe-a-guarda",
+      "frame": 488
+    },
+    {
+      "id": "reiki-fecha-a-guarda",
+      "frame": 496
+    },
+    {
+      "id": "lucia-reage",
+      "frame": 511
+    },
+    {
+      "id": "lucia-estende-a-mao",
+      "frame": 524
+    },
+    {
+      "id": "pulso-esp",
+      "frame": 530
+    },
+    {
+      "id": "ataque-esp",
+      "frame": 530
+    },
+    {
+      "id": "encontro-assenta-as-faixas",
+      "frame": 725
+    },
+    {
+      "id": "retoma-o-fluxo-comum",
+      "frame": 783
+    }
+  ],
+  "relations": [
+    {
+      "from": "ceu-tremula",
+      "to": "clarao",
+      "gap": [
+        24,
+        24
+      ]
+    },
+    {
+      "from": "clarao",
+      "to": "ataque-do-clarao",
+      "gap": [
+        0,
+        0
+      ]
+    },
+    {
+      "from": "clarao",
+      "to": "arco-eletrificado",
+      "gap": [
+        9,
+        9
+      ]
+    },
+    {
+      "from": "arco-eletrificado",
+      "to": "reflexo",
+      "gap": [
+        7,
+        7
+      ]
+    },
+    {
+      "from": "reiki-prepara",
+      "to": "reiki-sobe-a-guarda",
+      "gap": [
+        9,
+        9
+      ]
+    },
+    {
+      "from": "reiki-sobe-a-guarda",
+      "to": "reiki-fecha-a-guarda",
+      "gap": [
+        8,
+        8
+      ]
+    },
+    {
+      "from": "reiki-fecha-a-guarda",
+      "to": "lucia-reage",
+      "gap": [
+        15,
+        15
+      ]
+    },
+    {
+      "from": "lucia-reage",
+      "to": "lucia-estende-a-mao",
+      "gap": [
+        13,
+        13
+      ]
+    },
+    {
+      "from": "lucia-estende-a-mao",
+      "to": "pulso-esp",
+      "gap": [
+        6,
+        6
+      ]
+    },
+    {
+      "from": "pulso-esp",
+      "to": "ataque-esp",
+      "gap": [
+        0,
+        0
+      ]
+    },
+    {
+      "from": "encontro-assenta-as-faixas",
+      "to": "retoma-o-fluxo-comum",
+      "gap": [
+        58,
+        58
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "rosto de Lúcia",
+      "reference": {
+        "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-79-alerta.png",
+        "sha256": "5b2e699d5671ce4c1597e9dcc7f7ede87dccf558c8a42045c7f6f97458cda886"
+      },
+      "comparisons": [
+        {
+          "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-80-alerta.png",
+          "sha256": "498848700750ab59ce89c1f9263706c1adc5055efd1534e6328135d1fce9efc7"
+        },
+        {
+          "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-81-alerta.png",
+          "sha256": "de2850b532cc38ac22c69afd04fa34d0251c8d6e0b5d892cc49f1aa0c879bcf1"
+        }
+      ],
+      "box": [
+        53,
+        64,
+        106,
+        111
+      ],
+      "expect": "equal"
+    },
+    {
+      "id": "ponta do cabelo",
+      "reference": {
+        "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-79-alerta.png",
+        "sha256": "5b2e699d5671ce4c1597e9dcc7f7ede87dccf558c8a42045c7f6f97458cda886"
+      },
+      "comparisons": [
+        {
+          "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-80-alerta.png",
+          "sha256": "498848700750ab59ce89c1f9263706c1adc5055efd1534e6328135d1fce9efc7"
+        },
+        {
+          "path": "doc/curation/evidence/2026-12-13_cutscene_method/cel-81-alerta.png",
+          "sha256": "de2850b532cc38ac22c69afd04fa34d0251c8d6e0b5d892cc49f1aa0c879bcf1"
+        }
+      ],
+      "box": [
+        34,
+        105,
+        55,
+        130
+      ],
+      "expect": "changes"
+    }
+  ]
+}

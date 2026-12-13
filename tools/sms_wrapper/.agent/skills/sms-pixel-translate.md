@@ -1,19 +1,26 @@
 # skill: sms-pixel-translate
 
-Use quando uma foto, conceito ou arte de outro console precisar **entrar**
-no contrato visual do Master System. Porta o MÉTODO da skill Hermes
-pixel-art v2.0.0 (MIT: downscale NEAREST → Floyd-Steinberg no grid),
-**nunca** a paleta NES/SNES/PICO-8/C64/Game Boy (§32/L001/L055).
+## Escolha pelo acabamento
 
-Ferramenta: `prepare_sms_pixel_art.py`.
+**Arte cel e retratos de cutscene.** Siga o [fluxo de cores chapadas e camadas](../workflows/artwork-to-rom-lifecycle.md#cutscenes-e-grafismos-em-cores-chapadas).
+Antes de pintar, reserve tintas de 6 bits para sombra, base e luz por
+material. Defina também quais índices vão reagir à iluminação. Preserve
+esses índices na composição e no empacotamento. Num rosto pequeno,
+priorize a separação entre olho, pele, cabelo e contorno.
 
-Para cutscenes e gráficos concebidos diretamente em cel shading, use o
-[fluxo de cores chapadas e camadas](../workflows/artwork-to-rom-lifecycle.md#cutscenes-e-grafismos-em-cores-chapadas).
-Fixe as tintas físicas e os papéis de cada material antes da autoria.
-Conserve os índices no recorte e no empacotamento. Nessa rota, faces de
-cel shading exigem tintas absolutas, borda dura e camadas independentes.
-Use `audit_art_review_checklist.py --require-cel-cutscene` no checkpoint
-de promoção. A conversão geral de conceitos continua abaixo.
+Trabalhe na escala de exibição. Compare a janela original, o cel indexado
+e a saída da ROM. Remova ilhas acidentais dentro do material, preservando
+pupila, reflexo, costura e borda de um pixel. Uma correção por RGB global
+pode atingir o punho e o tecido ao mesmo tempo. Refaça a rampa só na
+máscara afetada. Se o ruído surgir **durante o movimento**, confira
+os padrões depois da deduplicação e a estabilidade de cada índice sob
+luz constante. Mantenha o mesmo enquadramento e teste também a passagem
+entre tiles. Para promoção, use `audit_art_review_checklist.py --require-cel-cutscene`.
+
+**Conversão geral de foto ou conceito.** A rota abaixo usa
+`prepare_sms_pixel_art.py` e o método Hermes pixel-art v2.0.0 (MIT,
+NEAREST seguido de Floyd-Steinberg no grid). Restrinja a difusão aos
+materiais que admitem textura. Use a paleta SMS (§32/L001/L055).
 
 ## O que entra
 

@@ -40,13 +40,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-scene.md",
-     "sha256": "968d71967352549a28eee7e5e8e59dd77bd306031d23a70449e7441156af4a0a",
+     "sha256": "2135de744efe1a61df499bb575f97823ad8461f0d259549300d2df4a917be3ff",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -388,7 +388,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -711,7 +711,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -826,7 +826,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c9b47a608f275f29c47254e869038c199b2497cd80e82f8c5fd05bccb04dbadc",
+     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     }
@@ -974,13 +974,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1038,7 +1038,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -1139,7 +1139,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -1246,13 +1246,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1371,7 +1371,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "f7db2591a6026a2b4acb132fe3a79b635d2982701fe1c46b8d19a41d5251f586",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1409,6 +1409,12 @@
      "sha256": "1401531b590b99645c0b3a91bef3a93b975445e6557e64d4b881846c09cbfc01",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Exige provas em vídeo novo e distingue roteiro, publicação e raster capturado."
     }
    ],
    "application_gap": null,
@@ -1476,13 +1482,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1517,13 +1523,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1578,7 +1584,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -1587,6 +1593,12 @@
      "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Testa o pior quadro em que carga, efeito, scroll, SAT e PSG coexistem."
     }
    ],
    "application_gap": null,
@@ -1855,7 +1867,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1890,7 +1902,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1916,7 +1928,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -2066,7 +2078,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -2101,13 +2113,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -2115,6 +2127,12 @@
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
      "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Leva as deixas visuais à mesma tabela do PSG e exige a escuta da captura isolada."
     }
    ],
    "application_gap": null,
@@ -2147,13 +2165,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -2193,13 +2211,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2234,13 +2252,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "59defadd00fe94836e26d4349ba8c81428c1caac47699b11bed1143768367999",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2269,7 +2287,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -2530,7 +2548,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -2967,7 +2985,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "f7db2591a6026a2b4acb132fe3a79b635d2982701fe1c46b8d19a41d5251f586",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -3010,7 +3028,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "f7db2591a6026a2b4acb132fe3a79b635d2982701fe1c46b8d19a41d5251f586",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -3053,7 +3071,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c9b47a608f275f29c47254e869038c199b2497cd80e82f8c5fd05bccb04dbadc",
+     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
@@ -3354,7 +3372,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
@@ -3405,7 +3423,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
@@ -3440,7 +3458,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
@@ -3542,15 +3560,21 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c9b47a608f275f29c47254e869038c199b2497cd80e82f8c5fd05bccb04dbadc",
+     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Fixa marcas de gesto e testa recortes firmes e móveis em cels registrados."
     }
    ],
    "application_gap": null,
@@ -3569,6 +3593,14 @@
      "reference": "tools/sms_wrapper/audit_animation_contract.py",
      "matches": [
       "audit_animation_contract.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "audit_cutscene_timing.py",
+     "matches": [
+      "audit_cutscene_timing.py"
      ],
      "exists": true,
      "ambiguous": false
@@ -4004,7 +4036,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
@@ -4103,7 +4135,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
@@ -4181,7 +4213,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     },
@@ -4349,7 +4381,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "f7db2591a6026a2b4acb132fe3a79b635d2982701fe1c46b8d19a41d5251f586",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -4361,7 +4393,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "O construtor fixa tintas por material e prova numa cena a montagem em camadas antes de replicar."
     },
@@ -4370,6 +4402,12 @@
      "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "A entrada da curadoria encaminha cutscenes cel ao checklist de composição."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Leva paleta por material e camadas do piloto à revisão do framebuffer."
     }
    ],
    "application_gap": null,
@@ -4444,6 +4482,14 @@
      ],
      "exists": true,
      "ambiguous": false
+    },
+    {
+     "reference": "audit_cutscene_timing.py",
+     "matches": [
+      "audit_cutscene_timing.py"
+     ],
+     "exists": true,
+     "ambiguous": false
     }
    ]
   },
@@ -4492,7 +4538,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "b82bdbec56078e4d6f65181fd67133a046ed6aa85f19aa55d228a024df31b6d4",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ]
@@ -4684,7 +4730,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
@@ -4756,7 +4802,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -5670,6 +5716,61 @@
     "tools/sms_wrapper/.agent/workflows/curation-learning.md"
    ],
    "record_interpretation": "existing_lesson_application_with_cutscene_promotion_gate"
+  },
+  {
+   "path": "doc/curation/2026-12-13_cutscenes_e_atuacao_sms.json",
+   "sha256": "871af77fac3d0e76ce7a994b1bfc6bc4195d6175c5247830794e3583596c272a",
+   "type": "curation",
+   "defined_lesson_ids": [],
+   "referenced_lesson_ids": [
+    "L013",
+    "L056",
+    "L058",
+    "L061",
+    "L078",
+    "L079",
+    "L084",
+    "L104",
+    "L105",
+    "L113",
+    "L124",
+    "L133"
+   ],
+   "applied_lesson_ids": [
+    "L013",
+    "L056",
+    "L058",
+    "L061",
+    "L078",
+    "L079",
+    "L084",
+    "L104",
+    "L105",
+    "L113",
+    "L124",
+    "L133"
+   ],
+   "lessons_empty": true,
+   "has_validation_or_evidence": true,
+   "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "Aplicação das lições existentes em workflow central com preflight calibrado."
+   },
+   "application_entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+    "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+    "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
+    "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
+    "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
+    "tools/sms_wrapper/.agent/ARCHITECTURE.md",
+    "tools/sms_wrapper/.agent/pipelines/aaa_scene_v1.json",
+    "tools/sms_wrapper/.agent/workflows/new-scene.md",
+    "tools/sms_wrapper/.agent/workflows/new-audio.md",
+    "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
+    "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md"
+   ],
+   "record_interpretation": "existing_lessons_with_mof_v002_reference_and_unapproved_jj_controls"
   }
  ]
 }

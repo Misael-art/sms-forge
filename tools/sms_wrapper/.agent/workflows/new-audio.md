@@ -13,7 +13,8 @@
    `audit_psg_quality.py` aplica heurísticas declaradas; composição, balanço,
    clipping e adequação ao público precisam de audição/review independente.
    Preview sintetizado é controle offline, não captura do chip/emulador.
-7. Para identidade musical, definir motivo, frase, contraste e retorno do loop
+7. Para cutscenes, defina a [continuidade entre planos](../skills/sms-psg-composition.md#continuidade-entre-planos).
+   Para identidade musical, definir motivo, frase, contraste e retorno do loop
    antes de gerar streams; ouvir a emenda e a repetição em sessão de jogo.
    Testar ação frequente, evento prioritário e dois SFX concorrentes: quais
    notas podem ser interrompidas, qual efeito vence e como a música retoma.

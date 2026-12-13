@@ -129,6 +129,10 @@ Regras:
 
 ## ORDEM DE TRABALHO DE CENA
 
+Para vinhetas, cutscenes e atuação narrativa, comece pelo
+[workflow de produção de cutscenes](tools/sms_wrapper/.agent/workflows/cutscene-production.md).
+Use o mapa de marcas e a prova do plano piloto antes de ampliar conteúdo.
+
 Para cutscenes de direção cel, o agente construtor fixa as tintas físicas
 por material antes de pintar e demonstra, numa cena, a montagem de fundo
 e atores separados com atuação em tiles e sprites. A curadoria exige
@@ -203,6 +207,7 @@ roteiro → storyboard (planta baixa em pixel) → coreografia → MEDIÇÃO →
 | Semântica importada | `audit_import_semantics.py` | coordenadas fora do perfil, AIR finito divergente ou cache stale; `--require-air-identity` exige IDs fonte/ROM em N+1 fronteiras, terminal incluso (§100); consistência de registros, sem provar runtime dinâmico (§98) |
 | Animação semântica | `audit_animation_semantics.py` | frames reordenados, ação clonada com outro nome, ciclo idêntico, pivot oscilando, estado do GDD ausente (L037, §42) |
 | Contrato de animação | `audit_animation_contract.py` | sequência sem pose inicial/final, track de personagem/objeto incompleto, contagem-fonte inconsistente, menos de 7 princípios aplicados ou custo de hardware tratado como medido (L113, §109); valida cobertura declarada, não pixels ou física |
+| Marcas e recortes de cutscene | `audit_cutscene_timing.py` | ataque, gesto ou corte fora do intervalo declarado, cel com hash divergente, alteração em recorte protegido ou ausência de movimento no recorte móvel declarado (§135, aplicação L113/L124) |
 | Captura de lição | `audit_learning_capture.py` | ledger sem JSON, furo de ID não declarado, ferramenta fantasma, persona ensinando doutrina supersedida (L038–L049, §43) |
 | Canal de SFX | `audit_psg_channel_binding.py` | `PSGSFXPlay` em canal diferente do manifesto autorado (L041, §12) |
 | H-scroll / 1ª coluna | `audit_hscroll_blank.py` | `SMS_setBGScrollX` ≠ 0 sem `VDPFEATURE_LEFTCOLBLANK` (L043, §6) |
