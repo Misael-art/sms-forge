@@ -1,5 +1,28 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · Shinobi · A Boca do Sol · candidata 06
+
+A atuação agora usa 12 desenhos de mãos, deslocamento por campo e rosto
+em camada fixa. A ficha aprovada continua vinculada pelo SHA. A locução
+em português ocupa os três tons durante a fala. Intercalar as escritas de
+vídeo e comparar as transições de volume reduziu o chiado. Na pausa de
+720 a 790 ms da mesma tomada, após retirar a média, o RMS caiu de
+−41,11 dBFS na 04 para −52,29 dBFS na 06. Ainda há um agudo residual.
+Essa medida local não certifica a compreensão das palavras.
+
+[ROM](../out/candidates/ritual_piloto_06/rom/master_of_fighters.sms) · [Vídeo](../out/qa/ritual_piloto/t6/A-Boca-do-Sol.mp4) · [Fala](../out/qa/ritual_piloto/t6/fala-emulicious.wav) · [Gestos](../out/qa/ritual_piloto/t6/gestos.png) · [Sessão](../out/qa/ritual_piloto/t6/sessao.json) · [FPS](../out/qa/ritual_piloto/t6/ritual_fps.json)
+
+SHA-256 `8884d6ef7c9c3425a175d24e493eac54b2cb2bf15eca9e7661933832fc45ff24`.
+Emulicious NTSC, sessão privada `e58a2fcc35274f4f84b4fde5b0b03417`
+encerrada. Todos os 408 campos coincidiram com o RGB24 e os dois
+pacotes conferiram com os bancos da ROM. Sem saltos ou estouros.
+Janelas de 3,18 s com 59,209534 e 59,203493 FPS. Botão 1 interrompeu
+a fala no tick 147. Jupiter com Fôlego, um job, 1500 MiB de RAM e
+500 MiB de disco reservados. Backup local em
+`.runtime/backups/shinobi-ritual-06`. Revisão independente e aprovação
+visual e sonora pendentes. Conferir contato das palmas, soltura e dicção.
+Sem integração no jogo ou na abertura.
+
 ## 13/12/2026 · Shinobi · A Boca do Sol · candidata 03
 
 Antes de qualquer novo desenho de personagem, abrir o Concept Model Sheet

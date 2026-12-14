@@ -45,12 +45,12 @@ def playback(out, proof=False):
     vram[0x3800:0x3e00] = rom[init:init+1536]
     banks, offsets = array('ritual_banks'), array('ritual_offsets')
     assert len(banks) == len(offsets) == report['frames']
-    poses = [np.asarray(Image.open(out/f'{name}.png')) for name in NAMES]
+    poses = [np.asarray(Image.open(out/f'{name}.png')) for name in ['torso', *NAMES[6:]]]
     for f, (bank, offset) in enumerate(zip(banks, offsets)):
         start = (bank-report['first_bank'])*16384 + offset - 0x8000
         dst, count, r2 = struct.unpack_from('<HHB', rom, start)
-        assert 0x8000 <= offset <= 0xc000-count-40, f
-        vram[dst:dst+count] = rom[start+40:start+40+count]
+        assert 0x8000 <= offset <= 0xc000-count-184, f
+        vram[dst:dst+count] = rom[start+184:start+184+count]
         assert r2 in (0xfd, 0xff)
         pnt = PNT[r2 == 0xfd]
         entries = np.frombuffer(vram, '<u2', 768, pnt)
@@ -63,24 +63,30 @@ def playback(out, proof=False):
         cells[vf] = cells[vf, ::-1, :]
         plane = cells.reshape(24, 32, 8, 8).transpose(0, 2, 1, 3).reshape(192, 256)
         current = max(i for i, cut in enumerate(report['cuts']) if f >= cut)
-        assert np.array_equal(plane, poses[current]), f
+        assert np.array_equal(plane, poses[max(0,current-5)]), f
         result = palette(rom[start+5:start+21])[plane]
-        ys, xt = rom[start+21:start+28], rom[start+28:start+40]
+        ys, xt = rom[start+21:start+76], rom[start+76:start+184]
         if proof and f == 124:
             Image.fromarray(result).save(out/'fundo-124.png')
             overlay = np.zeros((192, 256, 4), np.uint8)
-        for i in reversed(range(ys.index(208))):
+        live = ys.index(208)
+        assert live <= 64 and len(ys[live:].strip(b'\xd0')) == 0
+        lines = np.zeros(256)
+        for i in reversed(range(live)):
             y = (ys[i]+1) & 255
             x, tile = xt[2*i:2*i+2]
-            cropped = result[y:y+8, x:x+8]
-            patch = tiles[tile, :cropped.shape[0], :cropped.shape[1]]
+            assert tile%2 == 0
+            lines[y:y+16] += 1
+            assert lines.max() <= 8
+            cropped = result[y:y+16, x:x+8]
+            patch = tiles[tile:tile+2].reshape(16,8)[:cropped.shape[0], :cropped.shape[1]]
             cropped[patch != 0] = ink[patch[patch != 0]]
             if proof and f == 124:
-                sprite = overlay[y:y+8, x:x+8]
+                sprite = overlay[y:y+16, x:x+8]
                 sprite[patch != 0, :3] = ink[patch[patch != 0]]
                 sprite[patch != 0, 3] = 255
         if proof and f == 124:
-            Image.fromarray(overlay).save(out/'faiscas-124.png')
+            Image.fromarray(overlay).save(out/'atuacao-124.png')
             Image.fromarray(result).save(out/'montagem-124.png')
             checklist(out, rom[start+5:start+21], report['ink'], overlay)
         yield result
@@ -94,25 +100,25 @@ def checklist(out, colors, ink, overlay):
 
     plan = ref(Path(__file__).with_name('plano.md'))
     y, x = map(int, np.argwhere((overlay[:, :, 0] == 255) &
-                              (overlay[:, :, 3] == 255))[0])
+                              (overlay[:, :, 1] == 170))[0])
     axes = {
         'palette_before_art': 'Conferir faixa amarela e branco da ficha anexada.',
         'material_shadow_flow_coherence': 'Inspecionar dobra no limite das mangas.',
         'semantic_palette_role_confinement': 'Testar luz da chama junto à gola.',
         'pixel_clusters': 'Rever contornos dos dedos e costuras.',
-        'native_size_readability': 'Conferir a leitura dos seis gestos a 1×.',
-        'layered_motion': 'Conferir a subida das faíscas durante a voz.',
+        'native_size_readability': 'Conferir a leitura dos doze desenhos a 1×.',
+        'layered_motion': 'Conferir os pulsos e as faíscas durante a voz.',
     }
     proof = dict(
         mode='new_art', authorship_plan=plan, motion_plan=ref(out/'marcas.json'),
         p0=sorted(set(colors)), p1_opaque=sorted(set(ink[1:])),
         background=ref(out/'fundo-124.png'),
-        foreground=[dict(id='faiscas', origin=[0, 0], plane='sprite',
-                         **ref(out/'faiscas-124.png'))],
+        foreground=[dict(id='atuacao', origin=[0, 0], plane='sprite',
+                         **ref(out/'atuacao-124.png'))],
         flat_samples=[
             dict(layer='background', material='capuz', box=[120, 27, 136, 34], cram=63),
-            dict(layer='background', material='pele', box=[119, 145, 133, 146], cram=27),
-            dict(layer='faiscas', material='brasa', box=[x, y, x+1, y+1], cram=3),
+            dict(layer='background', material='pele', box=[109, 70, 110, 71], cram=27),
+            dict(layer='atuacao', material='mao', box=[x, y, x+1, y+1], cram=27),
         ])
     manifest = dict(
         schema='sms_art_review_checklist_v1', asset_id='ritual_124',

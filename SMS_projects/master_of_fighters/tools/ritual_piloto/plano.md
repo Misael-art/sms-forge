@@ -25,88 +25,60 @@ tela. O brilho cai. Ficam as brasas.
 | B1–B2 | Testa, olhos e dentes maiores que a face humana, mesmo eixo. | Luz vem da fenda da boca. Ataque no primeiro campo do grito. | Mandíbula aberta antes da onda. |
 | B3–B4 | Faixa cheia, dos pés do quadro ao alto. | A frente quente troca o desenho do centro, ilumina e apaga. | Restam brasas, depois escuro para o retorno. |
 
-## Contrato de cor e camadas
+## Camadas e atuação
 
-O fundo visível é preto (P0, índice 0). Índices 1–4 vestem o capuz
-e a máscara, do cinza de sombra ao branco. 5 e 6 são vinho e vermelho na
-gola e nas braçadeiras. 9 a 11 modelam a pele em cobre e amarelo alaranjado.
-A faixa da testa recebe 14, amarelo. As chamas laterais têm 7, 8, 12 e 15
-reservados. Com o ator fora de quadro, 12 acende a cerâmica e 13 a 15
-acendem os olhos do espírito. A expressão
-de calor usa substituições de CRAM por função, com o contorno protegido.
-O olhar permanece alinhado da primeira mão aberta ao sinal erguido.
-A máscara tem simetria ritual em torno da junta central. O fogo tem
-duas fontes de desenho distintas. As faíscas livres usam P1.
+O [torso fixo](../../data/source_art/scenes/ritual_piloto/torso.png) sucede à
+prancha de estudo A2. As pranchas de [selos](../../data/source_art/scenes/ritual_piloto/selos.png)
+e [ruptura](../../data/source_art/scenes/ritual_piloto/ruptura.png) fornecem
+oito desenhos de aproximação e quatro de abertura. A [prancha B](../../data/source_art/scenes/ritual_piloto/B.png)
+fornece a máscara, as ondas e a faísca. O vínculo com a ficha, as instruções
+de autoria e os hashes das camadas estão em [autoria.json](autoria.json).
 
-PNT alternada em 3000h e 3800h, padrão 0 reservado à faísca. A outra página
-só pode usar posições livres durante a carga. Sem rolagem vertical.
-Atores e grandes massas de fogo em BG, brasas 8 × 8 em SAT independente.
-O ponto mais caro para revisão é a troca da máscara para a onda de
-fogo com faíscas no ar, cor nova e som. Antes da tradução, o limite
-de trabalho é seis faíscas simultâneas e nenhuma outra entrada de SAT.
-A folha gerada e os hashes das pranchas fixam o que efetivamente entrou.
-O planejamento precisa de revisão de quadro, movimento, áudio e pior
-VBlank na ROM antes de qualquer promoção.
+O torso de 176 × 176 ocupa (40,16). A paleta de fundo usa 1–4 para capuz
+e máscara, 5–6 para a gola, 9–11 para pele e 14 para a faixa. A luz varia
+nas sombras e nas chamas laterais (7, 8, 12, 15). P1 reserva 0 para
+transparência e 13 para o contorno preto das mãos. A cobertura de cada
+tinta é reduzida antes da indexação. Verde da chave fica fora da pele.
 
-## Exposição R2 e autoria
-
-O roteiro e a montagem do piloto são originais. As duas pranchas de
-autoria vieram do ImageGen do coordenador. [A2](../../data/source_art/scenes/ritual_piloto/A2.png)
-adapta a ficha acima em seis ações. [B](../../data/source_art/scenes/ritual_piloto/B.png)
-fornece dois desenhos da máscara, duas chamas e a ponta da faísca.
-O empacotador lê o SHA do anexo no registro de origem e confere o arquivo.
-Grava os SHA das pranchas e do payload em `visual.json`.
-
-| Intervalo NTSC [início, fim) | Mudança publicada |
+| Campos NTSC, fim exclusivo | Marcas |
 | --- | --- |
-| 0–32 | Faixa de ouro seguida do olhar. Palmas afastadas. |
-| 32–60 | Antebraços convergem e o fogo começa na base das mangas. |
-| 60–88 | Palmas juntas. Acento de contato. |
-| 88–116 | Trava dos dedos. Chamas nas bordas. |
-| 116–214 | Sinal erguido. A voz entra em 124 e a luz oscila pelas bordas. |
-| 214–246 | Abertura das mãos e resposta do traje à luz. |
-| 246–278 | Os olhos antecedem o rosto da máscara. |
-| 278–310 | Grito e mudança na cor da cerâmica. |
-| 310–342 | Chama larga. |
-| 342–408 | Segunda onda com centro redesenhado. Dissipação em 374, preto em 402. |
+| 0–56 | As mãos sobem, freiam e se aproximam em arcos, tocando as pontas antes do contato das palmas. |
+| 56–114 | Palmas, cruzamento, flexão, trava e extensão dos indicadores nos campos 56, 67, 77, 86, 96 e 105. |
+| 114–214 | Indicadores juntos, mãos oscilam quatro pixels com o fôlego. Fala em 124. |
+| 214–246 | Destravar, soltar, abrir e projetar as palmas em 214, 222, 230 e 238. |
+| 246–310 | Olhos e rosto do espírito, mandíbula aberta em 278. |
+| 310–408 | Ondas de fogo em 310 e 342. Dissipação em 374 e preto em 402. |
 
-A figura de 176 × 176 se apoia em (40, 16). O recorte comum até y79
-trava o eixo do olhar. O entrelace conserva o desenho central assimétrico.
-O restante usa a metade esquerda e flips horizontais para caber em VRAM.
-A primeira versão perdia a cor amarela e deixava a manga terminar em
-uma linha reta. Na R2 as sombras das bordas ficam atrás das chamas, o
-branco tem índice estável e apenas a sombra recebe a luz quente. Ainda
-há simetria no fogo e a pose dos indicadores é sustentada durante a voz.
-A animação entre gestos ocorre por cortes. Não há interpolação dos dedos.
+A postura independe das coordenadas de tela. A SAT tem seis fileiras de
+oito peças de 8 × 16 para as mãos e seis faíscas acima delas. Os pares de
+padrões 0–1 e 2–3 guardam a faísca e o vazio. Os dois blocos de 92 padrões
+alternam entre exibição e carga. O torso começa em 188. A máscara aproveita
+o primeiro bloco quando o último gesto ocupa o segundo. As PNTs alternam
+entre 3800h e 3000h. O retorno à luta exigirá restaurar mapa, SAT, modo de
+sprite, paletas, áudio, scroll e interrupções. Esta candidata é isolada.
 
-A página em preparação reúne os pares de padrões por igualdade exata.
-Ocupação máxima planejada de 347 posições com a faísca, entre o sinal e a
-abertura das mãos. A primeira carga acontece com display desligado. Cada
-chamada de `ritual_frame` em VBlank emite até 256 bytes de padrões ou PNT
-mais 16 de CRAM e 19 de SAT. Durante a voz, o limite para padrões ou PNT
-é 64 bytes. Os cinco bancos visuais começam no banco 4 do slot 2. O dono
-do loop chama `ritual_init` uma vez por entrada antes de ligar a tela.
-No retorno à luta, o consumidor precisa restabelecer R2, R6, SAT, mapa,
-paletas, áudio, scroll e handlers. A integração permanece fora deste ensaio.
+## Reprodução
 
-## Conferência
-
-Executar da raiz do SMSForge com o wrapper do projeto. Um destino novo
-evita atualizar a evidência de uma ROM anterior.
+Gerar nesta ordem pelo ambiente do wrapper. O modelo local fica em
+`.runtime/ritual-tts` com os dois arquivos `faber.onnx` e `faber.onnx.json`
+de [Piper pt_BR-faber-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium).
+A receita confere os hashes desse modelo e da tomada “Sol negro, desperta!”.
 
 ```sh
 project=SMS_projects/master_of_fighters
 src=$project/tools/ritual_piloto
 art=$project/data/source_art/scenes/ritual_piloto
-out=$project/out/diagnostics/ritual_piloto_r2
-tools/sms_wrapper/run_host.sh rtk proxy python -B "$src/pack_ritual.py" --art-a "$art/A2.png" --art-b "$art/B.png" --out "$out"
-tools/sms_wrapper/run_host.sh rtk proxy python -B "$src/conferir_visual.py" "$out"
+out=$project/out/diagnostics/ritual_piloto_r6
+export PYTHONPATH="$PWD/.runtime/ritual-tts/lib:$PWD/tools/sms_wrapper"
+tools/sms_wrapper/run_host.sh rtk proxy python "$src/locucao.py" .runtime/ritual-tts
+tools/sms_wrapper/run_host.sh rtk proxy python "$src/pack_ritual.py" --art-a "$art/A2.png" --art-b "$art/B.png" --out "$out"
+tools/sms_wrapper/run_host.sh rtk proxy python "$src/conferir_visual.py" "$out"
+tools/sms_wrapper/run_host.sh rtk proxy python "$src/trilha.py"
+tools/sms_wrapper/run_host.sh rtk proxy python "$src/manifest.py"
 ```
 
-A verificação offline reconstrói padrões, flips, paleta e faíscas. O
-comparador aceita `--rgb24 ARQUIVO --primeiro CAMPO` para o trecho
-contínuo de 408 campos. `exposicoes.png` é uma folha de previsão.
-`marcas.json` separa a voz do corte e testa os recortes dos olhos e
-das mãos. Os testes do pacote não medem o VBlank. A sessão privada,
-os testes de input e de som, o julgamento do movimento e a aprovação
-da atuação são verificações separadas.
+Com margem medida, executar `build_inner.py` com esse manifesto num
+destino novo, depois `qa.py REV SESSAO` e `apresentar.py PASTA_QA`.
+Cotejar os 408 campos com `conferir_visual.py OUT --rgb24 ARQUIVO`.
+Verificar as mãos na aproximação e na ruptura a 1×. Escutar a tomada
+gravada no emulador, inclusive a pausa e o ataque após a última sílaba.

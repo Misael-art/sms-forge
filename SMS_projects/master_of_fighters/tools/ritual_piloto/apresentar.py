@@ -50,3 +50,13 @@ for i,n in enumerate([47,103,162,228,293,355]):
     with Image.open(q/f'campo-{n:03d}.png') as frame:
         proof.paste(frame,(i%3*256,i//3*192))
 proof.save(q/'capturas.png')
+
+# Entregar o mesmo som do emulador, sem filtro, para escuta da invocação.
+write(q/'fala-emulicious.wav',sr,x[start+round(124*sr/hz):start+round(214*sr/hz)])
+pixels=Path(video['raw_rgb24'])
+assert sha256(pixels.read_bytes()).hexdigest()==video['raw_sha256']
+frames=np.memmap(pixels,dtype=np.uint8,mode='r').reshape(-1,192,256,3)
+gestos=Image.new('RGB',(4*256,3*192))
+for i,f in enumerate((23,47,59,71,81,91,99,108,141,217,231,243)):
+    gestos.paste(Image.fromarray(frames[f]),(i%4*256,i//4*192))
+gestos.save(q/'gestos.png')

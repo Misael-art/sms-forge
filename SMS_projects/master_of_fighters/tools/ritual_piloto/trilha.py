@@ -1,65 +1,90 @@
 """A Boca do Sol. Trilha original em ticks NTSC e locução sintética pt-BR."""
 import hashlib
 import json
-import subprocess
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 from scipy import signal
 
 PROJECT=Path(__file__).resolve().parents[2]
-OUT=PROJECT/'out/diagnostics/ritual_piloto_r2'
+OUT=PROJECT/'out/diagnostics/ritual_piloto_r6'
 BANK=16384
 TOTAL=408
 SPEECH=124
 BREAK=214
-N=158
+N=131
 
 
 def voz():
-    # Two distinct inflections, first a low call, then an accented imperative.
-    sample_rate=22050
-    wave=np.zeros(round(sample_rate*1.5))
-    takes=[]
-    for i,(words,at,pitch,rate) in enumerate([('Sol negro',.018,27,156),('Desperta!',.76,43,153)]):
-        path=OUT/f'voz-{i}.wav'
-        args=['espeak-ng','-v','pt-br+m3','-s',str(rate),'-p',str(pitch),'-a','150','-z']
-        subprocess.run(args+['-w',str(path),words],check=True)
-        sr,x=wavfile.read(path)
-        assert sr==sample_rate
-        x=x.astype(float)/32768
-        start=round(at*sr)
-        wave[start:start+len(x)]+=x
-        takes.append(dict(args=args,words=words,at=at,samples=len(x),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-    # Presence over the PSG, short reflections and room tail.
-    filt=signal.butter(3,[95,3720],btype='bandpass',fs=sr,output='sos')
-    wave=signal.sosfilt(filt,wave)
-    wave+=.48*signal.sosfilt(signal.butter(2,1500,btype='highpass',fs=sr,output='sos'),wave)
-    for delay,gain in [(0.024,.23),(.068,.16),(.104,.09)]:
-        d=round(sr*delay)
-        wave[d:]+=wave[:-d].copy()*gain
-    wave=np.tanh(5.6*wave)
-    # 158 samples per field. The gap around VBlank holds the last value.
-    # Sample on the Z80 clock. End each burst on the same DC bias so the
-    # scheduler window never holds an arbitrary loud vowel for several ms.
-    offsets=(np.arange(90)[:,None]*59736+np.arange(N)*312)*sr/3579545
-    out=np.interp(offsets,np.arange(len(wave)),wave,right=0)
-    out[:,:3]*=[.2,.55,.82]
-    out[:,-4:]*=[.88,.60,.29,0]
-    out=out.ravel()
-    out*=np.minimum(1,np.arange(len(out))[::-1]/260)
-    # Tone 0+1 driven by two logarithmic volume latches. Choose the nearest
-    # representable sum, keeping the same DAC midpoint between fields.
-    v=np.r_[10**(-np.arange(15)/10.),0.]
-    levels=(v[:,None]+v[None,:]).ravel()
-    target=.82+.78*np.clip(out,-1,1)
-    codes=np.abs(target[:,None]-levels).argmin(axis=1).astype('uint8')
-    assert len(codes)==90*N
-    # Monotonic ordering avoids swapping the oscillators on repeated values.
-    lookup=bytes(0x90+(k>>4) for k in range(256))+bytes(0xb0+(k&15) for k in range(256))
-    buf=codes.tobytes().ljust(0x3e00,b'\xff')+lookup
+    path = OUT/'invocacao.wav'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == 'f3c47407d4a91ca06163281c82b931963cdb02dc6595588994284c1fccf4e9a3'
+    sr, x = wavfile.read(path)
+    assert sr == 22050
+    # Preservar sibilantes e a consoante final, retirar só o silêncio nas
+    # pontas e uma parte da pausa interna. Não somar ecos ao canal de voz.
+    z = np.concatenate([x[2756:19000], x[20760:36824]]).astype(float)/32768
+    def filt(w, kind, freq, order=3):
+        return signal.sosfiltfilt(signal.butter(order, freq, btype=kind,
+                                               fs=sr, output='sos'), w)
+    z = filt(z, 'highpass', 85)
+    z += .48*filt(z, 'highpass', 1450)
+    env = np.sqrt(np.maximum(filt(z*z, 'lowpass', 14, 2), .002))
+    z = filt(z / env**.58, 'lowpass', 3320, 6)
+    total = 89*N+92
+    z = signal.resample(z, total)
+    z = np.tanh(z*1.6/np.percentile(abs(z), 99.9))
+    wavfile.write(OUT/'entrada-dac.wav', 7850, (z*30000).astype('int16'))
+    # A soma dos três canais permite níveis intermediários à escala log.
+    v = np.r_[10.**(-np.arange(15)/10.), 0.]
+    from itertools import combinations_with_replacement
+    triples = np.array(list(combinations_with_replacement(range(16),3)))
+    gains = v[triples].sum(axis=1)
+    # Otimizar a trajetória das três atenuações na própria fala. Durante
+    # uma transição, primeiro um e depois dois canais já têm valor novo.
+    # Minimizar o erro nesses dois instantes evita estalos nas consoantes.
+    targets = 1.29 + 1.23*z
+    targets[np.abs(z)<.012] = 1.29
+    fade = np.linspace(0, 1, 60)**2
+    targets[:60] *= fade
+    targets[-60:] *= fade[::-1]
+    volt = v[triples]
+    partial = np.cumsum(volt,axis=1)[:,:2]
+
+    def solve(allowed):
+        order = allowed[np.argsort(gains[allowed])]
+        center = np.searchsorted(gains[order], targets)
+        near = order[np.clip(center[:,None]+np.arange(-9,9), 0, len(order)-1)]
+        loss = (targets[:,None]-gains[near])**2
+        previous = np.zeros(18)
+        back = np.empty_like(near)
+        values = partial[near]
+        for i in range(1, len(near)):
+            diff = values[i,:,None]-values[i-1,None,:]
+            diff -= (targets[i]-targets[i-1])*np.array([.33,.67])
+            cost = previous[None,:]+.052*np.sum(diff**2,axis=-1)
+            back[i] = cost.argmin(axis=1)
+            previous = cost.min(axis=1)+loss[i]
+        j = previous.argmin()
+        answer = np.empty(len(near),int)
+        for i in reversed(range(len(near))):
+            answer[i] = near[i,j]
+            if i:
+                j = back[i,j]
+        return answer
+
+    counts = np.bincount(solve(np.arange(len(gains))), minlength=len(gains))
+    idx = np.argsort(-counts)[:256]
+    lookup = (triples[idx]+[0x90,0xb0,0xd0]).T.astype('uint8').tobytes()
+    inverse = np.zeros(len(gains), 'uint8')
+    inverse[idx] = np.arange(256)
+    codes = inverse[solve(idx)].tobytes()
+    visual = (OUT/'voz-vdp.bin').read_bytes()
+    assert len(visual) == 89*28 and len(codes) <= 0x3000
+    buf = (codes.ljust(0x3000,b'\xff')+visual).ljust(0x3d00,b'\xff')+lookup
     assert len(buf)==BANK
-    return buf,takes
+    return buf, dict(text='Sol negro, desperta!', model='pt_BR-faber-medium',
+                     source=hashlib.sha256(path.read_bytes()).hexdigest(),
+                     samples=len(codes), levels=len(set(gains[idx])))
 
 
 def score():
@@ -91,12 +116,8 @@ def score():
     for t in [15,23,46,73,80,102,109,230,238,262,270,294,302,326,334,358,366]:
         note(2,t,6,52 if t%4 else 47,6)
         hit(t,3,9,4)
-    for t in [26,54,82,110,207,239,272,303,336]:
+    for t in [26,54,82,110,239,272,303,336]:
         for j in range(6):events[t+j][3]=(5,13-j)
-    for t in [124,152,180]:
-        note(2,t,24,52 if t!=152 else 53,11)
-    for j in range(24):
-        events[190+j][2]=(round(990-75*(j//3)),13-j//5)
     for t in (214,278,310,342):
         note(1,t,15,53,4,22)
     note(2,374,26,52,4)
@@ -104,8 +125,11 @@ def score():
     buf=bytearray()
     prev=[None]*4
     for t,state in enumerate(events):
+        if SPEECH < t < BREAK:
+            continue  # O DAC é dono dos 89 campos seguintes
         for ch in range(4):
-            if SPEECH<=t<BREAK and ch<2:
+            if t==SPEECH:
+                buf.append(0x9f|(ch<<5))
                 prev[ch]=None
                 continue
             last=prev[ch]
@@ -130,7 +154,7 @@ def write():
     assert len(song)<BANK
     (OUT/'ritual_audio.bin').write_bytes(song.ljust(BANK,b'\xff')+pcm)
     report=dict(title='A Boca do Sol',music='original',voice=takes,rate=22050,field_samples=N,
-                voice_range=[SPEECH,BREAK],dac='PSG 0 + 1',ticks=TOTAL,
+                voice_range=[SPEECH,BREAK],dac='PSG 0 + 1 + 2',ticks=TOTAL,
                 sha256={f:hashlib.sha256((OUT/f).read_bytes()).hexdigest() for f in ('sol.psg','ritual_audio.bin')})
     (OUT/'audio.json').write_text(json.dumps(report,indent=2))
     print(report['sha256'])

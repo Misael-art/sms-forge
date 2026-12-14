@@ -22,35 +22,162 @@ static volatile uint8_t rt_irq;
 static void ritual_irq(void) { ++rt_irq; }
 __sfr __at(0x7f) ritual_sound;
 
-/* 158 pairs of latched attenuation writes per field. 312 T per pair
-   except the final branch. The lookup pages occupy BE00 and BF00.
-   No DI. The next frame must still poll input and commit the pending map. */
-static void ritual_pcm(const uint8_t *p) __z88dk_fastcall __naked {
-    p;
+/* NTSC, modo 192. O VCounter conta 0..218 e 213..255. Uma amostra
+   a cada duas linhas. Cada chamada dispõe de 456 T para som e vídeo.
+   A página BD/BE/BF contém o trio de atenuações de cada código.
+   Só a IRQ de quadro fica suspensa. O VBlank continua lendo o controle,
+   publicando as cores, os Y de 48 peças, as brasas e as sondas. */
+static volatile uint8_t rt_keys;
+static void ritual_pcm(void) __naked {
     __asm
-        ld b,#158
-        ld d,#0xbe
+        exx
+        ld hl,#0xb000
+        ld c,#0xbe
+        exx
+        ld hl,#0x8000
+        ld bc,#0x5a00
+91000$:
+        call 91010$
+        ld a,c
+        cp #184
+        jr nz,91000$
+        ld a,#91
+        sub b
+        ld (_rt_voice_fields),a
+        dec b
+        ret z
 91001$:
+        call 91010$
+        ld a,c
+        cp #192
+        jr nz,91001$
+        call 91010$
+        in a,(#0xdc)
+        cpl
+        and #0x30
+        ld e,a
+        ld a,(_rt_keys)
+        cpl
+        and e
+        jr z,91002$
+        ld a,#1
+        ld (_rt_skip),a
+        ret
+91002$:
+        ld a,e
+        ld (_rt_keys),a
+        xor a
+        out (#0xbf),a
+        ld a,#0xc0
+        out (#0xbf),a
+        call 91010$
+        call 91020$
+        call 91010$
+        call 91020$
+        call 91010$
+        xor a
+        out (#0xbf),a
+        ld a,#0x7f
+        out (#0xbf),a
+91003$:
+        call 91010$
+        exx
+        ld a,(hl)
+        inc hl
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        nop
+        nop
+        out (#0xbe),a
+        exx
+        ld a,c
+        cp #212
+        jr nz,91003$
+        call 91010$
+        exx
+        outi
+        outi
+        outi
+        outi
+        outi
+        outi
+        exx
+        in a,(#0x7e)
+        ld (_rt_line),a
+        cp #214
+        jr c,91004$
+        ld a,(_rt_voice_late)
+        inc a
+        ld (_rt_voice_late),a
+91004$:
+        call 91010$
+        ld de,(_rt_tick)
+        inc de
+        ld (_rt_tick),de
+        ld de,(_rt_presented)
+        inc de
+        ld (_rt_presented),de
+        call 91010$
+        call 91010$
+        ld c,#214
+91005$:
+        call 91010$
+        ld a,c
+        or a
+        jr nz,91005$
+        jp 91000$
+91010$:
+        in a,(#0x7e)
+        cp c
+        jr nz,91010$
         ld e,(hl)
         inc hl
+        ld d,#0xbd
         ld a,(de)
         out (#0x7f),a
         inc d
         ld a,(de)
         out (#0x7f),a
-        dec d
-        ld c,#15
-91002$:
-        dec c
-        jr nz,91002$
-        djnz 91001$
+        inc d
+        ld a,(de)
+        out (#0x7f),a
+        inc c
+        inc c
+        ret
+91020$:
+        exx
+        outi
+        outi
+        outi
+        outi
+        outi
+        outi
+        outi
+        outi
+        exx
         ret
     __endasm;
 }
 
 static void ritual_run(void) {
     uint16_t frame;
-    const uint8_t *sample=(const uint8_t *)0x8000;
     uint8_t epoch, prev, line;
     SMS_displayOff();
     ritual_init();
@@ -59,6 +186,7 @@ static void ritual_run(void) {
     rt_tick=0;
     rt_last_line=rt_voice_fields=rt_voice_late=rt_missed=0;
     rt_overrun=0;
+    rt_skip=0;
     rt_status=1;
     prev=(uint8_t)SMS_getKeysStatus();
     SMS_setFrameInterruptHandler(ritual_irq);
@@ -84,19 +212,21 @@ static void ritual_run(void) {
            field. The DAC completion and deadline probes are independent. */
         rt_tick=frame+1;
         ++rt_presented;
-        if(frame>=RITUAL_VOICE_START && frame<RITUAL_VOICE_START+90) {
+        if(frame==RITUAL_VOICE_START) {
             SMS_mapROMBank(3);
-            if (frame==RITUAL_VOICE_START) {
-                ritual_sound=0x81; ritual_sound=0x00;
-                ritual_sound=0xa1; ritual_sound=0x00;
-            }
-            line=SMS_getVCount();
-            if (line>=192 && line<224) {
-                while (SMS_getVCount()<224) {}
-                ritual_pcm(sample);
-                ++rt_voice_fields;
-            } else ++rt_voice_late;
-            sample+=158;
+            rt_keys=prev;
+            SMS_VDPturnOffFeature(VDPFEATURE_FRAMEIRQ);
+            ritual_sound=0xff;
+            ritual_sound=0x80; ritual_sound=0x00;
+            ritual_sound=0xa0; ritual_sound=0x00;
+            ritual_sound=0xc0; ritual_sound=0x00;
+            ritual_pcm();
+            ritual_sound=0x9f; ritual_sound=0xbf; ritual_sound=0xdf;
+            line=SMS_VDPControlPort;
+            SMS_VDPturnOnFeature(VDPFEATURE_FRAMEIRQ);
+            if(rt_skip) break;
+            prev=rt_keys;
+            frame+=89;
         }
         if (epoch!=rt_irq) ++rt_missed;
     }

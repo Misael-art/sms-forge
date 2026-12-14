@@ -2,19 +2,21 @@
 
 ## Perfil MOF_RITUAL_PILOT · candidata independente
 
-O [runtime](../tools/ritual_piloto/ritual.inc) alterna as PNTs em 3000h
-e 3800h. O slot 2 recebe partitura no banco 2, PCM no 3 e visuais em
-4–8. A [receita de som](../tools/ritual_piloto/trilha.py) sintetiza
-«Sol negro, desperta!» em pt-BR com eSpeak NG. A cada campo de [124,214),
-o Z80 lê 158 índices e escreve pares de atenuação nos canais 0 e 1.
-Cada par ocupa 312 ciclos salvo o último salto. O período de publicação
-fica livre entre blocos. O canal 2 mantém a base. As sondas distinguem
-publicação do campo, término de áudio, perdas de prazo e ação do botão.
-A interrupção do ritual silencia as quatro vozes. A captura usa o monitor
-privado com ganho de 18,06 dB. A [sincronização](../out/qa/ritual_piloto/t3/sincronia.json)
-usa dez ataques. No recorte completo de 408 campos o WAV tem 98% de
-atividade. O arquivo bruto com espera antes e depois mede 76%.
-Os comandos, freeze de luta, restauração de arena e PAL não foram validados.
+O [runtime](../tools/ritual_piloto/ritual.inc) alterna PNT em 3000h e
+3800h. O slot 2 recebe partitura no banco 2, voz e suas atualizações de
+vídeo no 3 e visuais em 4–12. A [receita de áudio](../tools/ritual_piloto/trilha.py)
+parte da tomada sintética [Faber pt-BR](../tools/ritual_piloto/locucao.py).
+De 124 a 213 o Z80 suspende a IRQ de quadro, controla o tempo pelo
+VCounter NTSC e escreve três atenuações a cada duas linhas. São 89 blocos
+de 131 amostras e 92 no último, deixando tempo para restaurar a IRQ.
+A VBlank intercala paleta, posições Y, controle e sondas entre amostras.
+A partitura aguarda esses 89 campos adicionais e retoma em 214.
+A saída por botão silencia os quatro canais.
+
+A [sincronização](../out/qa/ritual_piloto/t6/sincronia.json) usa dez
+acentos. Monitor privado a 200%, atividade de 98% nos 408 campos.
+A captura de fala usa o mesmo WAV, sem pós-processamento. PAL,
+freeze de combate e restauração de arena permanecem fora do piloto.
 
 ## Integração G5 entre o elenco e os especiais
 
