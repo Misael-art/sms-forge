@@ -1,5 +1,14 @@
 # 15-tdd — master_of_fighters
 
+## Caminho da jornada de luta
+
+Com MOF_ALIS_MATCHUP=2, mof_chapter_match chama mof_faceoff no banco 60.
+O slot 0 lê as páginas 162–169 e volta a zero antes de carregar a arena.
+A música de combate permanece no banco 61. Na inicialização da arena,
+mof_round_call restaura o céu de cada aviso antes de iniciar MOF_PLAY.
+O laço lê os botões mantidos e reativa o raster do porto. O perfil anterior
+continua disponível. Ver [receita e verificação](../tools/fighters_title/plano.md).
+
 ## Montagem do final e perfil da grade
 
 A v003 substitui o corte 1346 do estudo inicial. A retomada no campo

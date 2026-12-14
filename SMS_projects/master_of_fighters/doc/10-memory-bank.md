@@ -1,5 +1,29 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · da escolha ao combate em Palma
+
+[Candidata journey_04](../out/candidates/journey_04/rom/master_of_fighters.sms)
+de SHA-256 `10bdc1e70651d8a6218b0b78c06f83f7f17ef920a2b0497c356a709ebd309520`.
+A v003 oficial continua intacta. [Roteiro técnico e reprodução](../tools/fighters_title/plano.md).
+
+Emulicious NTSC, Arcade, duas sessões privadas encerradas. Confirmação do P1,
+cartão do P2, porto, falas escritas, rodada e comandos direcionais e de ação
+após LUTA. O cronômetro parte de 60 e chega a 58. Placar conferido nas duas
+rotas. O teste de áudio passou em ambas. Execução serial no Jupiter com
+reserva Fôlego de 920 MiB de RAM e 500 MiB de disco.
+
+| Vídeo da sessão | FPS da apresentação inteira | Janelas após liberar o controle, FPS | Diagnóstico |
+|---|---:|---:|---|
+| [Hayato × Alis](../out/qa/fighters_title/viagem04/Fighters-of-Masters.mp4) | 59,119341 | 34,4973 e 31,9545 | [viagem04](../out/qa/fighters_title/viagem04/cadencia.json) |
+| [Alis × Eco](../out/qa/fighters_title/eco04/Fighters-of-Masters.mp4) | 59,119212 | 32,4912 e 30,9572 | [eco04](../out/qa/fighters_title/eco04/cadencia.json) |
+
+Nenhum estouro registrado na apresentação. O teste de cadência reprova o
+combate nas duas rotas. A [base select_02 com Hayato](../out/qa/fighters_title/base03/cadencia.json)
+já ficava em 34,4586 e 32,4929 FPS. Antes da promoção, medir por etapa o ciclo
+de luta a partir de MOF_PLAY, corrigir e repetir as janelas com piso de 58 FPS.
+Os demais modos não foram revalidados neste SHA. Cópia local verificada em
+`.runtime/backups/jj-title-selection-003/journey-04.tar` na raiz do workspace.
+
 ## 14/12/2026 · seleção R2 em revisão visual
 
 A [candidata select_02](../out/candidates/select_02/rom/master_of_fighters.sms)

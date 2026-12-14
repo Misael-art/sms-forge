@@ -17,6 +17,8 @@ base=P/'out/candidates'/sys.argv[1]
 rom=(P/'out/rom' if 'nominal' in sys.argv else base/'rom')/'master_of_fighters.sms'
 climax='climax' in sys.argv
 grid='grid' in sys.argv
+journey='journey' in sys.argv
+hayato='hayato' in sys.argv
 dest=P/'out/qa/fighters_title'/sys.argv[2]
 dest.mkdir(parents=True,exist_ok=False)
 sha=isolated.sha(rom)
@@ -78,6 +80,19 @@ def opening():
     s=state()
     print('opening',s,flush=True)
     assert s['scene']==4 and 0<s['tick']<500
+    if journey:
+        press(16,68)
+        snap('titulo',5)
+        press(16,36)
+        snap('menu',6,0)
+        if 'training' in sys.argv:
+            for _ in range(3):press(2)
+        if 'versus' in sys.argv:
+            for _ in range(2):press(2)
+        press(16,36)
+        if hayato:press(8,36)
+        snap('selection',8,7 if hayato else 0)
+        return
     if climax:
         play(515-s['tick'])
         snap('alerta',4)
@@ -181,8 +196,14 @@ def record():
     source=meta['audio_sink']+'.monitor'
     assert source.startswith('smsforge_')
     subprocess.run(['pactl','set-source-volume',source,'175%'],check=True)
-    inputs=bytearray(1800*2)
-    if grid:
+    count=1100 if journey else 1800
+    duration=1150 if journey else 2030
+    inputs=bytearray(count*2)
+    if journey and 'baseline' in sys.argv:
+        commands=[(70,16),(226,4),(260,8),(295,16),(354,1)]
+    elif journey:
+        commands=[(70,16),(902,4),(936,8),(971,16),(1030,1)]
+    elif grid:
         commands=[(976,16),(1072,16),(1235,8),(1400,4),(1545,2),(1655,32),(1730,32)]
     elif climax:
         commands=[(1080,32),(1160,2),(1230,2),(1300,2),(1370,2),(1440,16),(1510,2),(1570,4),(1620,8),(1670,32),(1730,32)]
@@ -204,7 +225,7 @@ def record():
             lead=pcm.stat().st_size//2
             first=isolated.request(session,'record-start','front','vdp-replay',0xc7d2,38)['first_frame']
             try:
-                while isolated.request(session,'status')['frame']<first+2030:
+                while isolated.request(session,'status')['frame']<first+duration:
                     assert time.monotonic()-start<48
                     time.sleep(.14)
             finally:
@@ -217,7 +238,7 @@ def record():
     b=pcm.read_bytes()
     write_wav(str(dest/'captura.wav'),b)
     log=(spool/'front.commits').read_bytes()
-    assert len(log)==1800*46 and stop['recorded_frames']>=2030
+    assert len(log)==count*46 and stop['recorded_frames']>=duration
     samples=list(struct.iter_unpack('>Q38s',log))
     for ext in ('inputs','commits'):shutil.copy2(spool/('front.'+ext),dest)
     video=spool/'front.rgb'
@@ -227,6 +248,13 @@ def record():
         source=str(video),rgb_sha256=isolated.sha(video),wav_sha256=isolated.sha(dest/'captura.wav'),
         scenes=sorted(set(r[27] for _,r in samples)),route=meta['audio_route'])
     print(report['movie'],flush=True)
+    if journey:
+        result=snap('final')
+        assert result['phase']==2 and result['hero']==int(not hayato)
+        required={8,3} if 'baseline' in sys.argv else {8,9,10,11,12,13,14,3}
+        assert required<=set(report['movie']['scenes'])
+        if full:fps('fight_fps')
+        return
     snap('final',5)
     assert {4,5,6,8 if grid else 7}<=set(report['movie']['scenes'])
 

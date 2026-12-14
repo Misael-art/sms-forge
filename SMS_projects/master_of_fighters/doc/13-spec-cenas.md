@@ -1,5 +1,16 @@
 # 13-spec-cenas — master_of_fighters
 
+## Entrada de combate · perfil 2
+
+[Plano por campo](../tools/fighters_title/plano.md) e
+[contagens do empacotador](../out/diagnostics/fighters_journey/origem.json).
+Picos calculados para os pacotes visíveis de entrada, encontro e porto
+de 238, 256 e 132 bytes. As faíscas ocupam até dois sprites por linha.
+Carga de até 1792 bytes por campo com vídeo desligado. Na arena os avisos
+reutilizam os padrões 432–447. O primeiro aviso atualiza também o placar
+de Hayato em dois lotes de 96 bytes. O corredor de sondas mantém
+[33 bytes de folga](../out/candidates/journey_04/corridor.json).
+
 ## Cenas 04 e 01 · integração v003 e estudo de seleção
 
 O retorno comum às cinco duplas é o campo 783. O disparo começa em 1239,

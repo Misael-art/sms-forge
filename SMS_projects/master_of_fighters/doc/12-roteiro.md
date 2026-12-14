@@ -1,5 +1,14 @@
 # 12-roteiro — master_of_fighters
 
+## Encontro jogável em Palma
+
+A sombra antecede cada retrato. Os olhos se cruzam e uma descarga acende
+o VS. A tela fecha em uma cor e abre pelo centro sobre o porto. A sombra
+do nome chega da direita, seguida das letras douradas. O cais desliza para
+a esquerda até as faixas saírem. Hayato diz “Em guarda!” e Alis responde
+“Vamos lá!”. Na outra dupla, Alis diz “Por Palma!” e o Eco desafia “Prove!”.
+Entra ROUND 1, seguido de 3, 2, 1 e LUTA!
+
 ## Fighters of Masters · título e escolha
 
 No último ataque musical de Mundos em Choque, duas massas de letras

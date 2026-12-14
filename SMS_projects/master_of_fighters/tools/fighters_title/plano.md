@@ -76,3 +76,38 @@ de seleção. Ambos já estão aplicados no checkout local.
    piloto antes de `apresentar.py`. A primeira versão desligava o vídeo
    um campo cedo. Uma câmera aparentemente correta e 521 coincidências
    não detectariam o preto que interrompia a passagem no último campo.
+
+## Do seletor R2 ao primeiro comando
+
+O perfil MOF_ALIS_MATCHUP=2 substitui a página 60 do antigo VS e preserva
+a música da 61. Executar jornada.py após escolha.py. O recibo identifica
+a v2 da grade usada para extrair os padrões do porto e as fontes de áudio.
+Os dados de apresentação entram a partir do banco 162. O perfil 1 continua
+com o encontro anterior. As páginas do sorteio de abertura ficam intocadas.
+
+| Campos locais, fim exclusivo | Encenação e foco | Som e saída |
+|---|---|---|
+| 0–60 e 60–120 | P1 à direita do próprio rastro, P2 entra do sentido oposto. Sombra, cor, assentamento e piscada | Trecho do encontro da abertura |
+| 120–258 | Corte diagonal. VS na descarga, faíscas, nomes e olhares convergentes. Mundo do P2 sob a faixa direita | O último pulso antecede o corte uniforme |
+| 258–450 | A janela central abre, segura e abre de novo. A sombra do nome entra antes da face dourada. O porto percorre 48 px à esquerda | Pulso de Dois Mundos |
+| Arena, 0–144 | Lutadores reais. Fala do P1 e resposta de Alis ou de seu Eco, acima de cada lado | Somente no primeiro round |
+| Chamada, 0–156 | Round por 48 campos, 3, 2 e 1 por 24 cada, LUTA! por 36 | Acentos PSG. Ao retirar a chamada, liberar o controle e o relógio e iniciar o tema da luta |
+
+O motor atual fixa Alis no segundo controle. Contra Alis, o oponente é
+o Eco de Palma. O cartão continua associado a Phantasy Star nas duas rotas.
+O prólogo de Alis em História conserva seu retorno à grade.
+Para registrar a transição use replay.py CANDIDATA ID journey movie.
+Acrescente hayato para trocar o P1, versus ou training para mudar o modo,
+e full para medir o jogo após o último comando. Use apresentar.py com a
+pasta da gravação para reproduzir a saída do VDP com o áudio da sessão.
+
+A receita usa a ROM select_02 com SHA fixo e os módulos locais encontro,
+mundos_cels e pack_mundos_cels. Após gerar a candidata com o manifesto
+`out/diagnostics/fighters_journey/build.json`, executar `jornada.py ROM` para
+comparar o conteúdo das oito páginas novas, a abertura e a música de luta.
+Executar `conferir_jornada.py --self-check` e depois `conferir_jornada.py PASTA`
+na pasta de cada replay. O relatório cadencia.json inclui as transferências
+no intervalo completo da apresentação. As duas janelas de 120 campos de
+combate contam separadamente para o piso de 58 FPS. Em journey_04 o teste
+reprova nesse trecho. Para comparação com select_02, usar baseline tanto
+na gravação quanto na conferência.

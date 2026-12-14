@@ -1,5 +1,14 @@
 # 11-gdd — master_of_fighters
 
+## Apresentação da arena após a escolha
+
+A confirmação que inicia uma luta apresenta a dupla efetiva. O VS entre
+os olhares e a legenda sob a faixa do P2 anunciam o mundo do adversário.
+O elenco jogável atual enfrenta Alis ou seu Eco no porto de Palma, mundo
+de Phantasy Star. O sorteio de abertura permanece independente. A fala
+escrita de cada lado abre a primeira rodada. As chamadas de rodada e a
+contagem precedem a liberação do relógio e dos controles.
+
 ## Continuidade do título e seleção
 
 Após o encontro sorteado, a v003 intercala J.J. com o duelo e entrega

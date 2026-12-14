@@ -322,12 +322,22 @@ void mof_chapter_menu(void)
 #include "alis_chapter_menu.inc"
 #endif
 
+#include "../inc/fighters_journey.h"
 void mof_chapter_match(void)
 {
     chapter.wins[0]=chapter.wins[1]=chapter.round=0;
+#ifdef MOF_JOURNEY
+    {
+        battle_stop();
+        PSGStop();
+        SMS_mapROMBank(MOF_JOURNEY);
+        mof_faceoff();
+    }
+#else
     mof_chapter_theme(mof_presentation->battle_song);
 #ifdef MOF_ALIS_MATCHUP
     if (!chapter.story && versus_pair) show_matchup(1);
+#endif
 #endif
 }
 

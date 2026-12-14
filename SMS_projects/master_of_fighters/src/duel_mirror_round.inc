@@ -259,6 +259,7 @@ static void guardians_arena(void)
 }
 #endif
 
+#include "../inc/fighters_journey.h"
 void main(void)
 {
     uint8_t n1, n2, submit_epoch, epoch, deadline, line, row, col, p1, p2;
@@ -344,7 +345,11 @@ restore_arena:
 #endif
     mof_missed_epochs = mof_repertoire_delayed = mof_repertoire_fault = 0u;
 #if defined(MOF_ALIS_CHAPTER)
+#ifdef MOF_JOURNEY
+    mof_chapter_hud(255u);
+#else
     mof_chapter_hud(chapter.phase==MOF_CINEMA_FALL ? 255u : chapter.round-1u);
+#endif
     held[0]=held[1]=0;
 #else
     mof_duel_audio_init();
@@ -355,6 +360,19 @@ restore_arena:
     /* Raster register writes disturb the VDP address latch. Enable them
        only after both costumes, the SAT, the HUD and the map are loaded. */
     SMS_waitForVBlank();
+#ifdef MOF_JOURNEY
+    if (chapter.phase==MOF_ROUND) {
+        SMS_mapROMBank(MOF_JOURNEY);
+        SMS_displayOn();
+        mof_round_call();
+        mof_chapter_theme(mof_presentation->battle_song);
+        pad=SMS_getKeysStatus();
+        held[0]=pad&48u;
+        held[1]=(pad>>6)&48u;
+        SMS_waitForVBlank();
+        submit_epoch=vblank_epoch;
+    }
+#endif
     mof_port_raster_start();
 #endif
     SMS_displayOn();
@@ -371,6 +389,7 @@ restore_arena:
         p2=clean_directions(p2);
 #endif
 #if defined(MOF_ALIS_CHAPTER)
+#ifndef MOF_JOURNEY
         if (chapter.phase==MOF_ROUND || chapter.phase==MOF_FIGHT_CALL) {
             SMS_waitForVBlank();
             mof_chapter_hud(chapter.phase==MOF_ROUND ? chapter.round-1u : 3);
@@ -387,6 +406,7 @@ restore_arena:
             submit_epoch=vblank_epoch;
             continue;
         }
+#endif
         SMS_mapROMBank(MOF_RULE_BANK);
         if (chapter.phase==MOF_RESULT) {
 #ifdef MOF_ALIS_COMBAT
