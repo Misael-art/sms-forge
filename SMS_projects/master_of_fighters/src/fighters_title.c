@@ -98,18 +98,19 @@ static void shine(uint8_t view,uint8_t t)
 /* The seven unavailable cards never enter the fighter-ID path. */
 static void cast_sprites(uint8_t hayato,uint8_t clock)
 {
-    const uint8_t *tiles=ui_cast+(hayato ? 26u : 0u);
+    const uint8_t *tiles=ui_cast+(hayato ? 42u : 0u);
     uint8_t x=hayato ? 117u : 85u, y=hayato ? 115u : 51u;
     uint8_t i;
     SMS_initSprites();
-    SMS_addSprite(x,y,tiles[24]);
-    SMS_addSprite(x+8u,y,tiles[25]);
-    if (clock&16u) tiles+=12;
-    for (i=0;i<4;i++) {
-        y=79u+8u*i;
-        SMS_addSprite(209,y,*tiles++);
-        SMS_addSprite(217,y,*tiles++);
-        SMS_addSprite(225,y,*tiles++);
+    SMS_addSprite(x,y,tiles[40]);
+    SMS_addSprite(x+8u,y,tiles[41]);
+    if (clock&16u) tiles+=20;
+    for (i=0;i<5;i++) {
+        y=125u+8u*i;
+        SMS_addSprite(55,y,*tiles++);
+        SMS_addSprite(63,y,*tiles++);
+        SMS_addSprite(71,y,*tiles++);
+        SMS_addSprite(79,y,*tiles++);
     }
 }
 

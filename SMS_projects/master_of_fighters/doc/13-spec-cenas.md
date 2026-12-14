@@ -6,10 +6,12 @@ O retorno comum às cinco duplas é o campo 783. O disparo começa em 1239,
 o clarão em 1261 e a passagem à marca definitiva em 1305. Conferir todo o
 intervalo do J.J. por framebuffer, incluindo o azul da transição.
 Na candidata, a grade começa em (88,56) com nove células de 32 × 32.
-O cartão ativo recebe a etiqueta 1P e a prévia de guarda tem duas poses
-de 24 × 32. A cena usa 441 padrões com Alis e
-443 com Hayato, incluindo as miniaturas. São 14 sprites com pico de três
-por linha. [Fontes, cores e hashes](../out/diagnostics/fighters_select/origem.json).
+A etiqueta 1P acompanha o cartão ativo. A miniatura de 32 × 40 em (55,125)
+alterna duas guardas a cada 16 campos. Termina em x86, y164, antes da
+grade e da placa do nome. O painel direito contém só a identificação 2P.
+A revisão 2 usa 443 padrões com Alis e 445 com Hayato. As quatro
+combinações usam 22 sprites com pico de quatro por linha na simulação.
+[Fontes, cores e hashes](../out/diagnostics/fighters_select_r2/origem.json).
 
 ## Shinobi · A Boca do Sol · estudo isolado NTSC
 

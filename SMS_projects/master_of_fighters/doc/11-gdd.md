@@ -4,7 +4,9 @@
 
 Após o encontro sorteado, a v003 intercala J.J. com o duelo e entrega
 o clarão ao título interativo. A seleção em avaliação usa nove cartões.
-O direcional alterna Alis e Hayato. Os demais retratos em cinza e as
+O P1 vê o retrato, a miniatura em guarda e o nome juntos à esquerda.
+O painel à direita fica reservado ao P2. A candidata permite a seleção
+do P1. O direcional alterna Alis e Hayato. Os demais retratos em cinza e as
 duas interrogações são informativos. 1 confirma e 2 volta ao modo anterior.
 Alis em História inicia o prólogo. O controle 2 conserva a regra existente
 do Versus local.

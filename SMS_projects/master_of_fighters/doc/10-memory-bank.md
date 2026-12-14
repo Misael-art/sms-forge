@@ -1,5 +1,23 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · seleção R2 em revisão visual
+
+A [candidata select_02](../out/candidates/select_02/rom/master_of_fighters.sms)
+tem SHA-256 `8f0561c1eb6a266d1a1d12688510f44a1d9f1ae4b949d05bacf6b9c19c44d13c`.
+A miniatura animada do P1 fica sobre o busto, logo acima do nome.
+O painel 2P fica reservado. A escolha simultânea permanece fora desta revisão.
+A v003 nominal continua intacta.
+
+[Emulicious com áudio](../out/qa/fighters_title/gradefilm2/Selecao-P1.mp4) ·
+[Controles e sondas](../out/qa/fighters_title/grade02/session.json) ·
+[Composição no framebuffer](../out/qa/fighters_title/gradefilm2/composicao.json)
+
+No Jupiter, execução serial com reserva de 920 MiB de RAM e 500 MiB de disco.
+Alis e Hayato alternaram nos quatro modos. O replay confirmou o prólogo de
+Alis e o retorno à grade, Hayato no treino e Alis no Arcade. A grade registrou
+59,167886 e 59,126935 FPS, sem perda de campo ou estouro registrado.
+Aguardar a avaliação visual antes de integrar.
+
 ## 13/12/2026 · v003 oficial com J.J. e candidata de seleção
 
 A [ROM nominal](../out/rom/master_of_fighters.sms) e a [cópia arquivada](../changelog/roms/build_v003/rom.sms)

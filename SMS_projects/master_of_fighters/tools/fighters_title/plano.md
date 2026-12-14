@@ -52,7 +52,7 @@ da v002, conferir o SHA-256 do fonte antes de aplicar a diferença na raiz.
 | 558–782 | Um dos cinco encontros da v002, com o mesmo sorteio |
 | 783–1304 | 522 quadros do J.J. e do duelo na R17, incluindo o clarão |
 | A partir de 1305 | A marca plural da interface toma o lugar do letreiro provisório. O último azul permanece durante a carga de quatro campos adicionais. O PSG da R17 resolve antes de Pulso de Dois Mundos |
-| Após o menu, só na candidata de seleção | Retrato à esquerda, grade de nove ao centro, miniatura e ajuda à direita. Direção muda o foco entre os dois lutadores disponíveis, 1 confirma e 2 retorna |
+| Após o menu, só na candidata de seleção | Retrato e miniatura à esquerda, grade de nove ao centro e painel reservado ao 2P à direita. Direção muda o foco entre os dois lutadores disponíveis, 1 confirma e 2 retorna |
 
 A montagem usa o cartucho de referência do piloto R17 e a candidata de
 título de hash 3ce2c855 como fontes locais. O empacotador reendereça

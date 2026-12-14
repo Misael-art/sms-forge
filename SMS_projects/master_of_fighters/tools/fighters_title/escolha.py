@@ -12,7 +12,7 @@ REF=ROOT/'scenes/alis_prologue/selecao_arcade_estudo'
 STUDY=REF/'selecao-arcade-estudo-v4-hayato.png'
 POSE=ROOT/'scenes/mundos_choque_native/mundo-vermelho-retrato-hayato.png'
 IDLES=[ROOT/'sprite_studies'/name for name in ['alis/alis_idle_guard_12f_sms_80px_v2.png','hayato/hayato_idle_12f_sms_80px_v2_cleanup.png']]
-OUT=P/'out/diagnostics/fighters_select'
+OUT=P/'out/diagnostics/fighters_select_r2'
 OUT.mkdir(exist_ok=True,parents=True)
 SRC=Image.open(STUDY).convert('RGB')
 assert digest(STUDY.read_bytes())=='ececaabb3ad6b0043467c3070e0bfbac330804d46f58c68813aa8cf039d72bad'
@@ -20,7 +20,8 @@ assert digest(STUDY.read_bytes())=='ececaabb3ad6b0043467c3070e0bfbac330804d46f58
 ALIS=[0,16,63,3,15,1,6,7,11,27,43,38,37,58,39,48]
 HAYATO=[0,16,63,3,15,1,17,2,7,27,43,42,21,32,23,16]
 HUD=[0,16,63,3,15,21,42,60,1,7,27,43,38,58,48,12]
-GLYPH.update({'L':(9,'0,0 3,0 3,7 9,7 8,10 0,10'),
+GLYPH.update({'2':(10,'0,2 2,0 8,0 10,2 10,5 4,7.5 10,7.5 10,10 0,10 0,6 7,3.5 7,2.5 3,2.5 3,3.5 0,3.5'),
+              'L':(9,'0,0 3,0 3,7 9,7 8,10 0,10'),
               'Y':(10,'0,0 3,0 5,4 7,0 10,0 6.5,6.5 6.5,10 3.5,10 3.5,6.5')})
 
 def rgb(code):return tuple(85*((code>>n)&3) for n in (0,2,4))
@@ -118,7 +119,7 @@ def compose(h):
 
     im.paste(Image.fromarray(data),(0,16),Image.fromarray(mask))
     d.rectangle((88,0,191,55),1)
-    text(im,'PLAYER',88,8,102,13)
+    text(im,'PLAYER',89,9,101,13)
     text(im,'SELECT',82,25,102,13)
     for i in range(9):
         x,y=88+32*(i%3),56+32*(i//3)
@@ -129,9 +130,7 @@ def compose(h):
         if active:
             d.rounded_rectangle((x,y,x+30,y+30),radius=3,outline=3,width=2)
     d.polygon(((200,48),(249,48),(249,161),(241,169),(193,169),(193,55)),fill=1,outline=4,width=2)
-    for label,y,col in [('1P',58,4),('1 OK',128,2),('2 VOLTA',144,2)]:
-        lettering(im,label,221-len(label)*3,y,col)
-
+    text(im,'2P',207,97,29,13)
     d.polygon(((1,186),(12,165),(85,165),(74,186)),outline=4,fill=1,width=2)
     text(im,'HAYATO' if h else 'ALIS',15,169,58,12)
     return im
@@ -142,11 +141,19 @@ def minis(h):
         x,y=pose%4*80,pose//4*80
         img=source.crop((x,y,x+80,y+80))
         l,t,r,b=img.getbbox()
-        img=img.crop((l,t,r,b)).resize((24,32),Image.Resampling.LANCZOS)
+        img=img.crop((l,t,r,b)).resize((28,36),Image.Resampling.LANCZOS)
         a=quant(img,HUD)
         a[a==0]=8
-        a[np.asarray(img.getchannel('A'))<112]=0
-        yield a
+        solid=np.asarray(img.getchannel('A'))>=112
+        # Preserve the silhouette on either bust, including the white gi.
+        cel=np.pad(np.where(solid,a,0),2)
+        edge=cel!=0
+        for ink in (2,1):
+            rim=np.logical_or.reduce([np.roll(edge,step,axis)
+                                      for axis in (0,1) for step in (-1,1)])
+            cel[rim & ~edge]=ink
+            edge |= rim
+        yield cel
 
 def alternate(x,y):
     if x<11 and 2<=y<22:return False
@@ -157,8 +164,8 @@ def make(h):
     slots=[]
     atlas=[]
     for cel in minis(h):
-        for y in range(0,32,8):
-            for x in range(0,24,8):
+        for y in range(0,40,8):
+            for x in range(0,32,8):
                 data=planar(cel[y:y+8,x:x+8].tobytes())
                 if data not in slots:slots.append(data)
                 atlas.append(slots.index(data))
@@ -194,7 +201,7 @@ def compile_pages():
     counts=[]
     for h in range(2):
         slots,pnt,atlas=make(h)
-        assert len(slots)<=448 and len(pnt)==1536 and len(atlas)==26
+        assert len(slots)<=448 and len(pnt)==1536 and len(atlas)==42 and max(atlas)<256
         counts.append(len(slots))
         layout.extend(atlas)
         data=b''.join(slots)
@@ -212,10 +219,14 @@ def compile_pages():
                  selectable={'0':'Alis','7':'Hayato'},patterns=counts,palettes=[ALIS,HAYATO,HUD],
                  banks=[147,148],sha256=digest(pages))
     (OUT/'origem.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    sprites=[dict(x=85+8*i,y=51,tile=layout[24+i]) for i in range(2)]
-    sprites += [dict(x=209+(i%3)*8,y=79+(i//3)*8,tile=layout[i]) for i in range(12)]
-    (OUT/'sat.json').write_text(json.dumps(dict(schema='sprite_scene_manifest_v1',
-                screen_h=192,sprite_size='8x8',sprites=sprites),indent=2)+'\n')
+    for h in range(2):
+        atlas=layout[h*42:(h+1)*42]
+        for pose in range(2):
+            sprites=[dict(x=85+32*h+8*i,y=51+64*h,tile=atlas[40+i]) for i in range(2)]
+            sprites += [dict(x=55+(i%4)*8,y=125+(i//4)*8,tile=atlas[20*pose+i]) for i in range(20)]
+            name=f'sat-{h}-{pose}.json'
+            (OUT/name).write_text(json.dumps(dict(schema='sprite_scene_manifest_v1',
+                        screen_h=192,sprite_size='8x8',sprites=sprites),indent=2)+'\n')
 
 if __name__=='__main__':
     compile_pages()
