@@ -2,21 +2,20 @@
 
 ## Perfil MOF_RITUAL_PILOT · candidata independente
 
-O [runtime](../tools/ritual_piloto/ritual.inc) alterna PNT em 3000h e
-3800h. O slot 2 recebe partitura no banco 2, voz e suas atualizações de
-vídeo no 3 e visuais em 4–12. A [receita de áudio](../tools/ritual_piloto/trilha.py)
-parte da tomada sintética [Faber pt-BR](../tools/ritual_piloto/locucao.py).
-De 124 a 213 o Z80 suspende a IRQ de quadro, controla o tempo pelo
-VCounter NTSC e escreve três atenuações a cada duas linhas. São 89 blocos
-de 131 amostras e 92 no último, deixando tempo para restaurar a IRQ.
-A VBlank intercala paleta, posições Y, controle e sondas entre amostras.
-A partitura aguarda esses 89 campos adicionais e retoma em 214.
-A saída por botão silencia os quatro canais.
+O [runtime](../tools/ritual_piloto/ritual.inc) usa no slot 2 a partitura
+do banco 2, as vozes dos bancos 3 e 4 e a arte dos bancos 5–9. As PNTs
+3000h e 3800h permitem voltar ao entrelace após o close e abrir as palmas
+durante o segundo bloco de voz. Cada [leitura](../tools/ritual_piloto/trilha.py)
+usa três tons e ocupa 52 campos. O Z80 suspende a IRQ de quadro, envia um
+trio de atenuações por linha NTSC, lê o controle e atualiza R2, CRAM, Y e
+sondas na VBlank. São 51 × 262 + 184 amostras por tomada. A IRQ volta antes
+da linha 192 do último campo. Os 314 passos PSG mais as duas reservas de
+51 campos completam 416 campos. A saída por botão silencia os quatro canais.
 
-A [sincronização](../out/qa/ritual_piloto/t6/sincronia.json) usa dez
-acentos. Monitor privado a 200%, atividade de 98% nos 408 campos.
-A captura de fala usa o mesmo WAV, sem pós-processamento. PAL,
-freeze de combate e restauração de arena permanecem fora do piloto.
+A [sincronização](../out/qa/ritual_piloto/t8/sincronia.json) usa onze
+acentos. Monitor privado a 200%, atividade de 95% no trecho integral.
+O recorte de voz preserva a pausa musical do WAV original. O teste cobre
+o piloto NTSC. PAL e a restauração da arena exigem outra prova.
 
 ## Integração G5 entre o elenco e os especiais
 

@@ -7,6 +7,7 @@ import time
 import shutil
 import sys
 import subprocess
+from tempo import TOTAL, CALL, CRY, LENGTH
 from capture_audio import record_private_pcm, write_wav, _peak
 from session_bridge import isolated
 from measure_worst_frame import profile_vcounter_candidates
@@ -33,8 +34,8 @@ def advance(n,key=0):
 
 def beginning():
     current=state()
-    if current["status"]==1 and 1<current["tick"]<=408:
-        remaining=408-current["tick"]
+    if current["status"]==1 and 1<current["tick"]<=TOTAL:
+        remaining=TOTAL-current["tick"]
         while remaining>0:
             advance(min(remaining,100))
             remaining-=min(remaining,100)
@@ -51,27 +52,30 @@ def visual():
         v=state()
         if v['tick']:
             frames.append(v)
-        if v['tick'] in (19,47,75,103,123,162,207,228,259,293,321,355,388):
+        if v['tick'] in (19,33,53,75,103,123,156,170,191,204,228,259,293,321,355,388):
             name='campo-%03d'%v['tick']
             info=isolated.capture(sess,name+'.png')
             assert info['rom_sha256']==digest
             shutil.copy2(sess/'evidence'/(name+'.png'),out/(name+'.png'))
             shutil.copy2(sess/'evidence'/(name+'.json'),out/(name+'.json'))
-        if v['status']==2 or len(frames)>420:break
+        if v['status']==2 or len(frames)>TOTAL+12:break
         advance(1)
     save('campos.json',frames)
     result['end']=v
     result['worst']=max(((max(profile_vcounter_candidates(b['vc']),default=70),b['tick'],b['vc']) for b in frames))
     result['jumps']=[b['tick'] for a,b in zip(frames,frames[1:]) if a['tick']+1!=b['tick']]
     print('OBS',result,flush=True)
-    beginning()
-    advance(146)
-    before=state()
-    advance(4,16)
-    after=state()
-    result['button_1_during_voice']=[before,after]
-    print('SKIP',before,after,flush=True)
-    advance(1)
+    for start in (CALL,CRY):
+        beginning()
+        advance(start+21)
+        before=state()
+        advance(4,16)
+        after=state()
+        result[f'skip_{start}']=[before,after]
+        print('SKIP',before,after,flush=True)
+        assert before['status']==1 and start<before['tick']<start+LENGTH
+        assert after['status']==2 and after['skip']==1
+        advance(1)
 
 def timing():
     start=beginning()
@@ -85,7 +89,7 @@ def timing():
     end=state()
     result['fps']=[run.returncode,start,end]
     print('FPS',result['fps'],flush=True)
-    if end['status']==1:advance(408-end['tick']+2)
+    if end['status']==1:advance(TOTAL-end['tick']+2)
 
 def av():
     current=beginning()
@@ -119,6 +123,6 @@ finally:
     result['cleanup_state']=isolated.load(sess)[1]['state']
     save('sessao.json',result)
 v=result['end']
-assert v['status']==2 and v['tick']==408 and v['voice']==90 and not any(v[k] for k in ('miss','late','spill'))
-assert not result['jumps'] and result['button_1_during_voice'][1]['skip']==1
+assert v['status']==2 and v['tick']==TOTAL and v['voice']==2*LENGTH and not any(v[k] for k in ('miss','late','spill'))
+assert not result['jumps']
 if 'fps' in result:assert result['fps'][0]==0

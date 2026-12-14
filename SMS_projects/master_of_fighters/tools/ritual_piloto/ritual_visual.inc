@@ -5,14 +5,14 @@ typedef struct {
     uint16_t length;
     uint8_t r2;
     uint8_t colors[16];
-    uint8_t y[55];
-    uint8_t x_tile[108];
+    uint8_t y[7];
+    uint8_t x_tile[12];
     uint8_t payload[1];
 } RitualPacket;
 
 static void ritual_init(void) {
     SMS_saveROMBank();
-    SMS_setSpriteMode(SPRITEMODE_TALL);
+    SMS_setSpriteMode(SPRITEMODE_NORMAL);
     SMS_useFirstHalfTilesforSprites(1);
     SMS_setBGScrollX(0);
     SMS_setBGScrollY(0);
@@ -34,8 +34,8 @@ static void ritual_frame(uint16_t frame) {
     SMS_VDPControlPort = p->r2;
     SMS_VDPControlPort = 0x82;
     SMS_loadBGPalette(p->colors);
-    UNSAFE_SMS_VRAMmemcpy(0x3f00, p->y, 55);
-    UNSAFE_SMS_VRAMmemcpy(0x3f80, p->x_tile, 108);
+    SMS_VRAMmemcpy_brief(0x3f00, p->y, 7);
+    SMS_VRAMmemcpy_brief(0x3f80, p->x_tile, 12);
     if (p->length) UNSAFE_SMS_VRAMmemcpy(p->destination, p->payload, p->length);
     SMS_restoreROMBank();
 }

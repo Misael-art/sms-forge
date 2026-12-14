@@ -1,5 +1,26 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · Shinobi · A Boca do Sol · candidata 08
+
+O proprietário preferiu os seis desenhos completos da 03 à movimentação
+isolada das mãos da 06. Os dez quadros-base, incluindo máscara e fogo,
+conferiram pixel a pixel com a arte anterior. O close reutiliza o olhar da
+prancha A2 sobre o entrelace em sombra. “Sol negro!” e “Desperta!” usam
+interpretações separadas. A 08 reduz o acompanhamento durante a pausa
+de 38 campos e realça o grito. Leve agudo residual na escuta.
+
+[Vídeo](../out/qa/ritual_piloto/t8/A-Boca-do-Sol.mp4) · [Trecho de voz](../out/qa/ritual_piloto/t8/fala-emulicious.wav) · [Quadros](../out/qa/ritual_piloto/t8/gestos.png) · [ROM](../out/candidates/ritual_piloto_08/rom/master_of_fighters.sms) · [Sessão](../out/qa/ritual_piloto/t8/sessao.json) · [FPS](../out/qa/ritual_piloto/t8/ritual_fps.json) · [Mixagem](../out/qa/ritual_piloto/t8/analise.json)
+
+SHA-256 `44c0ed5889798ae0dc7c55ef8114adf8a299a48ef84fc4584d1fe64b0c1a62c1`.
+Emulicious NTSC em sessão privada `65c02949ab0b45c9bde6a6aa92200dec`,
+encerrada. Os 416 campos capturados coincidiram com o decodificador e os
+pacotes visuais e sonoros conferiram com a ROM. Sem saltos ou estouros.
+Duas janelas de 3,18 s a 59,098821 e 59,414657 FPS. Botão 1 interrompeu
+a invocação nas duas leituras. Jupiter, Fôlego, um job, reserva de 1500 MiB
+de RAM e 500 MiB de disco. Backup local em `.runtime/backups/shinobi-ritual-08`.
+Aguardando revisão independente e validação da atuação e da voz pelo
+proprietário. Abertura oficial e combate permanecem inalterados.
+
 ## 13/12/2026 · Shinobi · A Boca do Sol · candidata 06
 
 A atuação agora usa 12 desenhos de mãos, deslocamento por campo e rosto

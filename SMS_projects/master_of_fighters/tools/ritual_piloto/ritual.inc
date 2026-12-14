@@ -22,27 +22,27 @@ static volatile uint8_t rt_irq;
 static void ritual_irq(void) { ++rt_irq; }
 __sfr __at(0x7f) ritual_sound;
 
-/* NTSC, modo 192. O VCounter conta 0..218 e 213..255. Uma amostra
-   a cada duas linhas. Cada chamada dispõe de 456 T para som e vídeo.
-   A página BD/BE/BF contém o trio de atenuações de cada código.
-   Só a IRQ de quadro fica suspensa. O VBlank continua lendo o controle,
-   publicando as cores, os Y de 48 peças, as brasas e as sondas. */
+/* Um código por linha NTSC. Cada chamada de 91010$ aguarda a
+   próxima linha, deixando a janela entre amostras para operações curtas.
+   0..218, depois 213..255. A voz completa 51 campos e 184 linhas.
+   O último trecho devolve a IRQ de quadro antes da linha 192. */
 static volatile uint8_t rt_keys;
 static void ritual_pcm(void) __naked {
     __asm
         exx
-        ld hl,#0xb000
+        ld hl,#0xb800
         ld c,#0xbe
         exx
         ld hl,#0x8000
-        ld bc,#0x5a00
+        ld b,#RITUAL_LENGTH
+        ld c,#0
 91000$:
         call 91010$
         ld a,c
         cp #184
         jr nz,91000$
-        ld a,#91
-        sub b
+        ld a,(_rt_voice_fields)
+        inc a
         ld (_rt_voice_fields),a
         dec b
         ret z
@@ -66,82 +66,69 @@ static void ritual_pcm(void) __naked {
 91002$:
         ld a,e
         ld (_rt_keys),a
+        call 91010$
+        exx
+        ld a,(hl)
+        inc hl
+        out (#0xbf),a
+        ld a,#0x82
+        out (#0xbf),a
+        exx
+        call 91010$
         xor a
         out (#0xbf),a
         ld a,#0xc0
         out (#0xbf),a
+91003$:
         call 91010$
-        call 91020$
-        call 91010$
-        call 91020$
+        exx
+        outi
+        outi
+        exx
+        ld a,c
+        cp #203
+        jr nz,91003$
         call 91010$
         xor a
         out (#0xbf),a
         ld a,#0x7f
         out (#0xbf),a
-91003$:
+91004$:
         call 91010$
         exx
-        ld a,(hl)
-        inc hl
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
-        nop
-        nop
-        out (#0xbe),a
+        outi
+        outi
         exx
         ld a,c
-        cp #212
-        jr nz,91003$
-        call 91010$
-        exx
-        outi
-        outi
-        outi
-        outi
-        outi
-        outi
-        exx
+        cp #207
+        jr nz,91004$
         in a,(#0x7e)
         ld (_rt_line),a
-        cp #214
-        jr c,91004$
+        cp #208
+        jr c,91006$
         ld a,(_rt_voice_late)
         inc a
         ld (_rt_voice_late),a
-91004$:
+91006$:
         call 91010$
         ld de,(_rt_tick)
         inc de
         ld (_rt_tick),de
+        call 91010$
         ld de,(_rt_presented)
         inc de
         ld (_rt_presented),de
+91007$:
         call 91010$
-        call 91010$
-        ld c,#214
-91005$:
+        ld a,c
+        cp #219
+        jr nz,91007$
+        ld c,#213
+91008$:
         call 91010$
         ld a,c
         or a
-        jr nz,91005$
+        jr nz,91008$
         jp 91000$
 91010$:
         in a,(#0x7e)
@@ -159,19 +146,6 @@ static void ritual_pcm(void) __naked {
         ld a,(de)
         out (#0x7f),a
         inc c
-        inc c
-        ret
-91020$:
-        exx
-        outi
-        outi
-        outi
-        outi
-        outi
-        outi
-        outi
-        outi
-        exx
         ret
     __endasm;
 }
@@ -212,8 +186,8 @@ static void ritual_run(void) {
            field. The DAC completion and deadline probes are independent. */
         rt_tick=frame+1;
         ++rt_presented;
-        if(frame==RITUAL_VOICE_START) {
-            SMS_mapROMBank(3);
+        if(frame==RITUAL_CALL || frame==RITUAL_CRY) {
+            SMS_mapROMBank(frame==RITUAL_CALL ? 3 : 4);
             rt_keys=prev;
             SMS_VDPturnOffFeature(VDPFEATURE_FRAMEIRQ);
             ritual_sound=0xff;
@@ -226,7 +200,7 @@ static void ritual_run(void) {
             SMS_VDPturnOnFeature(VDPFEATURE_FRAMEIRQ);
             if(rt_skip) break;
             prev=rt_keys;
-            frame+=89;
+            frame+=RITUAL_LENGTH-1;
         }
         if (epoch!=rt_irq) ++rt_missed;
     }

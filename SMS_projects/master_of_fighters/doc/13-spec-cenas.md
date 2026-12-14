@@ -2,13 +2,14 @@
 
 ## Shinobi · A Boca do Sol · estudo isolado NTSC
 
-[Plano de atuação](../tools/ritual_piloto/plano.md). A candidata 06 tem
-408 campos de 256 × 192. Um torso, 12 desenhos de mãos, duas máscaras
-e duas ondas. Pico de 54 peças na SAT, oito por linha e 381 posições
-na transição à máscara. Até 384 bytes de padrões ou PNT, 163 de SAT
-e 16 de CRAM por campo. A entrada da voz usa 179 bytes e os 89 campos
-seguintes usam 70 cada. Pior publicação no campo 311 (contagem iniciada
-em 1), linha 250. Retomada da arena ainda sem medição.
+[Marcas e camadas](../tools/ritual_piloto/plano.md). Candidata 08 em
+256 × 192, 416 campos. Seis poses completas no enquadramento
+do busto, faixa de 256 × 80, duas máscaras e duas ondas. Até seis brasas
+de 8 × 8 na SAT. Pico de 347 posições na passagem às palmas abertas.
+Até 384 bytes de padrões ou PNT, 19 de SAT e 16 de CRAM. Cada fala
+publica 35 bytes na entrada, depois 16 de CRAM e seis de SAT por campo,
+mais a seleção da PNT. Pior publicação na linha 240, campo 319 em
+contagem iniciada em 1. Retomada da luta fora do estudo.
 
 ## Versões da pista no Versus
 
