@@ -111,3 +111,57 @@ no intervalo completo da apresentação. As duas janelas de 120 campos de
 combate contam separadamente para o piso de 58 FPS. Em journey_04 o teste
 reprova nesse trecho. Para comparação com select_02, usar baseline tanto
 na gravação quanto na conferência.
+
+## Seleção R3 · retrato do P1
+
+O direcional desloca o marcador na primeira atualização. A grade e a reserva
+do P2 ficam na segunda paleta. O índice 15 dessa paleta pertence às
+letras do nome. Três pulsos de sete campos trocam o amarelo pelo branco
+e voltam ao amarelo. A moldura e o marcador ficam vermelhos. Alterar o
+índice vermelho compartilhado com o título fazia SELECT e 2P piscarem.
+
+| Campos locais | Imagem e controle |
+|---|---|
+| 0–5 | Atualizar a moldura, recolher miniatura e nome. Carregar o contorno nos slots liberados. Uma nova direção reinicia a entrada sem desligar o vídeo. |
+| 6–27 | Deslocar a sombra até a marca, acender o contorno e carregar o retrato sob o mapa da sombra. |
+| 28–37 | Deslocar o retrato colorido da esquerda para a direita, com a rampa de luz da abertura. |
+| 38–44 | Restaurar a placa de nome e a miniatura em guarda. Em espera a miniatura alterna a cada 16 campos. |
+| 48 campos após a confirmação | Aplicar duas rajadas com a cadência do Mundo Vermelho, segurando o rosto e atrasando a resposta do tecido. Uma confirmação antecipada fica registrada até a chegada. |
+
+Para reproduzir a partir do lote local journey_04, executar `entrada.py`
+com os diretórios do wrapper, do projeto tools e de fighters_title no
+PYTHONPATH. Usar o manifesto de fighters_select_r3 no wrapper e conferir
+com `entrada.py ROM`, `jornada.py ROM` e `final.py fighters_select_r2 ROM`.
+A página 170 contém a grade fixa. As três seguintes levam pacotes para
+o VBlank. A partir de 174, cortes.py monta um fluxo alternativo do J.J.
+Os dados originais de 109 a 169 continuam disponíveis para comparação.
+
+Usar `replay.py CANDIDATA ID motion movie hayato` e repetir com outro ID e
+`alis` no lugar de `hayato`. Com a sessão encerrada, executar
+`apresentar.py PASTA` e `conferir_entrada.py PASTA PERSONAGEM` após o
+autoteste. A prova compara o framebuffer durante a navegação, a inversão
+rápida e a confirmação. Para medir a espera e testar o cancelamento durante
+a entrada, usar `replay.py CANDIDATA ID motion full`.
+
+### Abertura e atalhos da mesma candidata
+
+Na base local de journey_04, o [delta de abertura](boot-select.patch)
+altera os dois primeiros leitores de controle e o despachante de vídeo
+da abertura. Já aplicado no checkout de produção. O botão mantido na
+troca é absorvido pela próxima cena. Em `replay.py CANDIDATA ID shortcuts`
+o replay segura 1 por 136 campos, 2 por 95 e 1 por 84. Verificar pelos
+estados e pelos quadros a chegada a projeto, abertura e título.
+
+O comando `replay.py CANDIDATA ID climax bridges movie` grava o fim da
+abertura. Usar `conferir_cortes.py --self-check`, `conferir_cortes.py PASTA`
+e `apresentar.py PASTA`. O comparador antigo continua exigindo cópia
+exata dos 522 campos da R17 para a v003. O novo fixa a mesma origem no
+tempo e compara todos os campos ilustrados. Os 86 campos pretos de carga
+são os únicos autorizados a mudar. Conferir os acentos e o clarão final.
+
+Na luta, oito trocas de pose distribuem as escritas da próxima pose
+pelo mapa oculto e pelos padrões livres, com imagem ligada. Em nove
+mudanças de plano que reocupam a VRAM, as transferências longas ainda
+usam o vídeo desligado. O registrador de borda produz linhas azuis em
+movimento enquanto os blocos chegam. A carga inicial termina seis
+campos antes, dando ao primeiro retrato esse tempo de tela adicional.

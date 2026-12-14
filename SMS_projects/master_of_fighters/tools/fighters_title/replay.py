@@ -17,6 +17,8 @@ base=P/'out/candidates'/sys.argv[1]
 rom=(P/'out/rom' if 'nominal' in sys.argv else base/'rom')/'master_of_fighters.sms'
 climax='climax' in sys.argv
 grid='grid' in sys.argv
+bridges='bridges' in sys.argv
+motion='motion' in sys.argv
 journey='journey' in sys.argv
 hayato='hayato' in sys.argv
 dest=P/'out/qa/fighters_title'/sys.argv[2]
@@ -76,15 +78,31 @@ def fps(name):
 def opening():
     # Probe goes through both original scenes and only then switches to phase 4.
     assert at('mof_mundos_tick')==0xc7f2 and at('mof_min_vline')==0xc7d2
+    if 'shortcuts' in sys.argv:
+        play(54)
+        snap('studio',15)
+        play(136,16)
+        snap('projeto',16)
+        play(14)
+        play(95,32)
+        snap('abertura',4)
+        play(12)
+        play(84,16)
+        snap('titulo',5)
+        play(10)
+        press(32,24)
+        snap('menu',6,0)
+        return
     play(1190)
     s=state()
     print('opening',s,flush=True)
     assert s['scene']==4 and 0<s['tick']<500
-    if journey:
+    if journey or motion:
         press(16,68)
         snap('titulo',5)
         press(16,36)
         snap('menu',6,0)
+        if motion:return
         if 'training' in sys.argv:
             for _ in range(3):press(2)
         if 'versus' in sys.argv:
@@ -112,6 +130,19 @@ def opening():
     snap('duelo',4)
 
 def interactive():
+    if motion:
+        press(16,68)
+        snap('alis',8,0)
+        press(8,56)
+        snap('hayato',8,7)
+        if full:fps('grade_fps')
+        press(4,5)
+        press(32,32)
+        snap('cancelada',6,0)
+        press(16,60)
+        current=snap('retorno',8,0)
+        assert not current['spill'] and not current['missed']
+        return
     play(160)
     s=snap('titulo',5)
     assert s['tick']==(1305 if climax else 1346) and not s['unready']
@@ -199,7 +230,19 @@ def record():
     count=1100 if journey else 1800
     duration=1150 if journey else 2030
     inputs=bytearray(count*2)
-    if journey and 'baseline' in sys.argv:
+    if bridges:
+        assert climax
+        count,duration=908,934
+        inputs=bytearray(count*2)
+        commands=[]
+    elif motion:
+        count,duration=600,640
+        inputs=bytearray(count*2)
+        # Enter Arcade, alternate at rest, reverse twice before landing.
+        commands=[(14,16),(122,8),(213,4),(290,8),(303,4),(320,8)]
+        if hayato:commands.append((403,16))
+        else:commands.extend([(384,4),(401,16)])
+    elif journey and 'baseline' in sys.argv:
         commands=[(70,16),(226,4),(260,8),(295,16),(354,1)]
     elif journey:
         commands=[(70,16),(902,4),(936,8),(971,16),(1030,1)]
@@ -248,6 +291,16 @@ def record():
         source=str(video),rgb_sha256=isolated.sha(video),wav_sha256=isolated.sha(dest/'captura.wav'),
         scenes=sorted(set(r[27] for _,r in samples)),route=meta['audio_route'])
     print(report['movie'],flush=True)
+    if bridges:
+        snap('final',5)
+        assert {4,5}<=set(report['movie']['scenes'])
+        return
+    if motion:
+        result=snap('final')
+        assert result['hero']==int(not hayato) and result['scene'] in (9,10,11)
+        assert {6,8,9,10}<=set(report['movie']['scenes'])
+        assert not result['missed'] and not result['spill']
+        return
     if journey:
         result=snap('final')
         assert result['phase']==2 and result['hero']==int(not hayato)
@@ -264,7 +317,8 @@ session=isolated.start(rom,ttl=360,enable_audio=movie,sms_fm=False)
 report['session']=session.name
 try:
     opening()
-    if movie:record()
+    if 'shortcuts' in sys.argv:pass
+    elif movie:record()
     else:interactive()
 finally:
     report['closed']=isolated.close_session(session)

@@ -1,5 +1,18 @@
 # 13-spec-cenas — master_of_fighters
 
+## Seleção R3 e cortes do J.J.
+
+A grade usa 201 padrões fixos. A área reaproveitada contém o contorno
+durante a entrada e recebe a miniatura e o nome no assentamento. A cena
+de Alis ocupa os 448 padrões. O simulador mede até 34 sprites com pico de
+[6 por linha em Alis](../out/diagnostics/fighters_select_r3/sat-0-1.json.log)
+e [8 em Hayato](../out/diagnostics/fighters_select_r3/sat-1-1.json.log).
+A janela do rosto fica protegida nos 48 campos de confirmação.
+O [mapa de transferências](../out/diagnostics/fighters_select_r3/cortes.json)
+separa as oito antecipações no mapa oculto das nove mudanças de plano
+com reconstrução da VRAM. O plano de custos é uma estimativa. O tempo
+observado está nos replays ligados ao SHA da candidata.
+
 ## Entrada de combate · perfil 2
 
 [Plano por campo](../tools/fighters_title/plano.md) e

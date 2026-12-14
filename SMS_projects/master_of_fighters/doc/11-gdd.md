@@ -1,5 +1,14 @@
 # 11-gdd — master_of_fighters
 
+## Controle da apresentação e escolha do P1
+
+Uma nova pressão de 1 ou 2 avança do estúdio para a dedicatória, desta
+para Mundos em Choque e da abertura para o título. Segurar o botão não
+atravessa a tela seguinte. A escolha do P1 antecipa o retrato com uma
+silhueta vinda da esquerda. Ao confirmar, três pulsos do amarelo ao branco
+acentuam o nome enquanto o vento move cabelo e tecido. A entrada termina
+mesmo quando a confirmação ocorre antes do retrato chegar.
+
 ## Apresentação da arena após a escolha
 
 A confirmação que inicia uma luta apresenta a dupla efetiva. O VS entre

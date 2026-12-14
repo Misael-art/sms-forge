@@ -1,5 +1,16 @@
 # 15-tdd — master_of_fighters
 
+## Perfil de seleção R3
+
+O cabeçalho gerado em fighters_select_r3 seleciona UI_MOTION e o fluxo
+de vídeo NATIVE_BRIDGES. O banco 170 inicializa a interface uma única vez
+por entrada na grade. Pacotes em 171–173 atualizam a janela esquerda no
+VBlank. Os bancos 174–187 guardam cargas e registros da nova sequência
+a partir do campo 783. F8 identifica escrita visível no mapa oculto e
+continua sujeita à sonda de VBlank. O destino reservado FFFF seleciona
+o leitor de pacotes da transição. O fluxo antigo da abertura fica
+preservado na imagem para comparação. [Plano](../tools/fighters_title/plano.md).
+
 ## Caminho da jornada de luta
 
 Com MOF_ALIS_MATCHUP=2, mof_chapter_match chama mof_faceoff no banco 60.

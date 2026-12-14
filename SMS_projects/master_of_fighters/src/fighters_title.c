@@ -94,7 +94,117 @@ static void shine(uint8_t view,uint8_t t)
     }
 }
 
-#ifdef UI_SELECT
+#if defined(UI_MOTION)
+/* Slot 2 holds the menu. Expose only one prepared VDP packet in slot 0
+   and restore the fixed library page before calling any audio or input API. */
+static void grid_commit(const uint8_t *runs) __z88dk_fastcall __naked
+{
+    (void)runs;
+    __asm
+        ld c,#0xbe
+    grid_next:
+        ld b,(hl)
+        inc hl
+        ld a,b
+        or a
+        ret z
+        ld a,(hl)
+        inc hl
+        out (#0xbf),a
+        ld a,(hl)
+        inc hl
+        out (#0xbf),a
+        otir
+        jr grid_next
+    __endasm;
+}
+
+static uint8_t grid_pick(uint8_t story)
+{
+    uint8_t hayato=0,prev,pad,edge,epoch,step,idle,chosen,first,bank;
+    const uint8_t *record,*packet;
+    for (;;) {
+        mof_runtime_phase=0;
+        menu_page(UI_GRID_PAGE);
+        SMS_setBGScrollY(0);
+        SMS_setSpriteMode(SPRITEMODE_NORMAL);
+        SMS_useFirstHalfTilesforSprites(1);
+        SMS_loadSpritePalette(ui_hud);
+        prev=(uint8_t)SMS_getKeysStatus();
+        epoch=vblank_epoch;
+        first=1;
+        chosen=idle=0;
+        step=1;
+        for (;;) {
+            /* 0/1 are alternative starts, 2..45 entrance, 46/47 idle,
+               48..95 confirmation. Register a button even during entry. */
+            if (step>=46 && !chosen && idle) {
+                --idle;
+                bank=0;
+                packet=0;
+            } else {
+                record=ui_steps+(hayato ? 288u : 0u)+3u*step;
+                bank=record[0];
+                packet=*(const uint8_t * const *)(record+1);
+                if (step<2) step=2;
+                else if (step<45 || step>=48) ++step;
+                else if (step==45 || step==46) { step=47; idle=15; }
+                else { step=46; idle=15; }
+            }
+            if (chapter.music) PSGFrame();
+            PSGSFXFrame();
+            SMS_waitForVBlank();
+            if (!first && (uint8_t)(vblank_epoch-epoch)!=1u) ++mof_ui_missed;
+            epoch=vblank_epoch;
+            if (bank) {
+                ROM_bank_to_be_mapped_on_slot0=bank;
+                grid_commit(packet);
+                ROM_bank_to_be_mapped_on_slot0=0;
+            }
+            if (first) {
+                SMS_setBackdropColor(0);
+                SMS_displayOn();
+                first=0;
+            }
+            mof_vline=SMS_getVCount();
+            if (mof_vline<mof_min_vline) mof_min_vline=mof_vline;
+            if (mof_vline>mof_vblank_end_high) mof_vblank_end_high=mof_vline;
+            if (mof_vline<192u || epoch!=vblank_epoch) ++mof_vblank_overrun;
+            ++mof_presented_frame;
+            mof_runtime_phase=8;
+            mof_ui_row=hayato ? 7 : 0;
+            pad=(uint8_t)SMS_getKeysStatus();
+            edge=pad&~prev;
+            prev=pad;
+            if (!chosen) {
+                if (edge&MOF_DUEL_TWO) {
+                    PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                    return 0;
+                }
+                if (edge&MOF_DUEL_ONE) {
+                    chosen=1;
+                    PSGSFXPlay((void *)go_sfx,SFX_CHANNEL2);
+                } else if ((edge&15u) && (pad&3u)!=3u && (pad&12u)!=12u) {
+                    hayato^=1;
+                    step=step<46 ? 1 : 0;
+                    PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                }
+            }
+            if (chosen && step>=46) {
+                if (step<48) step=48;
+                if (step<96) continue;
+                PSGSFXStop();
+                PSGStop();
+                mof_runtime_phase=0;
+                if (!story || hayato) return hayato ? MOF_DUEL_HAYATO+1u : MOF_DUEL_ALIS+1u;
+                menu_fighter(2u);
+                music(0);
+                break;
+            }
+        }
+    }
+}
+#elif defined(UI_SELECT)
 /* The seven unavailable cards never enter the fighter-ID path. */
 static void cast_sprites(uint8_t hayato,uint8_t clock)
 {

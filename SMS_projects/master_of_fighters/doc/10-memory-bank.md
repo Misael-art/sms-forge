@@ -1,5 +1,32 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · seleção em movimento e atalhos da abertura
+
+[ROM select_05](../out/candidates/select_05/rom/master_of_fighters.sms) em revisão.
+SHA-256 `d05b4eafbc7cf498b24320153ed6f5d55f5bbef6ad9298e737953298d5d2d79a`.
+A v003 nominal permanece intacta. [Reprodução e limites](../tools/fighters_title/plano.md).
+
+Emulicious NTSC em cinco sessões privadas encerradas. Execução serial no
+Jupiter, reserva de 920 MiB de RAM e 500 MiB de disco pelo Fôlego.
+[Atalhos](../out/qa/fighters_title/saltos-select_05/session.json) com botão
+mantido deram um avanço por pressão. [J.J. e duelo](../out/qa/fighters_title/cortes-select_05/Fighters-of-Masters.mp4)
+preservaram os 436 campos ilustrados. Os [86 campos pretos de carga](../out/qa/fighters_title/cortes-select_05/continuidade.json)
+caíram a zero. A luz branca do disparo foi preservada.
+
+| Seleção no Arcade | Navegação em FPS | Confirmação |
+|---|---|---|
+| [Alis](../out/qa/fighters_title/alis-select_05/Fighters-of-Masters.mp4) | 59,7720 e 59,9251 | [Antecipada, três pulsos](../out/qa/fighters_title/alis-select_05/entrada.json) |
+| [Hayato](../out/qa/fighters_title/hayato-select_05/Fighters-of-Masters.mp4) | 59,7269 e 59,9237 | [Em repouso, três pulsos](../out/qa/fighters_title/hayato-select_05/entrada.json) |
+
+Amostras de título, centro da grade e 2P sem alterações durante a navegação.
+Sem campos pretos, perdas ou estouros registrados na grade. Os recortes
+do rosto ficaram imóveis nas rajadas. Áudio das três gravações aprovado
+no teste de sinal. [Espera no seletor](../out/qa/fighters_title/controle-select_05/grade_fps.json)
+com 59,4729 e 58,8030 FPS. Cancelar durante a entrada retornou ao menu.
+Nova entrada restaurou Alis. Aguardar revisão visual. O combate após LUTA
+segue com a pendência da journey_04 e não foi reavaliado neste lote.
+Recuperação em `.runtime/backups/jj-title-selection-003/select-05.tar`.
+
 ## 14/12/2026 · da escolha ao combate em Palma
 
 [Candidata journey_04](../out/candidates/journey_04/rom/master_of_fighters.sms)
