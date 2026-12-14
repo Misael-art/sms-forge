@@ -1,5 +1,38 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · combate de Alis em Palma, diagnóstico D
+
+[ROM alis60_d](../out/candidates/alis60_d/rom/master_of_fighters.sms)
+SHA-256 `83b9583a15d380b3fee6464e642df661025b9f8e64850879a97d62c59b9c59f4`.
+Reprovada em cadência e VBlank. A v003 permanece intacta.
+
+| Emulicious NTSC | FPS funcionais em três janelas | Perdas / atrasos / estouros |
+|---|---|---|
+| [Arcade até o KO](../out/qa/fighters_title/alis60_video_d/Fighters-of-Masters.mp4) | [34,94 / 38,71 / 34,32](../out/qa/fighters_title/alis60_video_d/luta.json) | 629 / 520 / 23 |
+| [Treino](../out/qa/fighters_title/alis60_dash_d/Fighters-of-Masters.mp4) | [53,30 / 42,91 / 39,54](../out/qa/fighters_title/alis60_dash_d/luta.json) | 413 / 254 / 1 |
+
+Sessões privadas d3e287f836dd427992e67dc5962fb7da e 88661aaf4680417e8749c539aae7bd80
+encerradas. Jupiter, Fôlego, um job, reserva de captura 760 MiB RAM e 950 MiB
+em disco. Vídeo do framebuffer na velocidade observada. Sinal de áudio aprovado em ambos.
+Os picos incluem o fim de round. A asserção final de Arcade esperava luta
+ativa e falhou na chamada do round seguinte. Preservados todos os campos,
+inclusive os de transição. Entre os campos 1210 e 1243 ocorreram 15 estouros
+antes do KO, com recuperação de vida do P2. Outros oito entre 1564 e 1576.
+Prioridade seguinte em medir custos da composição da magia com a atualização
+do HUD e reduzir o trabalho de planejamento das duas poses por quadro.
+
+O teste de controle C passou com dash bilateral, colisão, saltos de 28/67/78 px
+e placar. No Treino, dois toques nos campos 89 e 95 levaram o pivô de 82 a
+106 em oito avanços de 3 px. Conferir HITS em 11–12 s e SUPER no Arcade em 20 s.
+Mantidos os desenhos da base. Pendem revisão de silhueta e paleta por pose,
+acabamento dos efeitos, contra-ataques, câmera, equilíbrio e gates de produto.
+
+Reprodução sobre os fontes locais da select_05 com o [delta](../tools/fighters_title/alis-combat.patch)
+a partir da raiz e os três includes alis_rush, alis_score e alis_trace_actor.
+No ambiente gerenciado, replay.py alis60_d NOVA_SESSAO fight movie long
+e acrescentar training para Treino. Rodar conferir_luta.py --self-check
+antes da análise do diretório. Cópia local em `.runtime/backups/alis60/d.tar`.
+
 ## 14/12/2026 · seleção em movimento e atalhos da abertura
 
 [ROM select_05](../out/candidates/select_05/rom/master_of_fighters.sms) em revisão.

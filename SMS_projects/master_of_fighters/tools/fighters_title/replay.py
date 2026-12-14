@@ -19,7 +19,8 @@ climax='climax' in sys.argv
 grid='grid' in sys.argv
 bridges='bridges' in sys.argv
 motion='motion' in sys.argv
-journey='journey' in sys.argv
+fight='fight' in sys.argv
+journey=fight or 'journey' in sys.argv
 hayato='hayato' in sys.argv
 dest=P/'out/qa/fighters_title'/sys.argv[2]
 dest.mkdir(parents=True,exist_ok=False)
@@ -222,6 +223,10 @@ def interactive():
 
 def record():
     # Private monitor and VDP replay, with the probe recorded on each field.
+    if fight:
+        assert at('mof_duel_trace')==0xc770
+        press(16,790)
+        snap('round')
     _,meta=isolated.load(session)
     assert isolated.verify_audio_route(meta)
     source=meta['audio_sink']+'.monitor'
@@ -230,11 +235,46 @@ def record():
     count=1100 if journey else 1800
     duration=1150 if journey else 2030
     inputs=bytearray(count*2)
-    if bridges:
+    commands=[]
+    if fight:
+        count=1800 if 'long' in sys.argv else 660
+        duration=count+24
+        inputs=bytearray(count*2)
+        # Real VDP frames. Two directional taps, strong, magic, retreat, jump.
+        pattern=[(55,4,22),(86,8,4),(95,8,5),(107,16,17),(130,2,5),(135,6,5),
+                 (140,36,9),(222,4,28),(260,9,13),(278,32,10),(340,16,3),
+                 (375,32,4),(410,2,4),(414,10,4),(418,24,9),(509,4,18),
+                 (540,2,5),(551,2,5),(556,16,13)]
+        if 'long' in sys.argv:
+            # Second exchange: pressure, block, jump and return from both sides.
+            pattern.extend([(650,8,14),(669,16,4),(692,32,15),(750,6,35),
+                (793,2,6),(802,9,16),(823,32,13),(896,16,16),
+                (920,2,4),(924,6,4),(928,36,7),(1005,4,31),
+                (1040,2,5),(1051,2,6),(1057,16,15),(1135,1,12),
+                (1154,16,15),(1210,8,5),(1220,8,6),(1234,32,18),
+                (1300,4,25),(1333,2,4),(1337,10,4),(1341,24,7),
+                (1410,6,22),(1440,16,4),(1467,32,4),(1520,8,4),
+                (1528,8,6),(1543,16,16),(1600,2,5),(1605,8,4),
+                (1609,2,4),(1613,24,10),(1710,4,28),(1755,9,14)])
+        if 'training' in sys.argv:
+            # Charge only through legal contacts, then test QCB+2 at close range.
+            pattern=[(50,4,34),(89,8,3),(95,8,3),(121,16,18),
+                     (215,8,22),(241,16,18),(335,8,22),(361,16,18),
+                     (455,8,22),(481,16,18),(580,8,26),
+                     (611,2,4),(615,6,4),(619,36,9),
+                     (778,4,32),(821,9,13),(839,32,16),
+                     (943,8,28),(979,16,18),(1085,8,24),(1115,16,18),
+                     (1210,8,22),(1245,16,19),(1350,8,24),
+                     (1380,2,5),(1385,6,5),(1390,36,9),
+                     (1570,4,35),(1610,8,5),(1620,8,6),
+                     (1648,2,5),(1653,10,5),(1658,24,8)]
+        for base_tick in ([0] if 'long' in sys.argv else range(0,count,580)):
+            for t,k,n in pattern:
+                for j in range(base_tick+t,min(count,base_tick+t+n)):inputs[2*j]=k
+    elif bridges:
         assert climax
         count,duration=908,934
         inputs=bytearray(count*2)
-        commands=[]
     elif motion:
         count,duration=600,640
         inputs=bytearray(count*2)
@@ -266,7 +306,7 @@ def record():
                 assert rec.poll() is None and time.monotonic()-start<6
                 time.sleep(.03)
             lead=pcm.stat().st_size//2
-            first=isolated.request(session,'record-start','front','vdp-replay',0xc7d2,38)['first_frame']
+            first=isolated.request(session,'record-start','front','vdp-replay',0xc770 if fight else 0xc7d2,136 if fight else 38)['first_frame']
             try:
                 while isolated.request(session,'status')['frame']<first+duration:
                     assert time.monotonic()-start<48
@@ -281,9 +321,13 @@ def record():
     b=pcm.read_bytes()
     write_wav(str(dest/'captura.wav'),b)
     log=(spool/'front.commits').read_bytes()
-    assert len(log)==count*46 and stop['recorded_frames']>=duration
+    assert len(log)==count*(144 if fight else 46) and stop['recorded_frames']>=duration
+    if fight:
+        (dest/'fight.commits').write_bytes(log)
+        log=b''.join(row[:8]+row[-38:] for row in (log[i:i+144] for i in range(0,len(log),144)))
     samples=list(struct.iter_unpack('>Q38s',log))
     for ext in ('inputs','commits'):shutil.copy2(spool/('front.'+ext),dest)
+    if fight:(dest/'front.commits').write_bytes(log)
     video=spool/'front.rgb'
     assert video.stat().st_size==stop['recorded_frames']*256*192*3
     report['movie']=dict(first=first,count=stop['recorded_frames'],hz=stop['nominal_hz'],
@@ -304,6 +348,9 @@ def record():
     if journey:
         result=snap('final')
         assert result['phase']==2 and result['hero']==int(not hayato)
+        if fight:
+            assert 3 in report['movie']['scenes']
+            return
         required={8,3} if 'baseline' in sys.argv else {8,9,10,11,12,13,14,3}
         assert required<=set(report['movie']['scenes'])
         if full:fps('fight_fps')
