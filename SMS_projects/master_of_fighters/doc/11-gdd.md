@@ -6,9 +6,10 @@ Antes de definir a cor, a silhueta ou uma pose inédita, consultar a edição
 aprovada do Concept Model Sheet. Conferir o novo quadro e a conversão nativa
 contra essa referência. Para [Shinobi](../data/source_art/sprite_studies/joe_musashi_shadow_dancer_sms/joe_musashi_shadow_dancer_model_user_approved.png),
 preservar o capuz e a máscara brancos, sombras cinza, gola e punhos vermelhos
-e faixa amarela. A proposta [A Boca do Sol](../tools/ritual_piloto/plano.md)
-testa uma invocação original com uma máscara em chamas. A fala em português
-é autoral. A escolha da magia e dos comandos do jogo continua em aberto.
+e faixa amarela. O piloto [A Boca do Sol](../tools/ritual_piloto/plano.md)
+tem [aprovação audiovisual na revisão 09](decisions/2026-12-13_shinobi_ritual_09_owner_approval.json).
+A invocação e as falas em português são originais. A escolha da magia e
+dos comandos na luta continua em aberto.
 
 ## Revisão de combate R8
 

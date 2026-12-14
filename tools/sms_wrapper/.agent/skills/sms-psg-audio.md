@@ -20,6 +20,27 @@
 - YM2413 (FM unit/JP): opcional. Jogo precisa funcionar sem FM, sempre.
 - Atualização de áudio entra no orçamento do frame junto com VRAM.
 
+## Fala digitalizada em cena
+
+1. Dirija cada tomada antes de reduzir o áudio. Marque consoante inicial,
+   vogal tônica e fecho. Numa invocação, experimente uma chamada grave,
+   pausa com reação visível e resposta projetada. Dê à resposta contorno
+   próprio de altura e intensidade. Confira a sílaba no PCM da ROM, pois
+   o ataque da voz pode anteceder em vários campos a abertura das mãos.
+2. Se houver chiado, compare a mesma pausa e as mesmas consoantes na
+   fonte, na versão quantizada e na captura isolada, com ganho comparável.
+   Filtre antes de reamostrar e preserve a dicção. Em síntese por soma
+   de volumes, use os ganhos dos índices de atenuação. Entre duas amostras,
+   avalie também as somas parciais enquanto o Z80 atualiza um canal por
+   vez. Compare sequências alternativas e suavize a entrada e a saída.
+   Uma pausa mais silenciosa pode custar a consoante inicial. Ouça sem
+   roteiro e registre quais palavras se entendem.
+3. Orce bancos, cadência de escrita e o campo de maior carga. Se a rotina
+   assume o PSG, declare quando o player avança, quais escritas de vídeo
+   cabem entre amostras e como ler o controle. Teste saída durante cada
+   fala e conclusão natural. Confira IRQ, volume, mapa e retomada da frase.
+   Para a passagem ao efeito, siga a [composição](sms-psg-composition.md#efeito-sustentado-sobre-a-música).
+
 ## Prova em sessão privada (§93)
 
 `capture_audio.py --session ID --seconds 8 --out audio` captura apenas o sink

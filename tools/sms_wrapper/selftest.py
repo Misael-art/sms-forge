@@ -562,10 +562,16 @@ def main():
     from audit_cutscene_timing import continuity_fixture
     timing_args = ["audit_cutscene_timing.py", "--manifest", str(cel_path),
                    "--project-root", str(cel_root)]
-    for key, code, label in [(None, 0, "trajetória e frase preservadas"),
+    for key, code, label in [(None, 0, "trajetória, frase e efeito após pausa"),
+                             ("attack", 1, "efeito um campo antes da abertura"),
+                             ("tail", 1, "efeito persiste após o corte"),
                              ("camera", 1, "perda do campo intermediário"),
                              ("psg", 1, "mudança de ruído em canal protegido")]:
         timing = continuity_fixture(cel_root)
+        if key == "attack":
+            timing["events"][0]["frame"] += 1
+        if key == "tail":
+            timing["events"][1]["frame"] -= 1
         if key == "camera":
             timing["continuity"]["camera"]["offsets"][1] = [0, 0]
         if key == "psg":

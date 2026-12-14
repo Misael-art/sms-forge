@@ -1,6 +1,6 @@
 # skill: sms-sprite-animation
 
-Use quando houver idle, walk, golpe, hit, KO ou qualquer ciclo de frames.
+Use para atuação em cutscenes, gestos, idle, walk, golpe, hit, KO e ciclos.
 Metasprite e SAT: `sms-sprites-metasprite.md`. Esta skill é **semântica**.
 Em jogos de luta, usar a [direção do lutador](sms-fighter-direction.md) para
 derivar locomoção, assinatura corporal e contrajogo do sheet e do GDD.
@@ -67,6 +67,30 @@ Em [cutscenes](../workflows/cutscene-production.md), separe três trilhas.
 Veja a sequência contínua a 1×. Confira se o trecho efetivamente visível
 permite ler antecipação, mudança e repouso. Uma pose isolada pode passar
 na comparação de identidade e ainda perder a ação na montagem.
+
+### Quando as mãos parecem soltas
+
+Cubra as mãos na reprodução. Se o gesto exige força, ainda se percebe a
+preparação e a soltura nos ombros, nas mangas e nos cotovelos? Descubra
+onde o movimento se interrompe. Compare a pose inteira e a animação local
+na mesma duração. Se o braço muda de direção ou de sobreposição, redesenhe
+o conjunto nessa passagem. Reserve a troca local para dedos, tecido e
+detalhes que realmente se movem sobre um apoio firme.
+
+Proteja só a região estável do rosto. Um recorte de mãos que muda pode
+passar no teste de pixels com os braços desconectados. Para enfatizar o
+olhar durante a pausa, derive o close do próprio desenho e confira os
+quadros dos dois lados do corte. Retome o mesmo contato antes da ruptura.
+Se o gesto depende da fala, alinhe a soltura à [sílaba de força](sms-psg-audio.md#fala-digitalizada-em-cena).
+
+### Sustentar uma expressão
+
+Separe o tempo de reconhecer a figura, o de perceber a mudança e o de
+ver o resultado antes da oclusão. Numa boca que se abre, fixe a arcada
+superior, mova a mandíbula e recorte a luz atrás dos dentes. Sustente a
+abertura com variação interna. Deixe o efeito cruzar a silhueta depois
+da leitura. Se o ápice parece curto, confira o último campo desobstruído
+antes de alongar a dissipação.
 
 Aplicar o checkpoint de `workflows/art-review.md`: imagens, análise quadro a
 quadro, ordem/exposição, percepção contínua, apresentação ROM e aceite do dono

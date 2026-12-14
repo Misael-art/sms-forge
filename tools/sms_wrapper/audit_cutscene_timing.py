@@ -107,6 +107,52 @@ def check_psg(spec, root):
             raise ValueError(f"primeira divergência PSG (tick, tipo, canal, valor) {a} → {b}")
 
 
+def check_effect(spec, root, frames, total):
+    """Check a dedicated channel's final attenuation per tick, not PCM or intent."""
+    channel = spec["channel"]
+    window = spec["window"]
+    start, stop = frames.get(spec["from"]), frames.get(spec["to"])
+    if start is None or stop is None:
+        raise ValueError("marca de início ou fim ausente")
+    if type(channel) is not int or channel not in range(4):
+        raise ValueError("canal inválido")
+    if not integers(window, 2) or not 0 <= window[0] < start < stop < window[1] <= total:
+        raise ValueError("janela exige margem antes e depois do efeito")
+    # Tick 0 is the first non-paused field. No external writes in this window.
+    pauses = spec.get("fields_without_tick", [])
+    if not isinstance(pauses, list):
+        raise ValueError("pausas inválidas")
+    previous = skipped = before = resume = 0
+    for span in pauses:
+        if not integers(span, 2) or not previous <= span[0] < span[1] <= total:
+            raise ValueError("pausas inválidas ou sobrepostas")
+        left, right = span
+        previous = right
+        skipped += right - left
+        if previous <= window[0]:
+            before = skipped
+            resume = right - skipped
+        elif left < window[1]:
+            raise ValueError("pausa dentro da janela do efeito")
+    events, duration = decode(verified_path(root, spec["candidate"]).read_bytes())
+    if duration != total - skipped:
+        raise ValueError(f"relógio PSG: {duration} ticks, esperados {total - skipped}")
+    writes = {t: value for t, kind, ch, value in events if kind == "v" and ch == channel}
+    level = None
+    # Do not assume that an external voice driver restored this channel.
+    for tick in range(resume, window[1] - before):
+        level = writes.get(tick, level)
+        field = tick + before
+        if field < window[0]:
+            continue
+        if level is None:
+            raise ValueError(f"atenuação desconhecida no campo {field}")
+        active = start <= field < stop
+        if (level < 15) != active:
+            expected = "ativo" if active else "mudo"
+            raise ValueError(f"campo {field}, tick {tick}: canal {channel} deveria estar {expected}")
+
+
 def pixels(image, box):
     crop = image.crop(box)
     visible = Image.new("RGBA", crop.size)
@@ -173,10 +219,11 @@ def audit(plan, root):
         except (KeyError, OSError, TypeError, ValueError) as error:
             errors.append(f"{name}: {error}")
     if "continuity" in plan:
-        checks = {"camera": check_camera, "psg": check_psg}
+        checks = {"camera": check_camera, "psg": check_psg,
+                  "psg_effect": lambda spec, base: check_effect(spec, base, frames, total)}
         specs = plan["continuity"]
         if not isinstance(specs, dict) or not specs or not specs.keys() <= checks.keys():
-            errors.append("continuity exige camera ou psg")
+            errors.append("continuity exige camera, psg ou psg_effect")
         else:
             for key, spec in specs.items():
                 try:
@@ -197,9 +244,14 @@ def continuity_fixture(root):
     # Different WAIT packing and noise. Only tone 0 must be identical.
     for name, tail in (("a.psg", [0xe4, 0x3b]), ("b.psg", [0xe5, 0x39, 0x39])):
         (root / name).write_bytes(bytes([0x81, 0x42, 0x92, *tail, 0]))
-    return {"schema": "sms_cutscene_timing_v1", "total_frames": 4,
-            "events": [{"id": "start", "frame": 0}], "relations": [], "regions": [],
+    (root / "fx.psg").write_bytes(bytes([0x38, 0xff, 0x38, 0xf2, 0x39, 0xff, 0x38, 0]))
+    return {"schema": "sms_cutscene_timing_v1", "total_frames": 6,
+            "events": [{"id": "open", "frame": 3}, {"id": "clear", "frame": 5}],
+            "relations": [], "regions": [],
             "continuity": {
+                "psg_effect": {"candidate": record("fx.psg"), "channel": 3,
+                               "window": [2, 6], "from": "open", "to": "clear",
+                               "fields_without_tick": [[1, 2]]},
                 "camera": {"source": record("sheet.png"), "rgb24": record("capture.rgb"),
                            "viewport": [2, 2], "first_field": 0, "max_step_px": 1,
                            "boxes": [[0, 0, 2, 2]], "offsets": [[0, 0], [0, 1], [0, 2]]},
@@ -252,15 +304,24 @@ def self_check():
             ("psg", {"ticks": 5}, "termina"),
             ("psg", {"channels": [1]}, "sem eventos"),
             ("psg", {"channels": [0, 3]}, "divergência"),
+            ("psg_effect", {"channel": 0}, "desconhecida"),
+            ("psg_effect", {"window": [3, 6]}, "margem"),
+            ("psg_effect", {"fields_without_tick": []}, "relógio"),
+            ("psg_effect", {"fields_without_tick": [[2, 3]]}, "dentro da janela"),
+            ("psg_effect", {"fields_without_tick": [[0, 2], [1, 2]]}, "sobrepostas"),
         ):
             specs = plan["continuity"]
             changed = {**specs, key: {**specs[key], **bad}}
             assert message in str(audit({**plan, "continuity": changed}, root))
+        for index, changed_frame, message in ((0, 4, "campo 3"), (1, 4, "campo 4")):
+            altered = continuity_fixture(root)
+            altered["events"][index]["frame"] = changed_frame
+            assert message in str(audit(altered, root))
         assert audit({**plan, "continuity": {}}, root)
         assert audit({**plan, "continuity": {"typo": {}}}, root)
         plan["continuity"]["camera"]["rgb24"]["sha256"] = "0" * 64
         assert "SHA divergente" in str(audit(plan, root))
-    print("[SELF-CHECK OK] câmera, PSG, atraso de um quadro, rosto alterado, vento imóvel, SHA e limite da cena")
+    print("[SELF-CHECK OK] câmera, PSG, efeito após pausa, atraso de um quadro, rosto alterado, vento imóvel, SHA e limite da cena")
     return 0
 
 

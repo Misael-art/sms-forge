@@ -826,7 +826,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     }
@@ -968,13 +968,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1240,13 +1240,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1412,7 +1412,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
-     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Exige provas em vídeo novo e distingue roteiro, publicação e raster capturado."
     }
@@ -1476,13 +1476,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1517,13 +1517,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1596,7 +1596,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
-     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Testa o pior quadro em que carga, efeito, scroll, SAT e PSG coexistem."
     }
@@ -2107,13 +2107,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -2130,7 +2130,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
-     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Leva as deixas visuais à mesma tabela do PSG e exige a escuta da captura isolada."
     }
@@ -2159,13 +2159,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -2205,13 +2205,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -2246,13 +2246,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "64ff98c8fdeade9fe07a9ebdd04ee3af2971ec8cf1721eae2685d269c6feec4f",
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
      "coverage": "application_reviewed_20261024",
      "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "1c647ff1c122bb546833c8b0ed92a1d4a3ac79aee8315e2cb97cd015561bf215",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -3071,7 +3071,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
@@ -3560,7 +3560,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "c441f1ff6f5ba0497ce02b629ecc16c658dc621be70d2daf44173a1625a3a1b6",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
@@ -3572,7 +3572,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
-     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Fixa marcas de gesto e testa recortes firmes e móveis em cels registrados."
     }
@@ -4405,7 +4405,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
-     "sha256": "811529a7b06a66ee9587cd09a22d2d9e005faccf98c6ea99a8cefbb361d784aa",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Leva paleta por material e camadas do piloto à revisão do framebuffer."
     }

@@ -1,6 +1,12 @@
 # 10-memory-bank — master_of_fighters
 
-## 13/12/2026 · Shinobi · A Boca do Sol · candidata 09
+## 13/12/2026 · Shinobi · A Boca do Sol · piloto 09 aprovado
+
+O [aceite do proprietário](decisions/2026-12-13_shinobi_ritual_09_owner_approval.json)
+fixa imagem, atuação, cadência, locução e mixagem da revisão 09 como referência.
+Ela preserva os seis gestos completos da 03, o close e as duas tomadas da
+08. Os bancos de voz e os primeiros 254 campos conferiram com a 08.
+As revisões anteriores abaixo documentam a evolução até este aceite.
 
 O pedido de sustentar a máscara levou a três posições da mandíbula,
 seis exposições de fogo entre as presas e nove da chama sobre o rosto.
@@ -16,9 +22,17 @@ Os 544 campos RGB24 conferiram com as exposições da ROM. Sem saltos
 ou estouros de VBlank. Duas janelas de 4,32 s a 59,404048 e 59,455506 FPS.
 Botão 1 interrompeu ambas as falas. Jupiter com Fôlego, um job, reserva
 de 1500 MiB de RAM e 500 MiB de disco. Backup local em
-`.runtime/backups/shinobi-ritual-09`. Revisão independente e aprovação do
-proprietário pendentes. Avaliar o peso do impacto e a saída da tempestade.
-Sem integração na abertura ou na luta.
+`.runtime/backups/shinobi-ritual-09`. [Curadoria e reprodução](../../../tools/sms_wrapper/.agent/workflows/cutscene-production.md)
+com [teste do efeito](../../../doc/curation/evidence/2026-12-13_cutscene_method/efeito-shinobi-local.json).
+O [checklist cel](../out/qa/ritual_piloto/t9/aceite-cel-resultado.json)
+reconhece o aceite. Seis eixos técnicos de arte e a revisão independente
+seguem pendentes para promoção. Abertura e luta permanecem inalteradas.
+A curadoria conferiu os 11 arquivos do aceite e os 544 campos arquivados
+do piloto `3cf3be1`. Os quatro desvios de um campo nas bordas do efeito
+reprovaram. No Jupiter, com Fôlego e um job, passaram 160 casos da suíte
+base, 78 ferramentas, a sincronização da documentação e a das lições.
+Ao integrar, testar conclusão, pulo, restauração do estado e retomada do
+controle com nova captura no SHA integrado.
 
 ## 13/12/2026 · Shinobi · A Boca do Sol · candidata 08
 

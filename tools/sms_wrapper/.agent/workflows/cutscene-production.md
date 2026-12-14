@@ -7,7 +7,10 @@ a versão aprovada e isole a falha no mesmo trecho, escala, luz e áudio.
 
 ## 1. Decupar antes de produzir
 
-Leia GDD, roteiro, spec, ficha aprovada e estado anterior e seguinte.
+Leia GDD, roteiro, spec e estado anterior e seguinte. Antes de desenhar,
+abra o Concept Model Sheet aprovado e identifique edição e SHA. Separe
+cores e marcas permanentes das variações de luz. Compare a pose neutra
+e a de maior esforço com a ficha já na escala nativa.
 Escreva uma linha por plano na tabela de exposição do projeto.
 
 | Plano e intervalo | O que muda para o jogador | Onde olhar e como entra/sai | Ação, luz e som | Condição de corte |
@@ -43,6 +46,9 @@ o custo no pico. Mostre fundo, ator, efeito e composição na escala nativa.
 | --- | --- |
 | Pele granulada, traço apagado ou tom que pulsa | [Fixar tintas por material](../skills/sms-pixel-translate.md). Alinhar o mesmo recorte à anatomia durante o movimento e conferir a versão empacotada. |
 | Retrato desliza como placa ou vento deforma a face | [Separar deslocamento e atuação](../skills/sms-sprite-animation.md#decisão-temporal). Confrontar apoio firme, segmento móvel, intervalo e chegada. |
+| Dedos fluidos, gesto sem peso ou ápice curto | [Rever o corpo e a exposição](../skills/sms-sprite-animation.md#quando-as-mãos-parecem-soltas). Ocultar as mãos e localizar a preparação. Medir quanto do ápice se vê antes de o efeito cobri-lo. |
+| A voz chia ou o gesto erra a ênfase | [Dirigir e conferir a fala](../skills/sms-psg-audio.md#fala-digitalizada-em-cena). Ouvir sem texto, localizar a tônica e testar a interrupção em cada tomada. |
+| O impacto se confunde com o grito ou invade a música seguinte | [Separar as fontes](../skills/sms-psg-composition.md#efeito-sustentado-sobre-a-música). Marcar o primeiro e o último campo de cada efeito e ouvir até a próxima frase. |
 | Câmera parece zoom ou cortina | [Planejar a janela e a residência](../skills/sms-vram-vblank-budget.md#câmera-e-publicação). Marcar dois pontos fixos do desenho e verificar a mesma distância entre eles ao longo do percurso. |
 | Entrada some no carregamento | Anotar pedido, publicação, primeira leitura completa e último campo visível. Descontar obstruções do tempo de leitura. Preparar antes o trecho que chega tarde. |
 | A trilha recomeça ou o efeito engole o tema | [Compor a passagem](../skills/sms-psg-composition.md#continuidade-entre-planos). Comparar o trecho comum e escutar a emenda no PCM da sessão. |
@@ -90,6 +96,18 @@ Caminhos relativos à raiz informada, arquivos como `{path, sha256}`.
   [0,ticks) na primeira passagem. Use streams expandidos. Alterações
   intencionais de arranjo exigem escuta contextual. Para identidade binária
   compare também o SHA. Cada verificação de continuidade é opcional.
+- Para um efeito contínuo em canal exclusivo, use
+  [`continuity.psg_effect`](../../../../doc/curation/evidence/2026-12-13_cutscene_method/efeito-shinobi-local.json).
+  Indique o stream expandido `candidate`, `channel` (0–3) e as marcas
+  `from` e `to`. Em `window` [início,fim), reserve margem nos dois lados.
+  O teste espera atenuação abaixo de 15 em [from,to) e 15 no restante
+  da janela. Conta uma chamada por campo desde zero, exceto nos intervalos
+  [início,fim) de `fields_without_tick`, ordenados e fora da janela.
+  Declare só chamadas suprimidas. O primeiro campo de uma fala pode
+  ainda executar o player. Use um stream da duração da cena, com volume
+  explícito após a pausa até o início da janela e sem escritas externas
+  nela. A verificação lê o último volume por tick. Confira o vínculo
+  com a ROM, o framebuffer e o som gravado separadamente.
 
 Execute na raiz da fábrica. O teste interno cria suas próprias amostras. O [exemplo do Alerta](../../../../doc/curation/evidence/2026-12-13_cutscene_method/mundos-em-choque-marcas.json)
 usa cels locais de composição. O [exemplo de câmera e PSG](../../../../doc/curation/evidence/2026-12-13_cutscene_method/continuidade-jj-local.json)

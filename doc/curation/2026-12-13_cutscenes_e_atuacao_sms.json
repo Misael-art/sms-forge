@@ -3,17 +3,19 @@
   "date": "2026-12-13",
   "title": "Da direção audiovisual ao piloto de uma cutscene no SMS",
   "kind": "application_of_existing_lessons",
-  "authorization": "O proprietário pediu que os aprendizados e oportunidades da abertura aprovada fossem incorporados à próxima produção de cutscenes e atuação no projeto e no SMSForge.",
-  "scope": "Método de produção e revisão da fábrica. A abertura v002 é a referência aprovada. As revisões do piloto de J.J. servem para testar o método. A R17 aguarda avaliação artística e musical.",
+  "authorization": "O proprietário pediu que os aprendizados e oportunidades da abertura aprovada fossem incorporados à próxima produção de cutscenes e atuação no projeto e no SMSForge. Após aprovar o piloto 09 de Shinobi, pediu a curadoria das decisões de atuação e som.",
+  "scope": "Método de produção e revisão da fábrica. A abertura v002 é a referência aprovada. As revisões do piloto de J.J. servem para testar o método. A R17 aguarda avaliação artística e musical. O piloto de Shinobi é referência audiovisual isolada.",
   "lessons": [],
   "applied_lesson_ids": [
     "L013",
+    "L041",
     "L056",
     "L058",
     "L061",
     "L078",
     "L079",
     "L084",
+    "L103",
     "L104",
     "L105",
     "L113",
@@ -32,7 +34,8 @@
     "tools/sms_wrapper/.agent/workflows/new-scene.md",
     "tools/sms_wrapper/.agent/workflows/new-audio.md",
     "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-    "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md"
+    "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
+    "tools/sms_wrapper/.agent/skills/sms-psg-audio.md"
   ],
   "tool_that_measures": [
     "tools/sms_wrapper/audit_cutscene_timing.py",
@@ -179,6 +182,16 @@
       "path": "SMS_projects/master_of_fighters/out/diagnostics/jj_piloto_atuacao_r16/jj_piloto_atuacao_psg.psg",
       "sha256": "483fc378a038ec5f96234345a84c5c27f9fb67d72124cb496bf1bb269df30c1f",
       "bytes": 4308
+    },
+    "aceite_shinobi": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-13_shinobi_ritual_09_owner_approval.json",
+      "sha256": "50cba79a7e64f514dccec76fb7bb92e9ed445543a98cdd941307a9f3b4397de7",
+      "bytes": 3064
+    },
+    "efeito_shinobi": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/efeito-shinobi-local.json",
+      "sha256": "0a20d00afa88fc68f7b61d0738004cbd0ef2afd58a261b267ad7bf84913a8610",
+      "bytes": 1152
     }
   },
   "official_rom_sha256": "d63eaee4761809c2eb559789927f5d0091e198c0c401183ccc2b835b5a5b7075",
@@ -250,5 +263,29 @@
       "psg: primeira divergência PSG (tick, tipo, canal, valor) (783, 'f', 0, 170) → (783, 'v', 0, 15)",
       "camera: campo 811 diverge em [8, 0, 236, 192] na posição [0, 0]"
     ]
+  },
+  "calibration_shinobi": {
+    "rom_sha256": "28202fbff1f398a04939fb4903cc83463383b4c7b2d244a20e6ea17528e973c3",
+    "session_id": "9fb919b582b540e3b461565a385acf6d",
+    "status": "Reanálise do stream empacotado e das marcas da sessão arquivada. Arte e som aprovados pelo proprietário no piloto. Sem promoção da ROM.",
+    "sources": [
+      "aceite_shinobi",
+      "efeito_shinobi"
+    ],
+    "review": [
+      "O índigo inicial divergia da ficha aprovada. Conferir capuz e máscara brancos, gola e punhos vermelhos e faixa amarela antes da luz dramática.",
+      "Na 06, doze desenhos de mãos passaram na verificação de pixels e perderam a ligação com os ombros. A 09 retoma as seis poses completas da 03 e volta ao entrelace após o close da 08.",
+      "O chiado diminuiu ao distribuir escritas e reduzir saltos intermediários de volume. A medição de pausa da 04 e da 06 não certifica a dicção da 09. A chamada e o grito receberam curvas distintas. A soltura ocorre 18 campos após o início da segunda tomada.",
+      "A mandíbula desce em três etapas. A chama interna sustenta o grito antes da oclusão. O ataque grave cede ao vento. O canal de ruído silencia na saída da figura e a frase musical continua."
+    ],
+    "clock": "544 campos, 442 ticks. Chamadas de áudio em 94 e 184 ainda avançam o player. Pausas [95,146) e [185,236). O canal 3 fica dedicado na janela [282,544), ativo em [302,446).",
+    "negative_controls": "Em cópias do manifesto, isolar psg_effect com relations vazio. Deslocar apenas grito ou onda em um campo para cada lado.",
+    "observed_failures": {
+      "grito -1": "campo 301, tick 199",
+      "grito +1": "campo 302, tick 200",
+      "onda -1": "campo 445, tick 343",
+      "onda +1": "campo 446, tick 344"
+    },
+    "limits": "O teste observa a atenuação por tick no stream expandido. A identidade do som, a interpretação, a articulação e a legibilidade exigem reprodução. A duração e os canais são escolhas desta cena."
   }
 }

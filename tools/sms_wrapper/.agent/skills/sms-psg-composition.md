@@ -86,6 +86,27 @@ pode esconder a frase.
   de reprodução, mantendo as capturas originais. Se o motivo sumir, abra
   espaço no arranjo ou na duração do efeito antes de elevar o volume.
 
+### Efeito sustentado sobre a música
+
+Escolha a causa visível do som. Em uma invocação, o grito do ator pode
+terminar antes de o ser invocado abrir a boca. Reserve a entrada do
+impacto para essa abertura. Desenhe o ataque, a sustentação e a saída
+em relação à imagem. Deixe uma frase audível depois para conferir o retorno.
+
+Uma opção para tempestade é manter melodia e apoio nos tons 0 e 1.
+Faça o tom 2 cair rapidamente no ataque junto com ruído branco de relógio
+fixo. Depois silencie o tom 2 e use seu período para variar o ruído em
+modo 7. Alterne rajadas e respiros sob um envelope decrescente. Enquanto
+o período controlar o vento, retomar notas no tom 2 também muda o vento.
+Na saída, silencie o ruído e devolva os canais ao arranjo.
+
+Se a direção pedir que o som desapareça com a figura, confira o último
+campo com ambos e o primeiro sem ambos. Para canal exclusivo, use
+[`psg_effect`](../workflows/cutscene-production.md#3-medir-o-que-foi-declarado).
+Para percussão compartilhada ou cauda intencional, delimite as fontes e
+compare a mistura com a música isolada. O volume do canal sozinho não
+identifica o instrumento.
+
 ## Produção e prova
 
 - Partitura antes de bytes: notas, durações, canal, ritmo, loop e efeito desejado.

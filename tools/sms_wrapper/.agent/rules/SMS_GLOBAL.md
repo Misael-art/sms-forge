@@ -2877,7 +2877,11 @@ em quadros. Em cels registrados, também confere recortes que devem
 ficar firmes ou mudar. Quando o plano exige translação fiel ou preservação
 da frase, declare os respectivos trechos de continuidade. O mesmo gate
 compara a trajetória com RGB24 e os eventos protegidos do PSG com a
-referência. A aprovação depende do piloto em execução,
+referência. Para efeito contínuo em canal dedicado, o perfil opcional
+`continuity.psg_effect` confronta a atenuação com as marcas visuais
+de entrada e saída, descontando pausas declaradas do player. A escuta
+da captura continua necessária para julgar dicção, força e mistura.
+A aprovação depende do piloto em execução,
 da revisão da atuação e da evidência no SHA integrado.
 
 ## 136. Ficha ilustrada do personagem e sua edição publicada (L141)
