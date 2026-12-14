@@ -129,3 +129,40 @@ O piso de 58 FPS reprovou. As três janelas de guarda na História mediram 36,62
 No host Jupiter o lote usou um job por vez, reserva participante para 760 MiB de RAM e 170 MiB em disco, heap do emulador de 256 MiB e temporários privados em disco. O launcher adiou a compilação enquanto outro projeto ocupava o host. A bancada C passou a usar alinhamento de um byte para reproduzir o layout Z80 dos 492 bytes do estado. O mapa confirmou o símbolo em `C900` e a auditoria encontrou 103 bytes livres antes do corredor das sondas. Os estados, inputs e mídias de cada sessão permanecem associados à ROM que os produziu.
 
 No teste de alcance, os pivôs ficaram nos limites da arena, x=43 e x=212. A rival saltou sobre as chamas. As duas saíram pela borda da tela, com 18 e 17 alturas distintas durante a amostragem. A primeira tentativa de QA havia exigido uma distância maior que a possível entre os pivôs. O replay passou a ler o limite real do cabeçalho da arena. [Trajetórias e entradas](../out/qa/alis_guardioes_g4/alcance/observations.json) · [Recibo consolidado do lote](decisions/2026-11-26_alis_guardioes_g4.json).
+
+## 14/12/2026 · escala e leitura em Palma
+
+Ensaio local de Alis contra Eco em Treino. A identidade segue o
+[concept v4](../data/source_art/concept_art/alis_landale/alis_concept_sheet_v4.png).
+A [origem](../out/diagnostics/alis_forma/origem.json) registra hashes do modelo,
+atlas R8, bancos do espelho e receita. O desenho da R8 continua sendo a fonte.
+A candidata usa a mesma régua do combate de 52 px em repouso, incluindo o cabelo.
+Os valores medidos neste ensaio são específicos dessa arte.
+
+### Evidência para uma futura curadoria das habilidades
+
+| Habilidade do SMSForge | Procedimento que vale repetir | Falha que o teste pode revelar |
+|---|---|---|
+| sms-fighter-direction | Compare repouso, transição, agachamento e guarda na mesma linha de chão. Registre o alto da cabeça e a massa do cabelo separadamente. | Recortar cada pose pela caixa opaca e ampliá-la até preencher a célula cria uma falsa diferença de escala. A altura isolada também esconde a mudança de volume. |
+| sms-sprite-animation | Compare as duas orientações depois de reconstruir os pixels da SAT e do fundo. Para este pivô entre colunas, use x′ = −x − 1. Confirme o sentido em que o artista desenhou o quadro. | Um deslocamento de uma coluna pode parecer uma troca de proporções. Comparar só a largura ignora essa falha. |
+| sms-pixel-translate | Fixe a tinta de cada material e reveja a região antes de mexer em suas amostras. Compare olhos, dedos, contorno e metal em tamanho real e ampliado sem interpolação. | Na primeira prova, remover amostras isoladas apagou olhos. Comprimir mechas também separou pequenas ilhas de cabelo. Use uma referência de olho existente e conte componentes após o recorte. |
+| sms-psg-audio e sms-psg-composition | Compare o banco com o registro autorizado, o ponteiro lido pelo driver, o canal acionado em cada contato e a captura com e sem música. | A trilha sozinha pode manter o sinal ativo mesmo com um golpe mudo. Uma reprovação da heurística de composição pede análise da faixa original e do driver. |
+
+### Como repetir
+
+1. Sobre a árvore de produção local, executar o preparador [forma_alis.py](../tools/fighters_title/forma_alis.py) com o diretório tools do consumidor no caminho de módulos. O manifesto derivado em out/diagnostics/alis_forma altera apenas a entrada dos bancos de atores. O código do capítulo controla o tom do piso e a atenuação da música.
+2. Usar o build_inner do wrapper com o manifesto derivado. Confirmar a ROM no recibo. Rodar o autocontrole de audit_sprite_line_sim, audit_psg_quality e [conferir_forma.py](../tools/fighters_title/conferir_forma.py) antes de analisar o nome da candidata.
+3. Em sessões privadas separadas, usar replay.py com os argumentos da candidata, uma pasta nova, fight movie long training forma. Acrescentar isolated-sfx à segunda execução. Manter os comandos de controle idênticos durante as duas lutas.
+4. Executar conferir_forma.py com a candidata e a pasta da sessão, indicando isolated-sfx na segunda. Usar [quadros_palma.py](../tools/fighters_title/quadros_palma.py) após seu autocontrole para comparar com o framebuffer bruto. Conferir_luta mede a cadência à parte. Guardar também os relatórios que reprovarem.
+
+Estas observações são candidatas a curadoria. A revisão de arte, a prova dos quadros em combate e o aceite de desempenho continuam independentes.
+
+### Resultado da aplicação
+
+A primeira candidata divergiu na pose 76. O ponto (33, 136) da orientação esquerda recebeu 1 em P1 e 6 em P2. A restauração das cores de fundo modificava o mapa compartilhado antes de inverter o outro traje. Resolver as duas camadas uma vez e entregar uma cópia por variante eliminou essa diferença. O controle passou a reconstruir as quatro variantes **depois** do empacotamento.
+
+O [controle da candidata](../out/qa/alis60_forma2/controle.json) registra o espelho exato nas 98 poses e a troca exclusiva 39→24 e 59→44 no segundo traje. Antes divergiam as poses 0, 18–23, 69 e 97. Foi preservado o número de células por pose e a cota de transbordo para o fundo. A simulação de pares em pose idêntica chegou a 60 sprites e 8 por linha. A SAT viva com efeitos continua sem aceite global.
+
+A leitura da faixa superior de 13 pixels do agachamento passou de 167 a 151 pixels castanhos. A base em pé tinha 141. A comparação no [framebuffer de Palma](../out/qa/fighters_title/palma_forma2/quadros.json) cobriu 6.259 pixels opacos de oito amostras do P1. A existência de um pixel corretamente transferido não avalia sua função artística.
+
+O teste com os mesmos comandos registrou dez disparos de oito efeitos distintos. Na [passagem com música](../out/qa/fighters_title/palma_forma2/palma.json), o ponteiro de Battle avançou no endereço 39900 e voltou no campo 1567. A [passagem sem música](../out/qa/fighters_title/palma_sfx2/palma.json) usa os mesmos comandos e isola os sons. O canal 0 da partitura original PSG tem 910 escritas de período em 1.536 passos. O critério M1 reprovou a média de 1,69. Preservar o original como referência para avaliar a articulação antes de alterar notas.

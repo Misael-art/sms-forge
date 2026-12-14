@@ -1,5 +1,36 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · Alis em Palma e revisão do som PSG
+
+[ROM de diagnóstico](../out/candidates/alis60_forma2/rom/master_of_fighters.sms)
+SHA-256 `b66c85c3dbb5c6861e92bf21d6dc15e2fe46916f4ebf678df81788d1ea172176`.
+Sem promoção da candidata. A v003 e a ficha R8 estão preservadas.
+[Comparação ampliada](../out/qa/alis60_forma2/posturas.png),
+[ficha de revisão, página 24](../out/qa/alis60_forma2/ficha/Alis-Palma.pdf)
+e [caderno de curadoria](curadoria_guardioes_de_algol.md).
+Aplicar o [delta do piso](../tools/fighters_title/alis-piso.patch) sobre o
+capítulo local do lote alis60_d. A recuperação está em
+`.runtime/backups/alis60/forma2.tar`. Execução no Jupiter com Fôlego, um job,
+720 MiB RAM e 950 MiB de disco para build, 550 e 480 MiB para captura.
+
+Emulicious NTSC, Treino, comandos idênticos. [Com Battle](../out/qa/fighters_title/palma_forma2/Fighters-of-Masters.mp4)
+em 7153420ebbf74ae79c8d9ba58d31ccc2, 56,96 / 48,19 / 56,62 FPS,
+176 perdas, 275 atrasos, zero estouros. [Efeitos isolados](../out/qa/fighters_title/palma_sfx2/Fighters-of-Masters.mp4)
+em acdca022bcfb47c3bdc2643c51ca0b50, 56,96 / 48,40 / 56,93 FPS,
+171 perdas, 277 atrasos, zero estouros. Sessões encerradas. Piso de 58
+reprovado nas duas. Sinal ativo em 100% com trilha e 3% sem música, abaixo do
+piso de 5% na segunda passagem. Os 13 efeitos passaram no teste de eventos.
+O teste de canal pelo manifesto foi pulado por ausência do manifesto.
+A partitura Battle foi verificada nos dois formatos, PSG e FM. Apenas PSG
+foi executado. A faixa manteve a reprovação M1 do original.
+
+Teste adicional de pressão sem música com argumento contacts, sessão
+f29210f428ff4c20a2ed1afe66fc9140 encerrada. [24 disparos](../out/qa/fighters_title/palma_contatos2/palma.json)
+e [10% de sinal ativo](../out/qa/fighters_title/palma_contatos2/captura.wav).
+45,25 a 52,39 FPS, sem estouro registrado. Reavaliar o conjunto de colisão
+e troca de poses sob carga, a escala da cabeça em respiração e os sons
+de super, especial e restauração que não tocaram nessas passagens.
+
 ## 14/12/2026 · combate de Alis em Palma, diagnóstico D
 
 [ROM alis60_d](../out/candidates/alis60_d/rom/master_of_fighters.sms)
