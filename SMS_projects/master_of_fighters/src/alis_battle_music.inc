@@ -42,6 +42,7 @@ static uint8_t battle_has_fm(void)
 static void battle_stop(void)
 {
     uint8_t reg;
+    if (mof_battle_backend==BATTLE_PSG) PSGSetMusicVolumeAttenuation(0);
     if (mof_battle_backend==BATTLE_FM) {
         for (reg=0x20; reg<=0x28; ++reg) battle_write(reg);
         battle_write(0x0e);
@@ -62,6 +63,8 @@ static void battle_start(void)
         mof_battle_backend=BATTLE_PSG;
         SMS_mapROMBank(MOF_BATTLE_BANK);
         PSGPlay((void *)MOF_BATTLE_PSG);
+        /* Give the impact transients one PSG attenuation step of headroom. */
+        PSGSetMusicVolumeAttenuation(1);
     }
 }
 

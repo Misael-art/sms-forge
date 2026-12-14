@@ -20,6 +20,10 @@ grid='grid' in sys.argv
 bridges='bridges' in sys.argv
 motion='motion' in sys.argv
 fight='fight' in sys.argv
+forma='forma' in sys.argv
+if forma:
+    assert fight and 'training' in sys.argv and 'long' in sys.argv
+    assert 'movie' in sys.argv and 'hayato' not in sys.argv
 journey=fight or 'journey' in sys.argv
 hayato='hayato' in sys.argv
 dest=P/'out/qa/fighters_title'/sys.argv[2]
@@ -104,6 +108,16 @@ def opening():
         press(16,36)
         snap('menu',6,0)
         if motion:return
+        if 'isolated-sfx' in sys.argv:
+            assert forma
+            for _ in range(4):press(2)
+            press(16)
+            snap('ajustes',7,0)
+            press(8)
+            assert not snap('sem-musica',7,0)['music']
+            press(32)
+            snap('volta-opcoes',6,4)
+            press(2)
         if 'training' in sys.argv:
             for _ in range(3):press(2)
         if 'versus' in sys.argv:
@@ -268,6 +282,27 @@ def record():
                      (1380,2,5),(1385,6,5),(1390,36,9),
                      (1570,4,35),(1610,8,5),(1620,8,6),
                      (1648,2,5),(1653,10,5),(1658,24,8)]
+        if forma:
+            # VDP time. Pause in neutral, crouch and guard. Then short and held
+            # contacts, a sweep, a jump and two legal quarter-circle commands.
+            pattern=[(131,2,78),(234,6,53),(335,4,31),(380,8,3),(386,8,3),
+                     (417,8,45),(471,16,3),(537,8,25),(570,16,18),
+                     (665,8,24),(700,32,3),(787,8,22),(818,32,22),
+                     (935,8,26),(969,2,10),(979,34,22),(1095,9,13),
+                     (1116,32,13),(1216,8,37),(1260,2,5),(1265,6,5),
+                     (1270,36,11),(1430,4,38),(1494,8,3),(1500,8,3),
+                     (1530,8,33),(1575,2,6),(1581,10,6),(1587,24,9),
+                     (1695,4,29),(1734,2,42)]
+        if 'contacts' in sys.argv:
+            assert forma
+            # Pressure drill separate from the pose study, including Myau.
+            pattern=[]
+            for start in (55,875):
+                for n in range(4):
+                    t=start+120*n
+                    pattern.extend([(t,8,23),(t+27,16,18)])
+                pattern.extend([(start+490,8,23),(start+521,2,5),(start+526,6,5),
+                                (start+531,36,10),(start+705,8,18),(start+732,32,18)])
         for base_tick in ([0] if 'long' in sys.argv else range(0,count,580)):
             for t,k,n in pattern:
                 for j in range(base_tick+t,min(count,base_tick+t+n)):inputs[2*j]=k
@@ -294,6 +329,12 @@ def record():
                 (1150,4),(1218,8),(1284,32),(1344,2),(1424,32)]
     for t,k in commands:
         for n in range(t,t+6):inputs[2*n]=k
+    origin=at('PSGMusicStatus') if forma else (0xc770 if fight else 0xc7d2)
+    size=0xc7f8-origin
+    assert 0<size<=256
+    if forma:
+        assert at('PSGMusicStart')==origin+1 and at('PSGSFXStart')==origin+38
+        report['audio_probe']=origin
     spool=session/'evidence'
     (spool/'front.inputs').write_bytes(inputs)
     pcm=spool/'front.pcm'
@@ -306,7 +347,7 @@ def record():
                 assert rec.poll() is None and time.monotonic()-start<6
                 time.sleep(.03)
             lead=pcm.stat().st_size//2
-            first=isolated.request(session,'record-start','front','vdp-replay',0xc770 if fight else 0xc7d2,136 if fight else 38)['first_frame']
+            first=isolated.request(session,'record-start','front','vdp-replay',origin,size)['first_frame']
             try:
                 while isolated.request(session,'status')['frame']<first+duration:
                     assert time.monotonic()-start<48
@@ -321,7 +362,11 @@ def record():
     b=pcm.read_bytes()
     write_wav(str(dest/'captura.wav'),b)
     log=(spool/'front.commits').read_bytes()
-    assert len(log)==count*(144 if fight else 46) and stop['recorded_frames']>=duration
+    assert len(log)==count*(size+8) and stop['recorded_frames']>=duration
+    if forma:
+        (dest/'audio.commits').write_bytes(log)
+        log=b''.join(row[:8]+row[-136:] for row in
+                     (log[i:i+8+size] for i in range(0,len(log),8+size)))
     if fight:
         (dest/'fight.commits').write_bytes(log)
         log=b''.join(row[:8]+row[-38:] for row in (log[i:i+144] for i in range(0,len(log),144)))
