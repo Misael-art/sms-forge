@@ -1,5 +1,18 @@
 # 11-gdd — master_of_fighters
 
+## Fighters of Masters · título e menu
+
+O nome de tela pedido para o beta é Fighters of
+Masters. O identificador técnico do projeto continua master_of_fighters.
+O logo do fim da montagem fica em tela, com tema próprio, até nova pressão
+de 1 ou 2. O rodapé identifica a versão, o ano, a autoria, a engine e o
+projeto de fã experimental sem comercialização.
+
+No menu, cima e baixo circulam entre Arcade, História, Versus, Training e
+Options. 1 confirma e 2 volta. O beta oferece um duelo contra CPU em Arcade,
+o seletor e o prólogo já existentes em História, duelo local em Versus e
+treino livre contra alvo parado. Options ajusta música e vitórias por luta.
+
 ## Direção de personagens · referência de produção
 
 Antes de definir a cor, a silhueta ou uma pose inédita, consultar a edição

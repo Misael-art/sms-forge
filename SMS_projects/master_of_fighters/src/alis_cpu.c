@@ -11,6 +11,12 @@ uint8_t mof_chapter_cpu(const MofDuel *duel)
     uint8_t front=f->face_right ? MOF_DUEL_RIGHT : MOF_DUEL_LEFT;
     uint8_t back=f->face_right ? MOF_DUEL_LEFT : MOF_DUEL_RIGHT;
     int16_t gap=f->x-r->x;
+#ifdef MOF_FIGHTERS_TITLE
+    if (chapter.story==3u) {
+        chapter.subsecond=0;
+        return 0;
+    }
+#endif
     if (gap<0) gap=-gap;
     if (mof_cpu[2]) { --mof_cpu[2]; return mof_cpu[0]; }
     ++mof_cpu[1];

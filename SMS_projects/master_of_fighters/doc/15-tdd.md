@@ -1,5 +1,27 @@
 # 15-tdd — master_of_fighters
 
+## Perfil Fighters of Masters · cenas 05 e 06
+
+`MOF_MUNDOS_OFFICIAL=2` conserva os bancos da introdução. No campo 1346,
+a página de código 26 assume o lugar da arte antiga do título. O trecho
+de música restante usa os eventos decodificados do PSG aprovado. Só o
+tema novo entra em loop. A composição tem 16 compassos de 96 campos,
+melodia com vibrato tardio, resposta sincopada, baixo e bateria de ruído
+branco. Os acentos de cursor e entrada usam SFX_CHANNEL2. Trocar entre
+as três páginas mantém o cursor do player. Desligar a música preserva
+os efeitos da interface.
+
+O carregador fixo desliga o vídeo, lê as páginas 144–146 no slot 2 e
+restaura o banco 26 antes do retorno. A marca, as cinco linhas e os
+créditos usam tiles de fundo. A seleção alterna o bit de paleta nas duas
+linhas afetadas e atualiza a instrução do treino. A SAT usa até seis
+sprites para brilho e cursores. Na transição, amostrar o estado atual
+dos botões antes de buscar nova borda. As fases 5, 6 e 7 identificam
+título, menu e ajustes. A sonda conta publicações concluídas. A saída
+para o seletor encerra música e efeitos e restaura o banco de execução.
+O valor de chapter.story fica em 0 para dois jogadores, 1 para história,
+2 para CPU e 3 para treino. A campanha de Arcade permanece fora do beta.
+
 ## Perfil MOF_RITUAL_PILOT · candidata independente
 
 O [runtime](../tools/ritual_piloto/ritual.inc) usa no slot 2 a partitura

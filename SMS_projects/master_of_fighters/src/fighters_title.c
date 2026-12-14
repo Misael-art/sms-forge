@@ -1,0 +1,218 @@
+#include "../inc/alis_chapter.h"
+#ifdef MOF_FIGHTERS_TITLE
+#pragma codeseg SMSBANK_TITLE
+#pragma constseg SMSBANK_TITLE
+#include "SMSlib.h"
+#include "PSGlib.h"
+#include "fighters_ui.h"
+
+enum { TITLE, MODES, SETTINGS };
+enum { ARCADE, STORY, VERSUS, TRAINING, OPTIONS };
+extern volatile uint8_t mof_smrt_magic[4], mof_smrt_schema, vblank_epoch;
+extern volatile uint8_t mof_min_vline, mof_vline, mof_vblank_end_high, mof_runtime_phase;
+extern volatile uint16_t mof_vblank_overrun, mof_presented_frame;
+static uint8_t last_mode;
+volatile uint8_t mof_ui_row, mof_ui_missed;
+static const uint8_t settle[]={206,210,213,216,218,220,221,222,223,0,1,1,0};
+static const uint8_t pulse[]={63,63,63,63,62,62,57,57,53,53,57,57,62,62,63,63};
+static const uint8_t current[]={32,48,52,57,60,62,60,57,52,48,32,32};
+static const uint8_t move_sfx[]={0xc4,0x4b,0xd6,0x39,0xc6,0x47,0xd9,0x39,0xdf,0x38,0};
+static const uint8_t go_sfx[]={0xcc,0x4a,0xd4,0x39,0xc7,0x48,0xd5,0x39,0xc5,0x45,0xd6,0x39,0xda,0x39,0xdf,0x38,0};
+
+static void music(uint8_t intro)
+{
+    PSGSFXStop();
+    PSGStop();
+    if (chapter.music) PSGPlay((void *)(ui_music+(intro ? 0 : UI_LOOP)));
+}
+
+static void row(uint8_t view,uint8_t index,uint8_t hot)
+{
+    uint8_t settings=view==SETTINGS;
+    uint16_t address=0x3a00u+index*(settings ? 320u : 192u);
+    const uint8_t *map=(settings ? ui_rows2 : ui_rows1)+((uint16_t)index<<8);
+    if (hot) map+=128;
+    UNSAFE_SMS_VRAMmemcpy128(address,map);
+}
+
+static void values(void)
+{
+    UNSAFE_SMS_VRAMmemcpy64(0x3ac0u,ui_values+64u*chapter.music);
+    UNSAFE_SMS_VRAMmemcpy64(0x3c00u,ui_values+64u*(1u+chapter.target));
+}
+
+static void help(uint8_t index)
+{
+    UNSAFE_SMS_VRAMmemcpy128(0x3d80u,ui_help+(index==TRAINING ? 128u : 0u));
+}
+
+static void particles(uint8_t view,uint8_t index,uint8_t t)
+{
+    uint8_t y,dx=(t>>2)&7u;
+    if (dx>3) dx=7u-dx;
+    SMS_initSprites();
+    if (view) {
+        y=68u+index*(view==SETTINGS ? 40u : 24u);
+        SMS_addSprite(51u+dx,y,4);
+        SMS_addSprite(198u-dx,y,5);
+        SMS_addSprite(59u+(t&127u),7,dx);
+        SMS_addSprite(184u-(t&127u),42,3u-dx);
+    } else {
+        SMS_addSprite(6u+dx,115,4);
+        SMS_addSprite(242u-dx,115,5);
+        SMS_addSprite(24u+((t+37u)&127u),11,dx);
+        SMS_addSprite(218u-(t&127u),89,3u-dx);
+        SMS_addSprite((uint8_t)(t<<1),50,dx);
+        SMS_addSprite(247u-(uint8_t)(t<<1),55,3u-dx);
+    }
+}
+
+static void shine(uint8_t view,uint8_t t)
+{
+    uint8_t p=(t>>2)&7u;
+    SMS_setBGPaletteColor(13,current[p]);
+    SMS_setBGPaletteColor(14,current[p+2u]);
+    SMS_setBGPaletteColor(15,current[p+4u]);
+    if (view) {
+        SMS_setSpritePaletteColor(2,(t&16u) ? 3 : 7);
+        SMS_setSpritePaletteColor(6,(t&8u) ? 15 : 31);
+    } else {
+        SMS_setSpritePaletteColor(6,pulse[(t>>2)&15u]);
+        /* Glint travels across the gold and chrome bands. */
+        p=t&63u;
+        if (p<5) SMS_setBGPaletteColor(10u-p/2u,63);
+        if (p>=2 && p<8) SMS_setBGPaletteColor(11u-p/2u,ui_cold[11u-p/2u]);
+        if (p==8) SMS_setBGPaletteColor(4,63);
+        if (p==11) SMS_setBGPaletteColor(4,57);
+    }
+}
+
+uint8_t mof_front(void)
+{
+    uint8_t view,sel,old,edges,prev,epoch,elapsed,t,dirty,update,held;
+    uint8_t first=!chapter.target;
+    uint16_t pad;
+    if (first) {
+        chapter.music=1;
+        chapter.target=2;
+        last_mode=0;
+    }
+    view=first ? TITLE : MODES;
+    mof_smrt_magic[0]='S'; mof_smrt_magic[1]='M';
+    mof_smrt_magic[2]='R'; mof_smrt_magic[3]='T'; mof_smrt_schema=1;
+    mof_ui_missed=0;
+    mof_presented_frame=0;
+    mof_min_vline=255;
+    mof_vblank_end_high=0;
+    mof_vblank_overrun=0;
+    PSGSFXStop();
+    SMS_setSpriteMode(SPRITEMODE_NORMAL);
+    SMS_useFirstHalfTilesforSprites(1);
+    SMS_setBGScrollY(0);
+    for (;;) {
+        sel=view==MODES ? last_mode : 0;
+        mof_runtime_phase=0;
+        menu_page(MOF_TITLE_PAGE+view);
+        SMS_setBGScrollY(0); /* Opening the menu can interrupt the logo settling. */
+        SMS_loadSpritePalette(view ? ui_hot : ui_cold);
+        if (view) {
+            row(view,sel,1);
+            if (view==SETTINGS) values();
+            else help(sel);
+        } else {
+            SMS_VRAMmemsetW(0x3e00,6,256);
+            SMS_setBGScrollY(settle[0]);
+        }
+        if (first || !mof_presented_frame) music(first);
+        first=0;
+        prev=(uint8_t)SMS_getKeysStatus();
+        epoch=vblank_epoch;
+        dirty=update=held=t=elapsed=0;
+        old=sel;
+        for (;;) {
+            particles(view,sel,t);
+            SMS_waitForVBlank();
+            if (elapsed && (uint8_t)(vblank_epoch-epoch)!=1u) ++mof_ui_missed;
+            epoch=vblank_epoch;
+            if (!elapsed) SMS_displayOn();
+            if (!view && elapsed<sizeof(settle)) SMS_setBGScrollY(settle[elapsed]);
+            if (dirty) {
+                row(view,old,0);
+                row(view,sel,1);
+                if (view==MODES && (sel==TRAINING || old==TRAINING)) help(sel);
+                dirty=0;
+            }
+            if (update) { values(); update=0; }
+            SMS_copySpritestoSAT();
+            shine(view,t);
+            if (chapter.music) PSGFrame();
+            PSGSFXFrame();
+            mof_vline=SMS_getVCount();
+            if (mof_vline<mof_min_vline) mof_min_vline=mof_vline;
+            if (mof_vline>mof_vblank_end_high) mof_vblank_end_high=mof_vline;
+            if (mof_vline<192u || epoch!=vblank_epoch) ++mof_vblank_overrun;
+            ++mof_presented_frame;
+            mof_runtime_phase=5u+view;
+            mof_ui_row=sel;
+            if (elapsed!=255) ++elapsed;
+            ++t;
+            pad=SMS_getKeysStatus();
+            edges=(uint8_t)pad & ~prev;
+            prev=(uint8_t)pad;
+            if (!view && (pad&RESET_KEY)) {
+                music(0);
+                PSGStop();
+                do { SMS_waitForVBlank(); } while (SMS_getKeysStatus()&RESET_KEY);
+                chapter.target=0;
+                return 0;
+            }
+            if (!view) {
+                if (!(edges & 48u)) continue;
+                view=MODES;
+                PSGSFXPlay((void *)go_sfx,SFX_CHANNEL2);
+                break;
+            }
+            if (!(pad&3u)) held=0;
+            else if (++held==22u) { held=16; edges|=pad&3u; }
+            if (!edges) continue;
+            if (edges&MOF_DUEL_TWO) {
+                view=view==MODES ? TITLE : MODES;
+                PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                break;
+            }
+            if (edges&3u) {
+                uint8_t end=view==MODES ? 4 : 2;
+                old=sel;
+                if (edges&MOF_DUEL_UP) sel=sel ? sel-1u : end;
+                else sel=sel==end ? 0 : sel+1u;
+                if (view==MODES) last_mode=sel;
+                PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                dirty=1;
+                continue;
+            }
+            if (view==SETTINGS) {
+                if (!(edges&(MOF_DUEL_LEFT|MOF_DUEL_RIGHT|MOF_DUEL_ONE))) continue;
+                if (!sel) { chapter.music^=1; music(0); }
+                else if (sel==1) chapter.target=3u-chapter.target;
+                else if (edges&MOF_DUEL_ONE) { view=MODES; break; }
+                PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                update=1;
+                continue;
+            }
+            if (!(edges&MOF_DUEL_ONE)) continue;
+            if (sel==OPTIONS) { view=SETTINGS; break; }
+            PSGSFXStop();
+            PSGStop();
+            mof_runtime_phase=0;
+            edges=menu_fighter(sel==STORY);
+            if (edges) {
+                chapter.fighter=edges-1u;
+                chapter.story=sel==VERSUS ? 0 : sel==TRAINING ? 3 : sel==STORY ? 1 : 2;
+                return 1;
+            }
+            music(0);
+            break;
+        }
+    }
+}
+#endif

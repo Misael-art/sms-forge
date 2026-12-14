@@ -1,0 +1,204 @@
+"""Exercise the title and all navigation on the candidate in one private Emulicious session."""
+from pathlib import Path
+import json
+import re
+import shutil
+import sys
+import subprocess
+import time
+import struct
+from session_bridge import isolated
+from capture_audio import RATE,write_wav,_peak
+
+P=Path(__file__).resolve().parents[2]
+ROOT=P.parents[1]
+isolated.DEFAULT_ROOT=ROOT/'.runtime/qa'
+base=P/'out/candidates'/sys.argv[1]
+rom=base/'rom/master_of_fighters.sms'
+dest=P/'out/qa/fighters_title'/sys.argv[2]
+dest.mkdir(parents=True,exist_ok=False)
+sha=isolated.sha(rom)
+assert sha==json.loads((base/'build_record.json').read_text())['rom_sha256']
+sym=(base/'obj/master_of_fighters.map').read_text()
+def at(s):
+    return int(re.search(r'([0-9A-F]{8})  _'+s+r'\s',sym)[1],16)
+report=dict(rom_sha256=sha,observations={},inputs=[])
+def save():
+    (dest/'session.json').write_text(json.dumps(report,indent=2)+'\n')
+
+def play(n,key=0,console=0):
+    if n<=0:return
+    report['inputs'].append([n,key,console])
+    isolated.sequence(session,[dict(frames=n,p1=key,console=console)])
+
+def ram(address,n):
+    return bytes(isolated.request(session,'read',address,n)['ram'])
+
+def state():
+    b=ram(0xc7d2,38)
+    c=ram(at('chapter'),19)
+    return dict(scene=b[27],frame=int.from_bytes(b[30:32],'little'),tick=int.from_bytes(b[32:34],'little'),
+                spill=int.from_bytes(b[25:27],'little'),low=b[0],high=b[10],unready=b[37],
+                missed=ram(at('mof_ui_missed'),1)[0],row=ram(at('mof_ui_row'),1)[0],
+                mode=c[0],music=c[1],rounds=c[2],phase=c[5],timer=c[7],hero=c[18])
+
+def snap(tag,scene=None,row=None):
+    info=isolated.capture(session,tag+'.png')
+    assert info['rom_sha256']==sha
+    for suffix in ('.png','.json'):
+        shutil.copy2(session/'evidence'/(tag+suffix),dest/(tag+suffix))
+    current=state()
+    report['observations'][tag]=current
+    print(tag,current,flush=True)
+    save()
+    if scene is not None:assert current['scene']==scene
+    if row is not None:assert current['row']==row
+    return current
+
+def press(key,wait=18):
+    play(4,key)
+    play(wait)
+
+def fps(name):
+    cmd=[sys.executable,str(ROOT/'tools/sms_wrapper/measure_runtime_probe.py'),'--project',str(P),
+         '--rom',str(rom),'--session',str(session),'--seconds','3.55','--janelas','2','--out',name]
+    rc=subprocess.run(cmd).returncode
+    path=P/'out/evidence/sessions'/session.name/'runtime'/(name+'.json')
+    shutil.copy2(path,dest/path.name)
+    report[name]=json.loads(path.read_text())['fps_janelas']
+    save()
+    assert rc==0
+
+def opening():
+    # Probe goes through both original scenes and only then switches to phase 4.
+    play(1190)
+    s=state()
+    print('opening',s,flush=True)
+    assert s['scene']==4 and 0<s['tick']<500
+    play(1260-s['tick'])
+    snap('duelo',4)
+
+def interactive():
+    play(160)
+    s=snap('titulo',5)
+    assert s['tick']==1346 and not s['unready']
+    if full:fps('titulo_fps')
+    play(37,32)
+    play(12)
+    snap('menu-por-2',6,0)
+    press(32)
+    snap('retorno',5)
+    play(40,16)
+    play(25)
+    snap('menu-por-1',6,0)
+    if full:fps('menu_fps')
+    for i in range(1,5):
+        press(2)
+        snap(['','historia','versus','training','options'][i],6,i)
+    press(16)
+    snap('ajustes',7,0)
+    press(8)
+    assert not snap('sem-musica',7,0)['music']
+    press(16)
+    press(2)
+    press(4)
+    a=snap('um-round',7,1)
+    assert a['music'] and a['rounds']==1
+    press(8)
+    press(32)
+    snap('volta-opcoes',6,4)
+    press(2)
+    snap('circular',6,0)
+    for name in ['arcade','historia','versus','training']:
+        press(16,34)
+        snap('seletor-'+name)
+        if name=='training':break
+        press(32,30)
+        assert state()['scene']==6
+        press(2)
+    press(16,180)
+    a=snap('treino-livre')
+    assert a['mode']==3 and a['timer']==60 and a['phase']==2
+    play(85,8)
+    press(16)
+    a=snap('treino-acao')
+    assert a['timer']==60
+    press(50,48)
+    snap('volta-treino',6,3)
+    press(32)
+    play(4,0,2)
+    play(1180)
+    assert state()['scene']==4
+    play(40,16)
+    play(32)
+    snap('pulo-mantido',5)
+    press(32)
+    snap('depois-de-pular',6,0)
+    press(16,36)
+    press(16,170)
+    a=snap('arcade-cpu')
+    assert a['mode']==2 and a['phase']==2
+
+def record():
+    # Private monitor and VDP replay, with the probe recorded on each field.
+    _,meta=isolated.load(session)
+    assert isolated.verify_audio_route(meta)
+    source=meta['audio_sink']+'.monitor'
+    assert source.startswith('smsforge_')
+    subprocess.run(['pactl','set-source-volume',source,'175%'],check=True)
+    inputs=bytearray(1800*2)
+    for t,k in [(594,32),(695,2),(760,2),(825,2),(926,2),(1000,16),(1102,2),
+                (1150,4),(1218,8),(1284,32),(1344,2),(1424,32)]:
+        for n in range(t,t+6):inputs[2*n]=k
+    spool=session/'evidence'
+    (spool/'front.inputs').write_bytes(inputs)
+    pcm=spool/'front.pcm'
+    with pcm.open('xb') as f:
+        rec=subprocess.Popen(['parec','-d',source,'--raw','--format=s16le',f'--rate={RATE}',
+                              '--channels=1','--latency-msec=30'],stdout=f)
+        try:
+            start=time.monotonic()
+            while pcm.stat().st_size<.4*RATE:
+                assert rec.poll() is None and time.monotonic()-start<6
+                time.sleep(.03)
+            lead=pcm.stat().st_size//2
+            first=isolated.request(session,'record-start','front','vdp-replay',0xc7d2,38)['first_frame']
+            try:
+                while isolated.request(session,'status')['frame']<first+2030:
+                    assert time.monotonic()-start<48
+                    time.sleep(.14)
+            finally:
+                stop=isolated.request(session,'record-stop')
+            time.sleep(.35)
+        finally:
+            if rec.poll() is None:rec.terminate()
+            rec.wait(timeout=3)
+    assert isolated.verify_audio_route(meta)
+    b=pcm.read_bytes()
+    write_wav(str(dest/'captura.wav'),b)
+    log=(spool/'front.commits').read_bytes()
+    assert len(log)==1800*46 and stop['recorded_frames']>=2030
+    samples=list(struct.iter_unpack('>Q38s',log))
+    for ext in ('inputs','commits'):shutil.copy2(spool/('front.'+ext),dest)
+    video=spool/'front.rgb'
+    assert video.stat().st_size==stop['recorded_frames']*256*192*3
+    report['movie']=dict(first=first,count=stop['recorded_frames'],hz=stop['nominal_hz'],
+        seconds=stop['capture_elapsed_ns']/1e9,elapsed=(samples[-1][0]-samples[0][0])/1e9,lead_samples=lead,peak=_peak(b),
+        source=str(video),rgb_sha256=isolated.sha(video),wav_sha256=isolated.sha(dest/'captura.wav'),
+        scenes=sorted(set(r[27] for _,r in samples)),route=meta['audio_route'])
+    print(report['movie'],flush=True)
+    snap('final',5)
+    assert {4,5,6,7}<=set(report['movie']['scenes'])
+
+full='full' in sys.argv
+movie='movie' in sys.argv
+session=isolated.start(rom,ttl=360,enable_audio=movie,sms_fm=False)
+report['session']=session.name
+try:
+    opening()
+    if movie:record()
+    else:interactive()
+finally:
+    report['closed']=isolated.close_session(session)
+    report['state']=isolated.load(session)[1]['state']
+    save()

@@ -363,6 +363,9 @@ restore_arena:
         pad = SMS_getKeysStatus();
         p1 = pad & 63u;
         p2 = (pad >> 6u) & 63u;
+#ifdef MOF_FIGHTERS_TITLE
+        if (chapter.story==3u && (p1&50u)==50u) goto title;
+#endif
 #ifdef MOF_ALIS_COMBAT
         p1=clean_directions(p1);
         p2=clean_directions(p2);
@@ -422,6 +425,9 @@ restore_arena:
             held[0]&=p1; held[1]&=p2;
             p1 &= (uint8_t)~held[0]; p2 &= (uint8_t)~held[1];
             if (chapter.story) p2=mof_chapter_cpu(&duel);
+#ifdef MOF_FIGHTERS_TITLE
+            if (chapter.story==3u) duel.fighters[1].life=100u;
+#endif
 #else
         if ((duel.fighters[0].state == MOF_DUEL_KO || duel.fighters[1].state == MOF_DUEL_KO) &&
             ((p1 & MOF_DUEL_ONE && !(duel.fighters[0].keys & MOF_DUEL_ONE)) ||

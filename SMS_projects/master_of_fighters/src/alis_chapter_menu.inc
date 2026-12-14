@@ -1,3 +1,4 @@
+#ifndef MOF_FIGHTERS_TITLE
 /* Shared chapter navigation for both the fixed and the banked presentation. */
 static void options(void)
 {
@@ -54,3 +55,4 @@ void MENU_ENTRY(void)
         SMS_setTileatXY(3,16+2*previous,0);
     }
 }
+#endif

@@ -1,5 +1,14 @@
 # 12-roteiro — master_of_fighters
 
+## Fighters of Masters · título e escolha
+
+No último ataque musical de Mundos em Choque, duas massas de letras
+encontram-se na fenda. O fogo de FIGHTERS e o gelo de MASTERS sustentam
+o contraste dos dois mundos. O brilho atravessa a marca, o convite pulsa
+e a assinatura permanece legível. Após a entrada, a marca menor libera
+o centro para as cinco escolhas. O cursor responde com som e luz sem
+reiniciar a frase. O retorno conserva a escolha anterior.
+
 ## Variante do espaçoporto · candidata E2
 
 Na pista, Myau avisa que o guarda quer ver o passaporte. Alis apresenta o documento e pede que ele fique por perto até o embarque. Myau enxerga outra Alis com o mesmo escudo. A protagonista se põe à frente dele para abordar a rival. Depois da vitória, Alis convida a outra a acompanhá-los, e Myau vê o sinal da torre para a viagem a Paseo. [Primeira fala no emulador](../out/qa/alis_20261125/espacoporto_de_palma_e2/story/dialogo_1.png)

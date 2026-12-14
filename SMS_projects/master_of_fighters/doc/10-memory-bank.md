@@ -1,5 +1,39 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · Fighters of Masters · título e menu · beta experimental v003
+
+A [candidata](../out/candidates/fighters_title_3/rom/master_of_fighters.sms)
+tem SHA-256 `3ce2c85542e7fae7ba20c568d31acb958f970319f3d637b8cad43de75298e50b`.
+A ROM nominal segue na v002. O corte no campo 1346 elimina a marca provisória
+e o retorno ao porto. Os bancos 64–143, incluindo os cinco encontros,
+conferem byte a byte com o arquivo oficial. A marca tipográfica original
+cabe em 436 padrões com os brilhos. Pulso de Dois Mundos entra pela
+cadência da abertura e repete 16 compassos enquanto o jogador navega.
+
+[Vídeo com áudio](../out/qa/fighters_title/video03/Fighters-of-Masters.mp4) ·
+[Título](../out/qa/fighters_title/test03/titulo.png) ·
+[Menu](../out/qa/fighters_title/test03/menu-por-2.png) ·
+[Opções](../out/qa/fighters_title/test03/ajustes.png) ·
+[Receita local](../tools/fighters_title/plano.md)
+
+No Emulicious, a [sessão de controle](../out/qa/fighters_title/test03/session.json)
+registrou os botões 1 e 2 separadamente, retorno, salto com botão mantido,
+cinco escolhas, alterações de música e vitórias, entrada nos quatro
+seletores, treino, saída com baixo + 1 + 2 e confronto com CPU.
+O [título](../out/qa/fighters_title/test03/titulo_fps.json) mediu 59,225 e
+58,998 FPS e o [menu](../out/qa/fighters_title/test03/menu_fps.json) mediu
+58,870 e 59,127. As quatro janelas passam antes de arredondar.
+Na [gravação](../out/qa/fighters_title/video03/session.json), a interface
+terminou com VCount de 204 a 241, sem estouro ou salto registrado. As
+trocas de página usam vídeo desligado por quatro ou cinco campos. Ambas
+as sessões privadas terminaram fechadas.
+
+Arcade oferece uma luta contra CPU. História e Versus reaproveitam os
+fluxos da v002 e o seletor antigo, ainda com o cabeçalho Fates of Masters.
+A medição cobre a interface. A campanha Arcade e a validação completa do
+combate ficam fora deste lote. Próximo passo é a revisão visual e musical
+pelo proprietário antes de promover a candidata.
+
 ## 13/12/2026 · Shinobi · A Boca do Sol · piloto 09 aprovado
 
 O [aceite do proprietário](decisions/2026-12-13_shinobi_ritual_09_owner_approval.json)

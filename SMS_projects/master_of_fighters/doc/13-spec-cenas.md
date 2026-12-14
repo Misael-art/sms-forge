@@ -155,12 +155,18 @@ com dois. Roteiro permite escalonar aparições, mas mudança de função/qualid
 ### Cena 05 — título e acesso
 
 - **Finalidade/informação:** identidade do jogo e próximo passo claro.
-- **Entrada/saída:** de 04 ou retorno de percurso; início abre escolha de modo;
-  História/Versus → 01 seleção; opções → 06; disponibilidade de Arcade depende
-  FC02. Repetir abertura é proposta, não opção obrigatória ainda.
-- **Ações/feedback:** foco legível, navegar, confirmar, voltar conforme contrato
-  de dois botões. Sugestão “APERTE 1 OU 2”; não depender de botão Start ausente
-  no controle SMS. Não usar Pause do console como substituto obrigatório.
+- **Entrada e saída.** No perfil Fighters of Masters o último acorde de 04
+  apresenta a mesma marca de 05. PRESS BUTTON ONE OR TWO aguarda 1 ou 2
+  sem limite. A tecla mantida ao pular ou entrar perde a borda. RESET no
+  título repete a abertura com sorteio. No menu, 2 retorna ao título.
+- **Foco.** Cima e baixo circulam por Arcade, História, Versus, Training e
+  Options. 1 confirma. As quatro primeiras entradas vão para 01. O botão 2
+  na seleção e a saída de 06 restauram o foco. No beta, Arcade é uma partida
+  contra a CPU. Training mantém o alvo parado, restaura a vida e congela o
+  cronômetro. Baixo com 1 e 2 devolve o controle ao menu.
+- **Composição.** [Planta e contrato tipográfico](../tools/fighters_title/plano.md).
+  Usar a fonte inclinada para a marca, o convite e os nomes de modos.
+  Reservar as capitais pequenas para navegação e informações legais.
 - **Hierarquia/simultâneos:** logo, convite/menu e fundo autoral; eventual movimento
   não compete com foco. Música de título/cursor/confirmação com prioridade definida;
   sem HUD nem lutadores de combate simultâneos por inferência.
@@ -173,11 +179,10 @@ com dois. Roteiro permite escalonar aparições, mas mudança de função/qualid
 ### Cena 06 — opções
 
 - **Finalidade/informação:** ajustar comportamento real com estado atual visível.
-- **Entrada/saída:** 05 → 06 → mesmo foco em 05. Lista exata pendente FC02;
-  sugestões para discutir: volume/música/SFX, dificuldade e velocidade de texto.
-  Nenhuma sugestão autoriza menu sem efeito ou mudar velocidade do emulador.
-- **Ações/feedback:** selecionar item, modificar, comparar valor, voltar; política
-  aplicar/cancelar/resetar precisa decisão. Texto explica efeito concreto.
+- **Entrada e saída.** Options → 06. Cima e baixo escolhem Música, Vitórias
+  ou Retorno. 1 e esquerda/direita alternam música ou meta de uma ou duas
+  vitórias. As mudanças se aplicam imediatamente nesta sessão. 1 em Retorno
+  ou 2 em qualquer linha volta a Options em 05.
 - **Hierarquia/simultâneos:** nomes/valores/foco/instrução; fundo discreto, sem
   atores necessários. Prévia sonora não pode sobrepor canais ou continuar ao sair.
 - **Extremos/falhas:** mínimos/máximos, mudo, repetição de input, saída/reentrada,
