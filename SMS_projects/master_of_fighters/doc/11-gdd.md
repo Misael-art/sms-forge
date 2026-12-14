@@ -1,5 +1,14 @@
 # 11-gdd — master_of_fighters
 
+## Continuidade do título e seleção
+
+Após o encontro sorteado, a v003 intercala J.J. com o duelo e entrega
+o clarão ao título interativo. A seleção em avaliação usa nove cartões.
+O direcional alterna Alis e Hayato. Os demais retratos em cinza e as
+duas interrogações são informativos. 1 confirma e 2 volta ao modo anterior.
+Alis em História inicia o prólogo. O controle 2 conserva a regra existente
+do Versus local.
+
 ## Fighters of Masters · título e menu
 
 O nome de tela pedido para o beta é Fighters of

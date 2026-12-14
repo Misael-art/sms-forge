@@ -1,5 +1,16 @@
 # 13-spec-cenas — master_of_fighters
 
+## Cenas 04 e 01 · integração v003 e estudo de seleção
+
+O retorno comum às cinco duplas é o campo 783. O disparo começa em 1239,
+o clarão em 1261 e a passagem à marca definitiva em 1305. Conferir todo o
+intervalo do J.J. por framebuffer, incluindo o azul da transição.
+Na candidata, a grade começa em (88,56) com nove células de 32 × 32.
+O cartão ativo recebe a etiqueta 1P e a prévia de guarda tem duas poses
+de 24 × 32. A cena usa 441 padrões com Alis e
+443 com Hayato, incluindo as miniaturas. São 14 sprites com pico de três
+por linha. [Fontes, cores e hashes](../out/diagnostics/fighters_select/origem.json).
+
 ## Shinobi · A Boca do Sol · estudo isolado NTSC
 
 [Plano e marcas](../tools/ritual_piloto/plano.md). Candidata 09 em 256 × 192,

@@ -1,0 +1,30 @@
+--- a/SMS_projects/master_of_fighters/src/mundos_native.inc
++++ b/SMS_projects/master_of_fighters/src/mundos_native.inc
+@@ -273,6 +273,11 @@
+         mof_mundos_page=pose;
+         ++mof_presented_frame;
+     }
++#if defined(NATIVE_JJ_PAN) && defined(MOF_MUNDOS_OFFICIAL)
++    /* Carry the last blue field through the display-off title transfer. */
++    SMS_setSpritePaletteColor(1,16);
++    SMS_setBackdropColor(1);
++#endif
+     PSGStop();
+     SMS_setFrameInterruptHandler(0);
+     SMS_displayOff();
+--- a/SMS_projects/master_of_fighters/src/alis_prologue.c
++++ b/SMS_projects/master_of_fighters/src/alis_prologue.c
+@@ -236,6 +236,13 @@
+ uint8_t mof_prologue_select(uint8_t story)
+ {
+     uint8_t edge, selected=!story;
++#ifdef MOF_FIGHTERS_TITLE
++    /* The title bank has already confirmed Alis. Return to its grid. */
++    if (story==2u) {
++        play_prologue();
++        return 0;
++    }
++#endif
+     mof_smrt_magic[0]='S'; mof_smrt_magic[1]='M';
+     mof_smrt_magic[2]='R'; mof_smrt_magic[3]='T';
+     mof_smrt_schema=1;

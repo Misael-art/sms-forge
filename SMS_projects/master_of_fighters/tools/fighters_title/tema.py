@@ -51,14 +51,14 @@ def encode(frames):
             wait+=1
     return bytes(data)
 
-def score(opening):
+def score(opening,cut=CUT):
     # Restore the last chord of the approved opening after the page load.
     events,duration=decode(opening)
-    pre=[[] for _ in range(duration-CUT+1)]
+    pre=[[] for _ in range(duration-cut+1)]
     state={}
     for t,kind,ch,value in events:
-        if t<CUT: state[kind,ch]=value
-        else:pre[t-CUT]+=command(kind,ch,value)
+        if t<cut: state[kind,ch]=value
+        else:pre[t-cut]+=command(kind,ch,value)
     pre[0]=sum([command(k,c,v) for (k,c),v in state.items()],[])+pre[0]
     frames=[[None]*4 for _ in range(16*96)]
     def note(ch,t,n,midi,level,accent=False):

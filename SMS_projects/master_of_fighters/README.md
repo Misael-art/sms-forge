@@ -8,6 +8,31 @@
 Jogo de luta autoral em desenvolvimento. O manifesto padrão compila o
 esqueleto. Os manifestos de viewer são diagnósticos de arte e animação.
 
+## Abrir a ROM oficial de desenvolvimento
+
+A **[ROM oficial v003](out/rom/master_of_fighters.sms)** abre com RetroDev
+Studio e a dedicatória. Depois de um dos cinco encontros, o J.J. divide
+a cena com o duelo de Alis e Hayato. Do clarão surge Fighters of Masters.
+No título, **1** ou **2** abre o menu. **RESET** repete a abertura.
+[Final no Emulicious](changelog/roms/build_v003/jj-titulo.mp4) ·
+[Registro da integração](doc/decisions/2026-12-13_abertura_jj_oficial.json) ·
+[Manifesto v003](changelog/roms/build_v003/build_manifest.json) ·
+[Arquivo v003](changelog/roms/build_v003/rom.sms)
+
+Da raiz do SMSForge, abra o cartucho nominal com o lançador do projeto.
+
+```sh
+tools/sms_wrapper/run_host.sh rtk proxy SMS_projects/master_of_fighters/run.sh
+```
+
+O `build.sh` sem argumentos compila o esqueleto. Para repetir a build
+integrada no ambiente atual, use o manifesto arquivado com `--manifest` e
+um novo destino em `out/candidates` com `--build-dir`. Se a saída local
+for apagada, a ROM aprovada permanece no histórico local de builds.
+[Manifesto v002](changelog/roms/build_v002/build_manifest.json) ·
+[ROM arquivada v002](changelog/roms/build_v002/rom.sms) ·
+[Histórico v001](changelog/roms/build_v001/rom.sms)
+
 ## Escolher a versão do Espaçoporto no Versus
 
 Abra [a ROM integrada de Alis R6b com a pista V3](out/candidates/palma_v3_r6b/rom/master_of_fighters.sms). Pressione **1** na abertura, entre em **Versus local** e use **↑** ou **↓** no controle de P1. A moldura mostra a pista escolhida. A seleção dá a volta e segurar a direção conta como um toque. Pressione **1** para começar a luta.

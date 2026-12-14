@@ -1,5 +1,40 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · v003 oficial com J.J. e candidata de seleção
+
+A [ROM nominal](../out/rom/master_of_fighters.sms) e a [cópia arquivada](../changelog/roms/build_v003/rom.sms)
+têm SHA-256 `fff38c2731418945db8b16afabe963db0ea3855b7adcd5a0094608eb36ae8d0a`.
+O [registro da integração](decisions/2026-12-13_abertura_jj_oficial.json)
+substitui o estado de candidata de título indicado no registro anterior.
+A v002 tinha outra saída após o encontro. A integração usa a R17 aprovada
+desde o campo 783 até o clarão, com a cadência final do PSG e a marca
+Fighters of Masters. O [comparativo do framebuffer](../changelog/roms/build_v003/r17.json)
+encontrou 522 correspondências em 522 campos consecutivos. Os cinco
+encontros foram preservados por conferência dos bancos. A sessão de
+vídeo mostra uma das rotas.
+
+[Final com áudio](../changelog/roms/build_v003/jj-titulo.mp4) ·
+[Replay da ROM nominal](../out/qa/fighters_title/nominal003/session.json) ·
+[Controles e seis janelas](../out/qa/fighters_title/jj03/session.json) ·
+[Plano e reprodução](../tools/fighters_title/plano.md)
+
+A [candidata da grade](../out/candidates/select_01/rom/master_of_fighters.sms)
+usa SHA-256 `d6c40211af0e9cbd15efbf3d5ee20a7ff8a58a88a7f1b1af968fc035ba5f979e`.
+A imagem anexada segue a v4 de nove espaços. O caminho informado indicava
+a v1 de treze. Foram usados o busto da v2, os cartões da v4 e o retrato
+do Mundo Vermelho de Hayato. Apenas os dois IDs jogáveis participam da
+escolha. Nenhum sprite congelado do Dr. Social foi usado.
+
+No [replay da candidata](../out/qa/fighters_title/grade01/session.json)
+a grade apareceu nos quatro modos. Alis entrou no prólogo e no Arcade.
+Hayato entrou no treino. O teste do Versus cobriu navegação e retorno.
+A grade mediu 59,200 e 59,080 FPS com o foco em Hayato. Os contadores
+da interface não registraram perdas nem ultrapassagem de VBlank. As
+trocas completas de páginas usam vídeo desligado e ficam fora dessas
+janelas. Host Jupiter, um job por vez, previsão de 1050 MiB de RAM e
+500 MiB de disco. Folga de 33 bytes no corredor das sondas. Revisão
+visual da seleção pendente. A avaliação não certifica todo o combate.
+
 ## 13/12/2026 · Fighters of Masters · título e menu · beta experimental v003
 
 A [candidata](../out/candidates/fighters_title_3/rom/master_of_fighters.sms)

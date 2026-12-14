@@ -43,3 +43,36 @@ da v002, conferir o SHA-256 do fonte antes de aplicar a diferença na raiz.
    evidências em `out/qa/fighters_title/ID`. Usar `apresentar.py PASTA_DO_FILME`
    enquanto a captura RGB ainda estiver disponível. O WAV inclui a passagem
    de abertura e os sons de navegação. Os FPS de aceite vêm da sonda da ROM.
+
+## Abertura integrada e seleção piloto
+
+| Campos de Mundos em Choque | Fonte e destino |
+|---|---|
+| 0–557 | Viaduto, mundos e alerta da v002 |
+| 558–782 | Um dos cinco encontros da v002, com o mesmo sorteio |
+| 783–1304 | 522 quadros do J.J. e do duelo na R17, incluindo o clarão |
+| A partir de 1305 | A marca plural da interface toma o lugar do letreiro provisório. O último azul permanece durante a carga de quatro campos adicionais. O PSG da R17 resolve antes de Pulso de Dois Mundos |
+| Após o menu, só na candidata de seleção | Retrato à esquerda, grade de nove ao centro, miniatura e ajuda à direita. Direção muda o foco entre os dois lutadores disponíveis, 1 confirma e 2 retorna |
+
+A montagem usa o cartucho de referência do piloto R17 e a candidata de
+título de hash 3ce2c855 como fontes locais. O empacotador reendereça
+os dados do piloto para a janela de 1 KiB do mapper no slot 0 e confere
+cada carga que chega à VRAM. Usar os fontes locais e os hashes do recibo
+de cada ROM. O [delta adicional](front-v003.patch) registra a diferença
+sobre os dois fontes históricos locais que ainda estão fora do Git.
+Na base oficial, usar somente o primeiro trecho, de mundos_native.inc.
+O segundo liga a confirmação de Alis diretamente ao prólogo no piloto
+de seleção. Ambos já estão aplicados no checkout local.
+
+1. Depois do pack de título, executar `final.py fighters_final` para a
+   abertura ou `escolha.py` para a candidata. Compilar com build_inner.py
+   e o build.json da pasta correspondente em out/diagnostics.
+2. Executar `final.py PASTA ROM` para conferir as transferências e os
+   bancos. Executar `replay.py CANDIDATA ID climax full` e em outra
+   sessão `replay.py CANDIDATA ID_FILME climax movie`. Acrescentar `grid`
+   aos dois para a seleção. A opção `nominal` abre o arquivo de out/rom
+   e exige que seja idêntico ao candidato solicitado.
+3. Usar `conferir_final.py PASTA_DO_FILME` e o alinhamento musical do
+   piloto antes de `apresentar.py`. A primeira versão desligava o vídeo
+   um campo cedo. Uma câmera aparentemente correta e 521 coincidências
+   não detectariam o preto que interrompia a passagem no último campo.

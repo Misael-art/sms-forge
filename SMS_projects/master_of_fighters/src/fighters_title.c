@@ -13,7 +13,14 @@ extern volatile uint8_t mof_min_vline, mof_vline, mof_vblank_end_high, mof_runti
 extern volatile uint16_t mof_vblank_overrun, mof_presented_frame;
 static uint8_t last_mode;
 volatile uint8_t mof_ui_row, mof_ui_missed;
+#ifdef UI_CLIMAX
+/* Continue the R17 flash into the same mark that stays interactive. */
+static const uint8_t ice[]={21,37,41,57,62,63,63,37,53,57,62,63,48,52,57,62};
+static const uint8_t arc[]={0,16,33,52,57,62,63,48,52,57,62,63,32,36,48,60};
+static const uint8_t settle[]={196,199,202,205,208,211,213,215,217,219,220,221,222,223,0,1,1,1,0};
+#else
 static const uint8_t settle[]={206,210,213,216,218,220,221,222,223,0,1,1,0};
+#endif
 static const uint8_t pulse[]={63,63,63,63,62,62,57,57,53,53,57,57,62,62,63,63};
 static const uint8_t current[]={32,48,52,57,60,62,60,57,52,48,32,32};
 static const uint8_t move_sfx[]={0xc4,0x4b,0xd6,0x39,0xc6,0x47,0xd9,0x39,0xdf,0x38,0};
@@ -87,6 +94,93 @@ static void shine(uint8_t view,uint8_t t)
     }
 }
 
+#ifdef UI_SELECT
+/* The seven unavailable cards never enter the fighter-ID path. */
+static void cast_sprites(uint8_t hayato,uint8_t clock)
+{
+    const uint8_t *tiles=ui_cast+(hayato ? 26u : 0u);
+    uint8_t x=hayato ? 117u : 85u, y=hayato ? 115u : 51u;
+    uint8_t i;
+    SMS_initSprites();
+    SMS_addSprite(x,y,tiles[24]);
+    SMS_addSprite(x+8u,y,tiles[25]);
+    if (clock&16u) tiles+=12;
+    for (i=0;i<4;i++) {
+        y=79u+8u*i;
+        SMS_addSprite(209,y,*tiles++);
+        SMS_addSprite(217,y,*tiles++);
+        SMS_addSprite(225,y,*tiles++);
+    }
+}
+
+static uint8_t grid_pick(uint8_t story)
+{
+    uint8_t hayato=0,t=0,prev,pad,edge,epoch,fade,ok;
+    for (;;) {
+        mof_runtime_phase=0;
+        SMS_setBackdropColor(1);
+        menu_page(MOF_TITLE_PAGE+3u+hayato);
+        SMS_setBGScrollY(0);
+        SMS_setSpriteMode(SPRITEMODE_NORMAL);
+        SMS_useFirstHalfTilesforSprites(1);
+        SMS_loadSpritePalette(ui_hud);
+        prev=(uint8_t)SMS_getKeysStatus();
+        ok=fade=0;
+        epoch=vblank_epoch;
+        for (;;) {
+            cast_sprites(hayato,t);
+            SMS_waitForVBlank();
+            if (fade && (uint8_t)(vblank_epoch-epoch)!=1u) ++mof_ui_missed;
+            epoch=vblank_epoch;
+            SMS_copySpritestoSAT();
+            SMS_setSpritePaletteColor(3,ok ? 15 : (t&16u) ? 3 : 7);
+            SMS_setSpritePaletteColor(7,(t&32u) ? 44 : 60);
+            if (!fade) {
+                SMS_setBackdropColor(0);
+                SMS_displayOn();
+                fade=1;
+            }
+            if (chapter.music) PSGFrame();
+            PSGSFXFrame();
+            mof_vline=SMS_getVCount();
+            if (mof_vline<mof_min_vline) mof_min_vline=mof_vline;
+            if (mof_vline>mof_vblank_end_high) mof_vblank_end_high=mof_vline;
+            if (mof_vline<192u || epoch!=vblank_epoch) ++mof_vblank_overrun;
+            ++mof_presented_frame;
+            mof_runtime_phase=8;
+            mof_ui_row=hayato ? 7 : 0;
+            ++t;
+            pad=(uint8_t)SMS_getKeysStatus();
+            edge=pad&~prev;
+            prev=pad;
+            if (ok) {
+                if (--ok) continue;
+                PSGSFXStop();
+                PSGStop();
+                mof_runtime_phase=0;
+                if (!story || hayato) return hayato ? MOF_DUEL_HAYATO+1u : MOF_DUEL_ALIS+1u;
+                menu_fighter(2u);
+                music(0);
+                break;
+            }
+            if (edge&MOF_DUEL_TWO) {
+                PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                return 0;
+            }
+            if (edge&MOF_DUEL_ONE) {
+                PSGSFXPlay((void *)go_sfx,SFX_CHANNEL2);
+                ok=10;
+            } else if ((edge&15u) && (pad&3u)!=3u && (pad&12u)!=12u) {
+                hayato^=1;
+                PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
+                break;
+            }
+        }
+    }
+}
+#endif
+
+
 uint8_t mof_front(void)
 {
     uint8_t view,sel,old,edges,prev,epoch,elapsed,t,dirty,update,held;
@@ -134,7 +228,10 @@ uint8_t mof_front(void)
             SMS_waitForVBlank();
             if (elapsed && (uint8_t)(vblank_epoch-epoch)!=1u) ++mof_ui_missed;
             epoch=vblank_epoch;
-            if (!elapsed) SMS_displayOn();
+            if (!elapsed) {
+                SMS_setBackdropColor(0);
+                SMS_displayOn();
+            }
             if (!view && elapsed<sizeof(settle)) SMS_setBGScrollY(settle[elapsed]);
             if (dirty) {
                 row(view,old,0);
@@ -145,6 +242,13 @@ uint8_t mof_front(void)
             if (update) { values(); update=0; }
             SMS_copySpritestoSAT();
             shine(view,t);
+#ifdef UI_CLIMAX
+            if (!view && elapsed<40u) {
+                if (!elapsed) SMS_loadBGPalette(ice);
+                if (elapsed==4u || elapsed==23u || elapsed==32u) SMS_loadBGPalette(arc);
+                if (elapsed==11u || elapsed==26u || elapsed==34u) SMS_loadBGPalette(ui_cold);
+            }
+#endif
             if (chapter.music) PSGFrame();
             PSGSFXFrame();
             mof_vline=SMS_getVCount();
@@ -201,16 +305,22 @@ uint8_t mof_front(void)
             }
             if (!(edges&MOF_DUEL_ONE)) continue;
             if (sel==OPTIONS) { view=SETTINGS; break; }
+#ifdef UI_SELECT
+            edges=grid_pick(sel==STORY);
+#else
             PSGSFXStop();
             PSGStop();
             mof_runtime_phase=0;
             edges=menu_fighter(sel==STORY);
+#endif
             if (edges) {
                 chapter.fighter=edges-1u;
                 chapter.story=sel==VERSUS ? 0 : sel==TRAINING ? 3 : sel==STORY ? 1 : 2;
                 return 1;
             }
+#ifndef UI_SELECT
             music(0);
+#endif
             break;
         }
     }

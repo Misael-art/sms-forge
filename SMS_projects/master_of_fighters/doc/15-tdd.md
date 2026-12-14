@@ -1,5 +1,20 @@
 # 15-tdd — master_of_fighters
 
+## Montagem do final e perfil da grade
+
+A v003 substitui o corte 1346 do estudo inicial. A retomada no campo
+783 lê os pacotes da R17 no banco 157. As cargas apontam para os bancos
+149–156. O banco 109 contém o PSG da R17. A ponte do título inicia no
+campo 1305 e mantém o loop de Pulso de Dois Mundos. A cor de borda 1
+sustenta o azul até a nova página entrar. O comparador testa o intervalo
+inteiro contra o framebuffer do piloto.
+
+Apenas na candidata, UI_SELECT habilita no banco 26 as páginas 147 e 148.
+O índice de foco 0 indica Alis, 7 indica Hayato. Os IDs de luta são 1 e
+0 respectivamente. A fase 8 registra a grade. O comando 2 de menu_fighter
+executa só o prólogo de Alis e restaura a página do título antes do
+retorno. O seletor antigo continua disponível para a v003.
+
 ## Perfil Fighters of Masters · cenas 05 e 06
 
 `MOF_MUNDOS_OFFICIAL=2` conserva os bancos da introdução. No campo 1346,

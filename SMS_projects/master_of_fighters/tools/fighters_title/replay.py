@@ -14,7 +14,9 @@ P=Path(__file__).resolve().parents[2]
 ROOT=P.parents[1]
 isolated.DEFAULT_ROOT=ROOT/'.runtime/qa'
 base=P/'out/candidates'/sys.argv[1]
-rom=base/'rom/master_of_fighters.sms'
+rom=(P/'out/rom' if 'nominal' in sys.argv else base/'rom')/'master_of_fighters.sms'
+climax='climax' in sys.argv
+grid='grid' in sys.argv
 dest=P/'out/qa/fighters_title'/sys.argv[2]
 dest.mkdir(parents=True,exist_ok=False)
 sha=isolated.sha(rom)
@@ -71,17 +73,33 @@ def fps(name):
 
 def opening():
     # Probe goes through both original scenes and only then switches to phase 4.
+    assert at('mof_mundos_tick')==0xc7f2 and at('mof_min_vline')==0xc7d2
     play(1190)
     s=state()
     print('opening',s,flush=True)
     assert s['scene']==4 and 0<s['tick']<500
+    if climax:
+        play(515-s['tick'])
+        snap('alerta',4)
+        if movie:return
+        play(210)
+        snap('encontro',4)
+        play(71)
+        snap('guarda',4)
+        if full:fps('jj_fps')
+        for goal,tag in [(1237,'carga'),(1248,'disparo'),(1270,'clarao'),(1304,'fim-jj')]:
+            play(goal-state()['tick'])
+            a=state() if goal>1261 else snap(tag,4)
+            if goal>1261:report['observations'][tag]=a
+            assert a['tick']==goal and not a['spill'] and not a['unready']
+        return
     play(1260-s['tick'])
     snap('duelo',4)
 
 def interactive():
     play(160)
     s=snap('titulo',5)
-    assert s['tick']==1346 and not s['unready']
+    assert s['tick']==(1305 if climax else 1346) and not s['unready']
     if full:fps('titulo_fps')
     play(37,32)
     play(12)
@@ -111,13 +129,29 @@ def interactive():
     snap('circular',6,0)
     for name in ['arcade','historia','versus','training']:
         press(16,34)
-        snap('seletor-'+name)
+        snap('seletor-'+name,8 if grid else None,0 if grid else None)
+        if grid:
+            press(8,35)
+            a=snap('hayato-'+name,8,7)
+            assert not a['spill'] and not a['missed']
+            if name=='arcade' and full:fps('grade_fps')
+            press(4,35)
+            snap('alis-'+name,8,0)
+            if name=='historia':
+                press(16,80)
+                snap('labirinto')
+                press(32,60)
+                snap('retorno-prologo',8,0)
+            if name=='training':
+                press(2,35)
+                snap('treino-hayato',8,7)
         if name=='training':break
         press(32,30)
         assert state()['scene']==6
         press(2)
     press(16,180)
     a=snap('treino-livre')
+    if grid:assert a['hero']==0
     assert a['mode']==3 and a['timer']==60 and a['phase']==2
     play(85,8)
     press(16)
@@ -137,6 +171,7 @@ def interactive():
     press(16,36)
     press(16,170)
     a=snap('arcade-cpu')
+    if grid:assert a['hero']==1
     assert a['mode']==2 and a['phase']==2
 
 def record():
@@ -147,8 +182,13 @@ def record():
     assert source.startswith('smsforge_')
     subprocess.run(['pactl','set-source-volume',source,'175%'],check=True)
     inputs=bytearray(1800*2)
-    for t,k in [(594,32),(695,2),(760,2),(825,2),(926,2),(1000,16),(1102,2),
-                (1150,4),(1218,8),(1284,32),(1344,2),(1424,32)]:
+    if grid:
+        commands=[(976,16),(1072,16),(1235,8),(1400,4),(1545,2),(1655,32),(1730,32)]
+    elif climax:
+        commands=[(1080,32),(1160,2),(1230,2),(1300,2),(1370,2),(1440,16),(1510,2),(1570,4),(1620,8),(1670,32),(1730,32)]
+    else:commands=[(594,32),(695,2),(760,2),(825,2),(926,2),(1000,16),(1102,2),
+                (1150,4),(1218,8),(1284,32),(1344,2),(1424,32)]
+    for t,k in commands:
         for n in range(t,t+6):inputs[2*n]=k
     spool=session/'evidence'
     (spool/'front.inputs').write_bytes(inputs)
@@ -188,7 +228,7 @@ def record():
         scenes=sorted(set(r[27] for _,r in samples)),route=meta['audio_route'])
     print(report['movie'],flush=True)
     snap('final',5)
-    assert {4,5,6,7}<=set(report['movie']['scenes'])
+    assert {4,5,6,8 if grid else 7}<=set(report['movie']['scenes'])
 
 full='full' in sys.argv
 movie='movie' in sys.argv

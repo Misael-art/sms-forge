@@ -20,7 +20,11 @@ start=movie['lead_samples']
 # The dedicated audio route emits silence while paused. Align at its first onset.
 onset=np.flatnonzero(abs(samples.astype(int))>300)[0]
 print('Audio lead',start/hz,'first note',onset/hz,'observed fps',fps)
-if abs(onset-start)<hz*.2:start=int(onset)
+if (out/'alinhamento.json').is_file():
+    sync=json.loads((out/'alinhamento.json').read_text())
+    assert sync['matched']>=len(sync['landmarks'])//2 and abs(sync['scale']-1)<.005
+    start=round(sync['offset']*hz)
+elif abs(onset-start)<hz*.2:start=int(onset)
 count=movie['count']
 audio=samples[start:start+round(count*hz/fps)]
 assert len(audio)>=round(count*hz/fps)-hz//10
