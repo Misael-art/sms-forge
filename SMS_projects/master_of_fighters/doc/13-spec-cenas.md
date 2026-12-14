@@ -1,5 +1,14 @@
 # 13-spec-cenas — master_of_fighters
 
+## Shinobi · A Boca do Sol · estudo isolado NTSC
+
+[Exposição e camadas](../tools/ritual_piloto/plano.md). Em 256 × 192,
+408 campos. Seis poses do ator, duas da máscara e duas ondas de fogo.
+Até seis faíscas simultâneas e 347 padrões residentes com sobreposição
+da próxima página. Pico de 291 bytes de dados visuais por campo, 99 na
+fala. A medição da candidata 03 deixou pelo menos 13 linhas até o fim
+do VBlank. O custo de retomar a arena ainda requer prova em combate.
+
 ## Versões da pista no Versus
 
 V1, V2 e V3 ocupam bancos de cenário distintos. O cartão de cada versão usa o retrato de confronto de cada lado, a paleta verde de P2 e 21 posições para a câmera. Ao entrar no round, a seleção define o mapa da pista, os motivos que recompõem o fundo sob os especiais, as coordenadas da torre e do leitor de passaportes e a rotina de rolagem. A História usa o mapa da V2.

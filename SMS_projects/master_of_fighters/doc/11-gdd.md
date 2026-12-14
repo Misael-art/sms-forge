@@ -1,5 +1,15 @@
 # 11-gdd — master_of_fighters
 
+## Direção de personagens · referência de produção
+
+Antes de definir a cor, a silhueta ou uma pose inédita, consultar a edição
+aprovada do Concept Model Sheet. Conferir o novo quadro e a conversão nativa
+contra essa referência. Para [Shinobi](../data/source_art/sprite_studies/joe_musashi_shadow_dancer_sms/joe_musashi_shadow_dancer_model_user_approved.png),
+preservar o capuz e a máscara brancos, sombras cinza, gola e punhos vermelhos
+e faixa amarela. A proposta [A Boca do Sol](../tools/ritual_piloto/plano.md)
+testa uma invocação original com uma máscara em chamas. A fala em português
+é autoral. A escolha da magia e dos comandos do jogo continua em aberto.
+
 ## Revisão de combate R8
 
 Myau empurra por fase e derruba no mergulho. O Laconian Slash passa a ser um corte antiaéreo ancorado na Alis, com risco de punição na guarda. A Palma encadeia estocada, corte descendente no chão e salto dourado que carrega o alvo. Os Guardiões devolvem o adversário em queda à arena antes do resultado. A revisão também define a resposta por força, defesa e chip, recuperação de quedas, prioridade de comandos e os três arcos de salto. [Tempos, comandos e critérios](command-list-alis-combate-r8.md)

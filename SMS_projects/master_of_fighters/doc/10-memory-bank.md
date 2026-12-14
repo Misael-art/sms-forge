@@ -1,5 +1,27 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · Shinobi · A Boca do Sol · candidata 03
+
+Antes de qualquer novo desenho de personagem, abrir o Concept Model Sheet
+aprovado e conferir sua edição. A primeira proposta do agente novo errou ao
+começar em índigo. O piloto agora vincula por SHA a prancha corrigida ao
+anexo branco e vermelho com detalhes amarelos. A prancha descartada reprova.
+O agente novo dirigiu e programou o visual. O coordenador forneceu as
+pranchas, compôs a música, implementou a fala e fez o QA.
+
+[Plano](../tools/ritual_piloto/plano.md) · [ROM](../out/candidates/ritual_piloto_03/rom/master_of_fighters.sms) · [Vídeo e áudio do Emulicious](../out/qa/ritual_piloto/t3/A-Boca-do-Sol.mp4) · [Sessão](../out/qa/ritual_piloto/t3/sessao.json) · [Janelas](../out/qa/ritual_piloto/t3/ritual_fps.json)
+
+SHA-256 `5d64fc41ae45bf538bb08abc167b6ceee8873e60a75db0ec65cc7f0c706bcce3`.
+Sessão privada NTSC `c4181e7eda5f49bb9547d57f4f06b140`, encerrada.
+408 campos conferidos no RGB24 sem diferença, 90 blocos de voz completos,
+zero estouros, pior publicação na linha física 249 (campo 311 na contagem de
+1 a 408). Janelas de 3,18 s a 59,186931 e 59,218561 FPS. P1 interrompeu a
+voz no tick 147 e o replay prosseguiu. Jupiter com Fôlego, um job, reserva de
+1500 MiB de RAM e 500 MiB de disco. A revisão independente e o aceite
+artístico e sonoro seguem pendentes. Verificar ritmo dos seis gestos por
+corte, inteligibilidade da fala e simetria do fogo antes de integrar.
+O especial em partida e a abertura oficial permanecem fora do teste.
+
 ## 27/11/2026 · Cadência da queda dos Guardiões
 
 A candidata R9d, de SHA-256 `960376648049ec69b4be00a467dda99bb5cbefc3a2857b91d591da6c951691a0`, passou na queda dos Guardiões. A sessão privada `09459482a8b44319a42f5dc1f59a5fb1`, encerrada, mediu 6 publicações em 6 quadros VDP da primeira pose no ar até o estado deitado, e mais 6 em 6 até o resultado. Cada trecho ficou a 59,92274340431231 FPS, com zero VBlanks perdidos e zero estouros. O adversário conservou a trajetória medida da R8, com recuo de 15 px da primeira amostra no ar ao chão. O resultado veio no VDP 2653, seis quadros após a entrada no estado deitado. O vídeo registra os sete planos e a queda em 387 quadros nativos. A faixa inferior que aparece durante o tremor já é visível na R8. [ROM R9d](../out/candidates/alis_cadencia_r9d/rom/master_of_fighters.sms) · [Vídeo](../out/qa/alis_cadencia_r9d/guardioes/guardioes.mp4) · [Recibo da queda](../out/qa/alis_cadencia_r9d/guardioes/observations.json)

@@ -1,5 +1,21 @@
 # 15-tdd — master_of_fighters
 
+## Perfil MOF_RITUAL_PILOT · candidata independente
+
+O [runtime](../tools/ritual_piloto/ritual.inc) alterna as PNTs em 3000h
+e 3800h. O slot 2 recebe partitura no banco 2, PCM no 3 e visuais em
+4–8. A [receita de som](../tools/ritual_piloto/trilha.py) sintetiza
+«Sol negro, desperta!» em pt-BR com eSpeak NG. A cada campo de [124,214),
+o Z80 lê 158 índices e escreve pares de atenuação nos canais 0 e 1.
+Cada par ocupa 312 ciclos salvo o último salto. O período de publicação
+fica livre entre blocos. O canal 2 mantém a base. As sondas distinguem
+publicação do campo, término de áudio, perdas de prazo e ação do botão.
+A interrupção do ritual silencia as quatro vozes. A captura usa o monitor
+privado com ganho de 18,06 dB. A [sincronização](../out/qa/ritual_piloto/t3/sincronia.json)
+usa dez ataques. No recorte completo de 408 campos o WAV tem 98% de
+atividade. O arquivo bruto com espera antes e depois mede 76%.
+Os comandos, freeze de luta, restauração de arena e PAL não foram validados.
+
 ## Integração G5 entre o elenco e os especiais
 
 A ficha aceita gestos opcionais com a mesma estrutura dos comandos físicos e um espaço independente da máscara de normais. Um gesto resolve uma ação disponível na ficha. O atordoamento é universal. A ponte em ROM fixa lê o impacto no banco 37 e restaura o banco 38. O motor aplica a força do contato, o dano e a reação. O capítulo atribui Reiki a partir desse resultado e o áudio usa os canais de efeitos uma vez no passo. A coleta antes das reações permite que os dois projéteis atinjam no mesmo instante. Uma colisão física já confirmada tem prioridade sobre o projétil do mesmo dono.

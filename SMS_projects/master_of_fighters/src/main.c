@@ -9,7 +9,9 @@
 
 #include "SMSlib.h"
 
-#if !defined(MOF_DUEL_PILOT)
+#if defined(MOF_RITUAL_PILOT)
+#include "../tools/ritual_piloto/ritual.inc"
+#elif !defined(MOF_DUEL_PILOT)
 
 #if defined(MOF_ALIS_STRONG_HOLD) && !defined(MOF_ALIS_ROUND1) && !defined(MOF_HAYATO_SAMPLE) && !defined(MOF_JJ_SAMPLE) && !(defined(MOF_CPS2_SAMPLE) && MOF_CPS2_SAMPLE)
 #error O piloto de pressao requer um conjunto diagnostico de poses
