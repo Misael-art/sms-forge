@@ -146,8 +146,8 @@ def main():
     args = ap.parse_args()
     data = np.memmap(args.rgb24, dtype=np.uint8, mode='r').reshape(
         -1, 192, 256, 3) if args.rgb24 else None
-    marks = (13, 25, 45, 68, 89, 98, 113, 141, 154, 163, 184, 203, 216, 235, 257,
-             280, 293, 318, 359, 398)
+    marks = (184, 204, 258, 274, 297, 303, 310, 315, 327, 341, 358, 372,
+             379, 390, 399, 415, 428, 442, 447, 486)
     sheet = Image.new('RGB', (1024, 960))
     for f, pixels in enumerate(playback(args.out, proof=True)):
         if data is not None and not np.array_equal(pixels, data[args.primeiro+f]):

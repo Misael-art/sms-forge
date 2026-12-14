@@ -13,8 +13,8 @@ Um ninja encara a plateia de frente. As duas mãos vazias entram no eixo
 do olhar. Ele sela o espaço entre elas, cruza os dedos e concentra o olhar.
 «Sol negro!» Pausa. Ergue os indicadores. «Desperta!» A luz sobe pelo tecido.
 Quando ele rompe o selo, aparece uma máscara de cerâmica. Os olhos dela
-respondem ao brilho do ninja. Abre-se uma segunda boca e a chama toma a
-tela. O brilho cai. Ficam as brasas.
+respondem ao brilho do ninja. A mandíbula cai e um estrondo se transforma em rajadas.
+Quando o fogo apaga o rosto, a música continua sozinha.
 
 | Exposição | Marca de leitura em 256 × 192 | Ação e som | Condição de corte |
 | --- | --- | --- | --- |
@@ -44,14 +44,22 @@ identificam as fontes. Os registros em `layers` preservam o histórico da 06.
 | 88–150 | Faixa de 256 × 80 do próprio olhar, com reflexos dourados. “Sol negro!” em 94. |
 | 150–184 | Volta ao entrelace. Os indicadores sobem em 162. A música recua. |
 | 184–236 | “Desperta!” com ataque na sílaba tônica. Abertura das palmas e luz em 202. |
-| 236–318 | O som volta, a máscara surge em 254 e abre a boca em 286. |
-| 318–416 | Segunda frente de fogo em 350, dissipação em 382 e preto em 410. |
+| 236–302 | A música volta. Olhos em 254, cerâmica iluminada, tensão antes do ataque. |
+| 302–326 | Impacto na primeira abertura. A mandíbula desce em 302, 308 e 314. |
+| 326–374 | Seis exposições do fogo entre as presas. O vento responde em rajadas. |
+| 374–446 | Nove posições da chama sobre o rosto. O timbre escurece e perde força. |
+| 446–544 | Máscara ausente e canal de ruído mudo. A música segue até a cadência. Segunda onda em 478, dissipação em 510 e preto em 538. |
 
 A figura ocupa 176 × 176 em (40,16). P0 separa capuz e máscara (1–4),
 gola e punhos (5–6), pele (9–11), faixa (14) e chamas (7, 8, 12, 15).
 Durante o close, P1 escurece a pose acima e abaixo da faixa. A SAT carrega
 até seis brasas de 8 × 8. As duas PNTs mantêm a pose de entrelace durante o
 close e permitem publicar a ruptura dentro da fala com uma escrita de R2.
+No grito, manter a arcada superior no lugar. A peça inferior ocupa
+posições inteiras no mapa. O interior da boca recorta a chama sem cobrir
+as presas. A chama frontal sobe sobre a cerâmica enquanto suas sombras
+escurecem. O mesmo campo de corte encerra imagem e som da máscara.
+
 O retorno à luta exigirá restaurar mapa, SAT, modo de sprite, paletas,
 áudio, scroll e interrupções. Esta candidata é isolada.
 
@@ -71,7 +79,7 @@ A receita confere os hashes desse modelo e registra os das duas tomadas.
 project=SMS_projects/master_of_fighters
 src=$project/tools/ritual_piloto
 art=$project/data/source_art/scenes/ritual_piloto
-out=$project/out/diagnostics/ritual_piloto_r8
+out=$project/out/diagnostics/ritual_piloto_r9
 export PYTHONPATH="$PWD/.runtime/ritual-tts/lib:$PWD/tools/sms_wrapper"
 tools/sms_wrapper/run_host.sh rtk proxy python "$src/locucao.py" .runtime/ritual-tts
 tools/sms_wrapper/run_host.sh rtk proxy python "$src/pack_ritual.py" --art-a "$art/A2.png" --art-b "$art/B.png" --out "$out"
@@ -82,6 +90,9 @@ tools/sms_wrapper/run_host.sh rtk proxy python "$src/manifest.py"
 
 Com margem medida, executar `build_inner.py` com esse manifesto num
 destino novo, depois `qa.py REV SESSAO` e `apresentar.py PASTA_QA`.
-Cotejar os 416 campos com `conferir_visual.py OUT --rgb24 ARQUIVO`.
+Cotejar os 544 campos com `conferir_visual.py OUT --rgb24 ARQUIVO`.
 Verificar as mãos na aproximação e na ruptura a 1×. Escutar a tomada
 gravada no emulador, inclusive a pausa e o ataque após a última sílaba.
+Executar `verificar_mascara.py ROM OUT PASTA_QA` com o mesmo ambiente.
+Esse teste lê a atenuação no banco da ROM. O vídeo e a escuta confirmam
+a correspondência com o que o emulador apresentou.

@@ -1,5 +1,25 @@
 # 10-memory-bank — master_of_fighters
 
+## 13/12/2026 · Shinobi · A Boca do Sol · candidata 09
+
+O pedido de sustentar a máscara levou a três posições da mandíbula,
+seis exposições de fogo entre as presas e nove da chama sobre o rosto.
+A máscara ocupa 3,20 s. Impacto e vento vão da abertura da boca até o
+desaparecimento da máscara, durante 2,40 s. Restam 1,64 s de música e
+dissipação. A fala e o gesto inicial foram preservados.
+
+[Recorte](../out/qa/ritual_piloto/t9/mascara-emulicious.mp4) · [Cena inteira](../out/qa/ritual_piloto/t9/A-Boca-do-Sol.mp4) · [ROM](../out/candidates/ritual_piloto_09/rom/master_of_fighters.sms) · [Sessão](../out/qa/ritual_piloto/t9/sessao.json) · [Janelas](../out/qa/ritual_piloto/t9/ritual_fps.json) · [Eventos do PSG](../out/qa/ritual_piloto/t9/mascara.json)
+
+SHA-256 `28202fbff1f398a04939fb4903cc83463383b4c7b2d244a20e6ea17528e973c3`.
+Emulicious NTSC, sessão privada `9fb919b582b540e3b461565a385acf6d` encerrada.
+Os 544 campos RGB24 conferiram com as exposições da ROM. Sem saltos
+ou estouros de VBlank. Duas janelas de 4,32 s a 59,404048 e 59,455506 FPS.
+Botão 1 interrompeu ambas as falas. Jupiter com Fôlego, um job, reserva
+de 1500 MiB de RAM e 500 MiB de disco. Backup local em
+`.runtime/backups/shinobi-ritual-09`. Revisão independente e aprovação do
+proprietário pendentes. Avaliar o peso do impacto e a saída da tempestade.
+Sem integração na abertura ou na luta.
+
 ## 13/12/2026 · Shinobi · A Boca do Sol · candidata 08
 
 O proprietário preferiu os seis desenhos completos da 03 à movimentação

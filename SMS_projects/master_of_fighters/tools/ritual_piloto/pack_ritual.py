@@ -20,9 +20,12 @@ SWATCHES = (
     (9, "9a4417"), (10, "dd763a"), (11, "ffa870"), (11, "c3ae83"),
     (12, "f6ecd5"), (13, "ffc54a"), (14, "fffb50"), (15, "ffffff")
 )
-from tempo import CUTS, CALL, CRY, EYES, LENGTH, TOTAL, VOICES, speaking
+from tempo import (CUTS, CALL, CRY, EYES, LENGTH, TOTAL, VOICES, speaking,
+                   MASK, IMPACT, RISE, CLEAR, COALS, FRONT)
 NAMES = ('abrir', 'juntar', 'selar', 'trancar', 'erguer', 'romper',
-         'mascara', 'grito', 'onda', 'brasa')
+         'mascara', 'grito', 'mandibula', 'rugido',
+         *(f'calor-{i}' for i in range(len(COALS))),
+         *(f'frente-{i}' for i in range(len(FRONT))), 'onda', 'brasa')
 PNT = (0x3800, 0x3000)
 
 
@@ -109,7 +112,51 @@ def compose(a, b):
             page.paste(pages[8].crop((0, 0, 64, 192)), (0, 0))
             page.paste(pages[8].crop((64, 0, 128, 192)), (192, 0))
         pages.append(page)
-    return pages
+    return invocation(pages)
+
+
+def invocation(pages):
+    """Articular a mandíbula e compor as duas chamas da prancha B."""
+    from scipy.ndimage import label
+    mask, flame, embers = pages[7:10]
+    staged = pages[:7]
+    # Reposicionar só a peça inferior, em passos inteiros de mapa.
+    # A arcada superior, olhos e chifres continuam no eixo de grito.
+    for step in (16, 8, 0):
+        jaw = cel()
+        jaw.paste(mask.crop((0, 0, 256, 120)), (0, 0))
+        jaw.paste(mask.crop((0, 120+step, 256, 192)), (0, 120))
+        staged.append(jaw)
+
+    # O vazio entre as presas isola a luz da garganta do esmalte.
+    stone = np.asarray(mask)
+    components, _ = label(stone == 0)
+    throat = components == components[133, 128]
+    assert throat.sum() == 1774 and not throat[0, 0]
+    for i, top in enumerate((132, 116, 94, 106, 120, 98)):
+        source = flame if i % 2 == 0 else embers
+        plume = cel()
+        plume.paste(source.crop((64, 0, 128, 192)), (96, top))
+        page = mask.copy()
+        page.frombytes(np.where(throat, np.asarray(plume), stone).tobytes())
+        staged.append(page)
+
+    # A borda da própria labareda recorta a cerâmica. O desenho já
+    # consumido sai por baixo, sem expor a máscara entre as chamas.
+    # A cerâmica recua sem escurecer os tons de fogo por acidente.
+    shade = np.array([0,1,2,3,14,5,6,7,8,9,10,13,14,13,14,15], dtype=np.uint8)
+    for top in (168, 144, 120, 96, 80, 64, 48, 32, 16):
+        layer = cel()
+        layer.paste(flame, (0, top))
+        fg = shade[np.asarray(layer)]
+        page = mask.copy()
+        bg = stone.copy()
+        if top >= 96:
+            bg[throat] = np.asarray(staged[len(COALS)+9])[throat]
+        bg[top+56:] = 0
+        page.frombytes(np.where(fg, fg, bg).tobytes())
+        staged.append(page)
+    return staged + [flame, embers]
 
 
 def patterns(page):
@@ -227,7 +274,7 @@ def schedule(pages, cuts, close):
         for dst, stream in runs:
             pos = 0
             while pos < len(stream):
-                n = 384
+                n = 512 if dst in PNT and idx >= 7 else 384
                 assert not speaking(f) and f not in events, f
                 events[f] = dst + pos, bytes(stream[pos:pos+n])
                 pos += n
@@ -244,10 +291,10 @@ def exposure(frame, cuts):
     """Reflexo quente primeiro nas sombras, resposta nos olhos, ápice e cauda."""
     if EYES[0] <= frame < EYES[1]:
         return gaze_light(frame)
-    fire = frame - cuts[8]
+    fire = frame - CLEAR
     age = frame - (cuts[6]-32)
     heat = list(INK)
-    if age >= 188:
+    if frame >= TOTAL-6:
         return bytes(16)
     if frame < 18:
         # Abrir primeiro a fenda dos olhos.
@@ -286,23 +333,42 @@ def exposure(frame, cuts):
         ramp = ((0, 0, 0, 1), (0, 0, 1, 2), (0, 1, 2, 3),
                 (1, 2, 7, 11), (2, 3, 11, 15), (3, 7, 15, 63))
         heat[7], heat[8], heat[12], heat[15] = ramp[step]
-    elif age < 64:
-        if age < 40:
+    elif frame < IMPACT:
+        hold = frame - MASK
+        if hold < 8:
             heat = [0]*16
             heat[13:16] = INK[13:16]
-        elif age < 48:
-            heat[12] = 0x06
-            heat[11] = 0x01
-        elif age < 56:
-            heat[12] = 0x1B
-            heat[11] = 0x06
-    elif fire < 0:
-        if age < 68:
-            heat[0] = 1
-            heat[12] = 0x3F
-        if age > 82:
-            heat[0] = 1 if age < 92 else 2
-            heat[11:13] = (0x07, 0x0B)
+        elif hold < 16:
+            heat[12], heat[11] = 6, 1
+        elif hold < 24:
+            heat[12], heat[11] = 27, 6
+        elif hold >= 40:
+            heat[14], heat[12] = 63, 27
+    elif frame < CLEAR:
+        age = frame - IMPACT
+        # Centelha inicial, resposta das presas e luz atrás dos olhos.
+        if age < 3:
+            heat[0], heat[6], heat[7], heat[11], heat[12] = 3, 7, 11, 47, 63
+        elif age < 10:
+            heat[0], heat[12] = 1, 63
+        elif age < 24:
+            heat[12] = 47
+        elif frame < RISE:
+            band = (age-24)//4 % 6
+            heat[12] = (47, 63, 63, 47, 47, 27)[band]
+            heat[7] = (3, 7, 7, 3, 3, 3)[band]
+            heat[8] = (7, 11, 15, 11, 7, 7)[band]
+            heat[15] = (63, 63, 47, 47, 63, 63)[band]
+        else:
+            k = min(5, (frame-RISE)//12)
+            heat[12] = (47, 47, 27, 11, 7, 2)[k]
+            heat[4] = (63, 63, 47, 27, 11, 6)[k]
+            heat[1], heat[2] = (1, 6)
+            heat[5] = 1 if k < 5 else 0
+            heat[11] = (27, 11, 7, 6, 3, 1)[k]
+            heat[6] = (2, 2, 3, 2, 1, 1)[k]
+            heat[8] = 11 if frame%8 < 4 else 7
+            heat[14] = 47 if frame%8 < 4 else 15
     else:
         pulse = fire % 12
         if fire < 64:
@@ -323,7 +389,7 @@ def sparks(frame, cuts):
     age = frame - (cuts[6]-32)
     sprites = []
     for i in range(6):
-        if frame < 22 + i*6 or age > 186-i*2:
+        if frame < 22 + i*6 or frame > TOTAL-8-i*2:
             continue
         speed = (2, 3, 2, 1, 2, 3)[i]
         t = (frame - 22 - i * 6) * speed + max(0, age) * 2
@@ -332,7 +398,13 @@ def sparks(frame, cuts):
         x += round(math.sin((frame + i*15)/9) * 7)
         if speaking(frame):
             x = (13, 24, 41, 208, 220, 238)[i]
-        if age >= 64:
+        if IMPACT <= frame < CLEAR:
+            # Rajadas saem da boca, abrindo o leque e subindo no remanso.
+            u = (frame-IMPACT+i*5)%31
+            d = (2*u + u*u//16)
+            x = 124 + (1 if i%2 else -1)*d
+            y = 136 - u*(i//2+1) - u*u//24
+        elif frame >= CLEAR:
             x += (1 if i < 3 else -1) * ((t % 190)//3)
         sprites.append(dict(x=x, y=max(y, 0), tile=0))
     return sprites
@@ -380,7 +452,8 @@ def main():
     initial = encode(spark.tobytes()) + initial
     stream = bytearray(initial)
     banks, offsets, counts = [], [], []
-    previews = Image.new('RGB', (768, 768))
+    assert len(pages) == len(NAMES) == len(cuts)
+    previews = Image.new('RGB', (768, 192*((len(pages)+2)//3)))
     cels = []
     for i, (page, name) in enumerate(zip(pages, NAMES)):
         file = out/f'{name}.png'
@@ -435,7 +508,7 @@ def main():
                             dict(id='olhos', frame=EYES[0]), dict(id='volta', frame=EYES[1])],
                   relations=[{'from':'voz', 'to':'romper',
                               'gap':[18,18]},
-                             {'from':'grito', 'to':'onda', 'gap':[32, 32]}],
+                             {'from':'grito', 'to':'onda', 'gap':[CLEAR-IMPACT, CLEAR-IMPACT]}],
                   regions=[dict(id='olhar', reference=cels[0], comparisons=cels[1:6],
                                 box=[96, 48, 160, 72], expect='equal'),
                            dict(id='maos', reference=cels[0], comparisons=cels[1:6],

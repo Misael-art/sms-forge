@@ -7,9 +7,9 @@ from scipy.io import wavfile
 from scipy import signal
 
 PROJECT=Path(__file__).resolve().parents[2]
-OUT=PROJECT/'out/diagnostics/ritual_piloto_r8'
+OUT=PROJECT/'out/diagnostics/ritual_piloto_r9'
 BANK=16384
-from tempo import CALL, CRY, LENGTH, TOTAL, VOICES, BEATS, speaking
+from tempo import CALL, CRY, LENGTH, TOTAL, VOICES, BEATS, IMPACT, CLEAR, speaking
 N = 262
 
 
@@ -108,6 +108,31 @@ def voz(start):
                      samples=len(codes), levels=len(set(gains[idx])))
 
 
+def tempestade(events):
+    """Impacto e vento sem locução. Dois tons continuam a tocar a música."""
+    # Fole de ruído branco. O primeiro transiente usa relógio fixo
+    # sobre uma queda de grave. Depois o tom 2, mudo, guia o espectro.
+    gusts = [(0,0), (2,0), (6,2), (11,4), (14,2), (23,4), (30,6),
+             (36,3), (48,5), (54,7), (61,4), (72,6), (87,8), (94,7),
+             (106,9), (117,10), (132,12), (139,13), (143,14)]
+    color = [(0,180), (12,940), (16,30), (24,54), (36,18),
+             (48,39), (62,15), (72,28), (86,49), (96,21),
+             (110,46), (120,28), (135,62), (143,86)]
+    for t in range(IMPACT, CLEAR):
+        i = t-IMPACT
+        level = round(float(np.interp(i,*zip(*gusts))))
+        if i < 14:
+            events[t][2] = (min(1023, 160+85*i),min(12,1+i//2))
+            events[t][3] = (4 if i<2 else 6,level)
+        else:
+            step = (i//2)*2
+            period = round(float(np.interp(max(step,16),*zip(*color))))
+            period += (0,2,-1,0,-2,1,0)[step//2%7]
+            events[t][2] = (period,15)
+            events[t][3] = (7,level)
+    assert all(3 not in e for e in events[CLEAR:])
+
+
 def score():
     # Japanese pentatonic figure on E with a semitone neighbour. The second
     # half answers the opening fifth a register up over sustained pedal tones.
@@ -123,27 +148,45 @@ def score():
     def hit(t,length,volume,kind=6):
         for j in range(length):
             if t+j<TOTAL:events[t+j][3]=(kind,min(14,volume+int(j*10/length)))
-    # O fecho e a reabertura da faixa enquadram a primeira leitura.
+    # A resposta entre o gesto e a máscara permanece intacta. A tensão
+    # se alonga em Mi antes da queda em uníssono com a mandíbula.
     for t,key,d in [(0,76,10),(12,71,5),(18,72,4),(24,76,9),(35,79,5),
                     (44,83,10),(57,81,4),(62,79,3),(66,76,10),(77,77,5),
-                    (82,71,4),(88,88,5),
-                    (236,76,8),(245,83,4),(249,84,4),(254,88,14),(272,86,6),
-                    (280,84,5),(286,83,12),(302,79,6),(310,81,6),(318,83,13),
-                    (334,88,6),(342,89,7),(350,95,13),(366,89,5),(372,88,7),(382,88,24)]:
+                    (82,71,4),(88,88,5),(236,76,8),(245,83,4),(249,84,4),
+                    (254,88,14),(272,86,6),(280,84,5),(286,83,12)]:
         note(0,t,d,key,4 if t<236 else 3)
-        if t not in (88,175):
+        if t != 88:
             note(1,t+4,min(10,d),key-12,7)
     for t in (0,)+BEATS:
+        if t>=IMPACT:
+            continue
         hit(t,6 if t<236 else 16,5 if t<236 else 3)
         note(2,t,6,46,2,16)
         if t!=88:
-            note(2,t+6,9,47 if t in (24,66,254,318) else 52,5)
-    for t in [12,18,36,55,77,246,270,278,302,310,334,342,366,374]:
+            note(2,t+6,9,47 if t in (24,66,254) else 52,5)
+    for t in [12,18,36,55,77,246,270,278]:
         note(2,t,6,52 if t%4 else 47,6)
         hit(t,3,9,4)
-    for t in [18,38,60,82,247,280,311,344]:
+    for t in [18,38,60,82,247]:
         for j in range(6):
             events[t+j][3]=(5,13-j)
+    note(2,286,14,52,7)
+    # Dois compassos de resposta por cima das rajadas.
+    for at,key,d in [(0,88,13),(16,83,7),(24,79,6),(32,81,13),(48,83,8),
+                     (56,84,6),(64,88,14),(80,86,6),(88,84,6),(96,83,13),
+                     (112,79,6),(120,81,6),(128,83,9),(138,86,5)]:
+        note(0,IMPACT+at,d,key,4 if at<24 else 3)
+    for bar,key in enumerate((52,48,50,47,52,48,50,47,52)):
+        t=IMPACT+bar*16
+        note(1,t,10,key,5,12 if not bar else 0)
+        note(1,t+10,5,key+12,7)
+    # A cadência anterior volta com três vozes, sem canal de ruído.
+    for at,key,d in [(0,83,13),(16,88,6),(24,89,7),(32,95,13),
+                     (48,89,5),(54,88,7),(64,88,24)]:
+        note(0,CLEAR+at,d,key,3)
+        note(1,CLEAR+at+4,min(10,d),key-12,7)
+    for at,key in [(0,52),(16,47),(24,52),(32,48),(48,50),(56,47)]:
+        note(2,CLEAR+at,10 if at%32==0 else 6,key,3)
     # Suspender a pulsação e retomar um grave sob a concentração.
     note(2,151,11,45,8)
     note(1,155,7,52,10)
@@ -159,10 +202,11 @@ def score():
         for ch,(period,vol) in state.items():
             duck = 3 if t < 94 else 2 if t < 236 else 1
             state[ch] = period,min(14,vol+duck)
-    for t in (236,286,318,350):
+    for t in (236,286,CLEAR,CLEAR+32):
         note(1,t,15,53,4,22)
-    note(2,382,26,52,4)
-    note(1,382,23,71,5)
+    note(2,CLEAR+64,26,52,4)
+    note(1,CLEAR+64,23,71,5)
+    tempestade(events)
     buf=bytearray()
     prev=[None]*4
     for t,state in enumerate(events):
@@ -197,6 +241,7 @@ def write():
     (OUT/'ritual_audio.bin').write_bytes(song.ljust(BANK,b'\xff')+pcm)
     report=dict(title='A Boca do Sol',music='original',voice=takes,source_rate=22050, playback_rate=262*59.92274340431231,field_samples=N,
                 voice_range=[[k,k+LENGTH] for k in VOICES],dac='PSG 0 + 1 + 2',ticks=TOTAL,
+                storm_range=[IMPACT,CLEAR], noise_tail=False,
                 sha256={f:hashlib.sha256((OUT/f).read_bytes()).hexdigest() for f in ('sol.psg','ritual_audio.bin')})
     (OUT/'audio.json').write_text(json.dumps(report,indent=2))
     print(report['sha256'])

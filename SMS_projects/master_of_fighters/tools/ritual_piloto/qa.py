@@ -52,7 +52,7 @@ def visual():
         v=state()
         if v['tick']:
             frames.append(v)
-        if v['tick'] in (19,33,53,75,103,123,156,170,191,204,228,259,293,321,355,388):
+        if v['tick'] in (19,33,53,75,103,123,156,170,191,204,228,259,293,303,310,319,345,381,409,445,447,483,523):
             name='campo-%03d'%v['tick']
             info=isolated.capture(sess,name+'.png')
             assert info['rom_sha256']==digest
@@ -82,7 +82,7 @@ def timing():
     tag='ritual_fps'
     run=subprocess.run([sys.executable,str(root/'tools/sms_wrapper/measure_runtime_probe.py'),
          '--project',str(project),'--rom',str(candidate),'--session',str(sess),
-         '--seconds','3.18','--janelas','2','--out',tag])
+         '--seconds','4.32','--janelas','2','--out',tag])
     path=project/'out/evidence/sessions'/sess.name/'runtime'/(tag+'.json')
     if path.exists():
         shutil.copy2(path,out/(tag+'.json'))
@@ -101,9 +101,9 @@ def av():
     subprocess.run(['pactl','set-source-volume',monitor,'200%'],check=True)
     result['monitor']=subprocess.check_output(['pactl','get-source-volume',monitor],text=True)
     with ThreadPoolExecutor(max_workers=1) as recorder:
-        work=recorder.submit(record_private_pcm,m['audio_sink'],8.45)
+        work=recorder.submit(record_private_pcm,m['audio_sink'],TOTAL/59.92+1.72)
         time.sleep(.40)
-        video=isolated.realtime_video(sess,7.32,'ritual')
+        video=isolated.realtime_video(sess,TOTAL/59.92+.45,'ritual')
         pcm=work.result(timeout=12)
     write_wav(str(out/'emulicious.wav'),pcm)
     assert isolated.verify_audio_route(m)

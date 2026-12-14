@@ -3,19 +3,23 @@
 ## Perfil MOF_RITUAL_PILOT · candidata independente
 
 O [runtime](../tools/ritual_piloto/ritual.inc) usa no slot 2 a partitura
-do banco 2, as vozes dos bancos 3 e 4 e a arte dos bancos 5–9. As PNTs
-3000h e 3800h permitem voltar ao entrelace após o close e abrir as palmas
-durante o segundo bloco de voz. Cada [leitura](../tools/ritual_piloto/trilha.py)
-usa três tons e ocupa 52 campos. O Z80 suspende a IRQ de quadro, envia um
-trio de atenuações por linha NTSC, lê o controle e atualiza R2, CRAM, Y e
-sondas na VBlank. São 51 × 262 + 184 amostras por tomada. A IRQ volta antes
-da linha 192 do último campo. Os 314 passos PSG mais as duas reservas de
-51 campos completam 416 campos. A saída por botão silencia os quatro canais.
+do banco 2, as vozes dos bancos 3 e 4 e a arte dos bancos 5–12. As PNTs
+3000h e 3800h permitem retornar ao entrelace após o close, abrir as palmas
+durante a fala e carregar a próxima posição da mandíbula. A cada leitura
+o Z80 suspende a IRQ de quadro e escreve três atenuações por linha NTSC.
+Lê controle e atualiza R2, CRAM, Y e sondas na VBlank. São 51 × 262 + 184
+amostras por fala e a IRQ retorna antes da linha 192 do último campo.
+O botão de saída silencia os quatro canais.
 
-A [sincronização](../out/qa/ritual_piloto/t8/sincronia.json) usa onze
-acentos. Monitor privado a 200%, atividade de 95% no trecho integral.
-O recorte de voz preserva a pausa musical do WAV original. O teste cobre
-o piloto NTSC. PAL e a restauração da arena exigem outra prova.
+Os 442 passos do PSG mais duas reservas de 51 campos totalizam 544.
+De 302 a 445 inclusive, dois tons mantêm a música. O terceiro faz o
+ataque grave e depois, mudo, controla a frequência do ruído branco.
+Em 446 o ruído chega à atenuação 15 e os três tons ficam com a música.
+O [teste](../tools/ritual_piloto/verificar_mascara.py) decodifica o banco
+da candidata e verifica as bordas contra as marcas do empacotador.
+A [captura](../out/qa/ritual_piloto/t9/sincronia.json) usa onze acentos
+e monitor privado a 200%. Atividade de 96% no WAV completo. PAL e
+restauração da arena exigem prova própria.
 
 ## Integração G5 entre o elenco e os especiais
 
