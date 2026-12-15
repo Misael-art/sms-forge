@@ -1,5 +1,26 @@
 # 15-tdd — master_of_fighters
 
+## Alis em Palma · leitura de pressão de 15/12/2026
+
+A candidata usa o perfil local `MOF_ALIS_PRESS=4` sobre o capítulo cel.
+O limiar do piloto genérico continua em `MOF_DUEL_HOLD=6`. Nas duas portas
+o leitor seleciona o perfil de Alis para normais e conserva o bloqueio de
+repetição. O atalho relativo de frente fica no fim da tabela de comandos.
+O planejamento pode preparar gráficos na memória inativa enquanto o botão
+está indeciso, mas a pose de ataque só é pedida ao confirmar o normal.
+No chute alto a janela ativa passa de [10,12) para [7,9), o fim de 27
+para 24. Dano, congelamento, recuo e 15 passos de recuperação permanecem.
+A espera de Fire e Saber usa o mesmo limiar, com o bit 7 reservado a Saber.
+
+O limiar mede leituras úteis do duelo. Não pressupõe que cada quadro
+VDP avance a lógica. Se mais de um VBlank ocorreu desde a consulta
+anterior, a união de held e released do SMSlib recupera a penúltima
+amostra. Só se reintroduz um botão isolado com sua direção original quando
+as duas extremidades estão sem botões. Não é uma fila de todos os quadros.
+A decisão de força congela durante o hitstop. Medir separadamente o
+comando físico, início do ataque MFD1, preparação exibida e contato.
+Os testes de animação e de reconhecimento não substituem o piso de FPS.
+
 ## Perfil de seleção R3
 
 O cabeçalho gerado em fighters_select_r3 seleciona UI_MOTION e o fluxo

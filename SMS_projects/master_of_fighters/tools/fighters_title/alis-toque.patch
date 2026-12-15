@@ -1,0 +1,208 @@
+--- a/SMS_projects/master_of_fighters/src/fighter_alis.inc
++++ b/SMS_projects/master_of_fighters/src/fighter_alis.inc
+@@ -21,8 +21,15 @@
+ };
+ #undef ALIS_BOX
+
++#ifdef MOF_ALIS_PRESS
++/* Advance the kick as one unit. Keep both active ticks and the 15-tick
++   recovery. Contact and art must switch on the very same simulation step. */
++#define ALIS_KICK_START 7u
++#else
++#define ALIS_KICK_START 10u
++#endif
+ static const uint8_t alis_ends[MOF_DUEL_NORMALS_PER_FIGHTER][5] = {
+-    {4,6,14}, {5,7,18}, {5,7,17}, {10,12,27},
++    {4,6,14}, {5,7,18}, {5,7,17}, {ALIS_KICK_START,ALIS_KICK_START+2,ALIS_KICK_START+17},
+     {4,6,14}, {7,9,22}, {4,6,15}, {8,11,25},
+     {2,4,11}, {2,5,15}, {2,5,12}, {2,5,15},
+     {7,9,23}, {MOF_THROW_REACH_END_TICK, MOF_THROW_BRACE_TICK, MOF_THROW_RELEASE_TICK,
+@@ -53,7 +60,7 @@
+     ALIS_MOVE(0,4,2,14,6,3u,MOF_HEIGHT_MIDDLE,0,AIR,4,SHIELD),
+     ALIS_MOVE(1,5,2,18,10,3u,MOF_HEIGHT_MIDDLE,0,HEAVY|AIR,4,BLADE),
+     ALIS_MOVE(2,5,2,17,8,3u,MOF_HEIGHT_MIDDLE,0,0,4,BODY),
+-    ALIS_MOVE(3,10,2,27,12,3u,MOF_HEIGHT_MIDDLE,0,HEAVY,4,BODY),
++    ALIS_MOVE(3,ALIS_KICK_START,2,ALIS_KICK_START+17,12,3u,MOF_HEIGHT_MIDDLE,0,HEAVY,4,BODY),
+     ALIS_MOVE(4,4,2,14,5,3u,MOF_HEIGHT_MIDDLE,0,0,4,SHIELD),
+     ALIS_MOVE(5,7,2,22,11,3u,MOF_HEIGHT_MIDDLE,0,HEAVY|MOF_MOVE_ANTI_AIR,4,BLADE),
+     ALIS_MOVE(6,4,2,15,6,3u,MOF_HEIGHT_LOW,0,0,4,BODY),
+@@ -84,6 +91,7 @@
+ #endif
+ #endif
+ };
++#undef ALIS_KICK_START
+ #undef ALIS_MOVE
+ #undef HEAVY
+ #undef AIR
+@@ -101,6 +109,12 @@
+     {MOF_DUEL_RIPOSTE, MOF_CMD_BACK | MOF_DUEL_ONE, MOF_CMD_AFTER_DOWN},
+ #endif
+     {MOF_DUEL_SPECIAL, MOF_CMD_FORWARD | MOF_DUEL_ONE, MOF_CMD_AFTER_DOWN},
++#ifdef MOF_ALIS_PRESS
++    /* Last resort on a fresh, single forward press. Magic, super, throw
++       and buffered directional commands have already had first refusal. */
++    {1u, MOF_CMD_FORWARD | MOF_DUEL_ONE, MOF_CMD_NOW},
++    {3u, MOF_CMD_FORWARD | MOF_DUEL_TWO, MOF_CMD_NOW},
++#endif
+     {MOF_DUEL_NO_NORMAL, 0u, 0u}
+ };
+
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_port.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_port.inc
+@@ -70,6 +70,9 @@
+         --mirror_dir_window[MIRROR_PLAYER];
+     if (!(buttons | input->last_buttons | queued)) return MOF_DUEL_NO_NORMAL;
+     command = mof_duel_commands_read(input,
++#ifdef MOF_ALIS_PRESS
++        actor->fighter == MOF_DUEL_ALIS ? &alis_press :
++#endif
+         posture == MOF_INPUT_AIRBORNE ? &mirror_air_profile : &mirror_profile,
+ #ifdef MOF_ALIS_COMBAT
+         keys, posture, free || actor->state<=MOF_DUEL_HIT || actor->state==MOF_DUEL_GETUP);
+@@ -225,6 +228,20 @@
+ #endif
+             {
+                 following = mirror_action_start[action];
++#ifdef MOF_ALIS_PRESS
++                /* The first button edge starts streaming. Only the resolved
++                   attack may change the displayed pose. Keep the current
++                   breathing cel instead of snapping back to idle. */
++                if (actor->fighter==MOF_DUEL_ALIS) {
++                    uint8_t shown=mirror_display[MIRROR_PLAYER].frame>>1;
++                    if (pose==MOF_MIRROR_IDLE && shown>=MOF_MIRROR_BREATHE_1 &&
++                        shown<MOF_MIRROR_BREATHE_1+4u) pose=shown;
++                    if (action>=MOF_DUEL_AIR_NORMALS)
++                        following=mirror_action_start[action & 0xfeu];
++                    future=mirror_action_start[action]+1u;
++                    goto encode_pose;
++                }
++#endif
+ #ifdef MOF_JOURNEY
+                 if (action<4 && actor->fighter==MOF_DUEL_ALIS && !actor->guarding)
+                     pose=following;
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
+@@ -40,6 +40,12 @@
+
+ static MofDuelCommands mirror_commands[2];
+ static MofDuel mirror_initial_duel;
++#ifdef MOF_ALIS_PRESS
++#include "alis_press.inc"
++static uint8_t alis_last_poll;
++static uint16_t alis_raw_pad;
++static const MofDuelCommandProfile alis_press = {{MOF_ALIS_PRESS, MOF_ALIS_PRESS}, 0u};
++#endif
+ static const MofDuelCommandProfile mirror_profile = {{MOF_DUEL_HOLD, MOF_DUEL_HOLD}, 0u};
+ #define MIRROR_AIR_HOLD 4u
+ static const MofDuelCommandProfile mirror_air_profile = {{MIRROR_AIR_HOLD, MIRROR_AIR_HOLD}, 0u};
+@@ -86,6 +92,12 @@
+         (buttons != MOF_DUEL_ONE && buttons != MOF_DUEL_TWO) || (input->consumed & buttons))
+         return MOF_DUEL_NO_NORMAL;
+     action = buttons == MOF_DUEL_ONE ? 0u : 2u;
++#ifdef MOF_ALIS_PRESS
++    if (actor->fighter == MOF_DUEL_ALIS) {
++        /* Speculate in the inactive slot only. Never display a guess. */
++        if (input->hold_age[action >> 1] >= MOF_ALIS_PRESS - 1u) ++action;
++    } else
++#endif
+     if (input->hold_age[action >> 1] >=
+         (mirror_posture[player] == MOF_INPUT_AIRBORNE ? MIRROR_AIR_HOLD - 1u :
+          (actor->fighter == MOF_DUEL_ALIS ? MOF_DUEL_HOLD - 1u : MOF_DUEL_HOLD - 3u)))
+@@ -499,11 +511,40 @@
+     mof_port_raster_start();
+ #endif
+     SMS_displayOn();
++#ifdef MOF_ALIS_PRESS
++    alis_last_poll=vblank_epoch;
++    alis_raw_pad=SMS_getKeysStatus();
++#endif
+     for (;;) {
+         mof_cadence_lines[0] = SMS_getVCount();
++#ifdef MOF_ALIS_PRESS
++        /* Read a consistent snapshot even if the poll crosses an ISR.
++           SMSlib reports the previous sample as held | released. */
++        {
++            uint8_t sample;
++            uint16_t before;
++            do {
++                sample=vblank_epoch;
++                pad=SMS_getKeysStatus();
++                before=(uint8_t)(sample-alis_last_poll)>1u ?
++                    SMS_getKeysHeld()|SMS_getKeysReleased() : 0u;
++            } while (sample!=vblank_epoch);
++            alis_last_poll=sample;
++            p1=pad&63u;
++            p2=(pad>>6)&63u;
++            if ((before&0xc30u) && chapter.phase==MOF_PLAY) {
++                if (duel.fighters[0].fighter==MOF_DUEL_ALIS && !held[0])
++                    p1=alis_between_samples(alis_raw_pad,p1,before);
++                if (duel.fighters[1].fighter==MOF_DUEL_ALIS && !chapter.story && !held[1])
++                    p2=alis_between_samples(alis_raw_pad>>6,p2,before>>6);
++            }
++            alis_raw_pad=pad;
++        }
++#else
+         pad = SMS_getKeysStatus();
+         p1 = pad & 63u;
+         p2 = (pad >> 6u) & 63u;
++#endif
+ #ifdef MOF_FIGHTERS_TITLE
+         if (chapter.story==3u && (p1&50u)==50u) goto title;
+ #endif
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
+@@ -530,6 +530,15 @@
+     uint8_t priority = mirror_air_priority();
+     uint8_t first = priority == MIRROR_EMPTY ? duel.tick & 1u : priority;
+     uint8_t key[2], x[2];
++#ifdef MOF_ALIS_PRESS
++    /* A grounded strike has a short deadline. Give the single attacker
++       first access to the stream before a breathing or walk forecast.
++       Keep airborne priority and round-robin arbitration for trades. */
++    if (priority==MIRROR_EMPTY &&
++        (duel.fighters[0].state==MOF_DUEL_ATTACK) !=
++        (duel.fighters[1].state==MOF_DUEL_ATTACK))
++        first=duel.fighters[1].state==MOF_DUEL_ATTACK;
++#endif
+     mirror_sat_dirty = mirror_bg_dirty = mirror_bg_batch = mirror_upload_count = mirror_upload_tiles = 0u;
+ #ifdef MOF_HAYATO_AIR_ATLAS
+     /* Ordinary Alis pairs share a direct per-key spill directory. */
+--- a/SMS_projects/master_of_fighters/src/alis_magic_input.inc
++++ b/SMS_projects/master_of_fighters/src/alis_magic_input.inc
+@@ -116,6 +116,11 @@
+     if (move==STUN) c->stun_used=1;
+     if (move==CHAT) c->chat_wait=100;
+ }
++#ifdef MOF_ALIS_PRESS
++#define ALIS_CAST_PRESS MOF_ALIS_PRESS
++#else
++#define ALIS_CAST_PRESS 6u
++#endif
+ static inline void input_player(const MofDuel *d,uint8_t p,uint8_t keys) {
+     MofCaster *c=&mof_magic.caster[p];
+     const MofDuelFighter *f=&d->fighters[p];
+@@ -164,14 +169,14 @@
+     if (c->pending) {
+ #ifdef MOF_ALIS_CHOREOGRAPHY
+         if (c->pending>=128) {
+-            if (!(buttons&16) || ++c->pending>=134) {
++            if (!(buttons&16) || ++c->pending>=128u+ALIS_CAST_PRESS) {
+                 begin(p,SABER);
+                 c->strain_window=(buttons&16)!=0;
+             }
+             mof_magic.pad[p]=0;mof_magic.locked[p]=1;return;
+         }
+ #endif
+-        if (!(buttons&16) || ++c->pending>=6) {
++        if (!(buttons&16) || ++c->pending>=ALIS_CAST_PRESS) {
+             move=(buttons&16) ? FIRE_HOLD : FIRE_TAP;
+             if (armed(d,p,move)) begin(p,move);
+             c->pending=0;
+@@ -204,6 +209,7 @@
+         else begin(p,move);
+     }
+ }
++#undef ALIS_CAST_PRESS
+ void mof_magic_input(const MofDuel *d,uint8_t one,uint8_t two) {
+     mof_magic.live_step=!d->hitstop;
+     input_player(d,0,one);

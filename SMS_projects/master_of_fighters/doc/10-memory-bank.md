@@ -1,5 +1,62 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · Alis em Palma, toque e atalho do forte
+
+[ROM de teste](../out/candidates/alis60_cel_toque/rom/master_of_fighters.sms)
+SHA-256 `1b9be5118daba515b77d31022162de9870ce2ae03ae1526fbbaea2688d8c4d31`.
+A arte continua a da cel4. Para recompor sobre o capítulo de trabalho com
+Gesto e cel aplicados, usar o [delta de controle](../tools/fighters_title/alis-toque.patch)
+na raiz e o arquivo `src/alis_press.inc`. Os cinco módulos compartilhados
+já tinham outras alterações locais. Em `out/diagnostics/alis_toque/build.json`
+o manifesto cel troca o define redundante MOF_DUEL_SCENE_EFFECTS, já definido
+por MOF_ALIS_MAGIC em duel_rules.h, por MOF_ALIS_PRESS=4. O limite do wrapper
+permanece em 32. Recuperação local em `.runtime/backups/alis60/toque.tar` e
+recibo SHA. Jupiter com Fôlego em série, RAM/disco estimados em MiB de
+760/950 para build e 575/490 para QA, reservas de 4/10 GiB e limite preventivo
+de 90 °C. Sem alteração nas skills centrais.
+
+`test_toque.c` passou com 144 durações e posturas combinadas, rearme,
+atalhos nos dois sentidos, prioridade e magias nas duas portas. Regressões
+de comandos genéricos e comparação de 62.720 casos de cel passaram. No
+[comparativo](../out/qa/fighters_title/palma_cel_toque/Alis-comparativo.mp4)
+as sessões privadas de Emulicious NTSC 64a6b1b9dbb64a3fb18b973a9ead21bb
+e 93d47e154add44d4812f59bd4c5dc147 estão encerradas. São 1.800 quadros
+de treino com entrada idêntica de SHA-256
+`e87929cdb507842f51b93bc29ce220f88bfed9b44c27fae0c46018d0a1bb6b59`.
+Ver `toques.json` e `fps.log` em `out/qa/fighters_title/palma_cel_toque`.
+
+Na cel4 os fortes em pé exibiam o fraco no quarto quadro após a pressão.
+Agora os dois entram em ataque em 5 quadros em vez de 8 e mostram apenas
+a preparação correta em 7 em vez de 10. O contato do chute alto passou de
+25 para 18. A espada forte ainda mostrou a extensão em 17, dois quadros
+depois do contato lógico em 15. As poses ativas dos dois leves continuam
+em 13, com preparação visível mais tarde, de 4 para 7. No escudo leve a
+sonda de contato não fechou a amostra, sem tempo de contato atribuído.
+
+O combate reprovou nas três janelas com 57,46 / 52,87 / 46,96 FPS
+(antes 57,66 / 53,08 / 47,37). Valores resumidos, gate sobre dados brutos.
+Perdas de 203 para 211 e atrasos de apresentação de 316 para 314. Sem falha
+de render sinalizada, mas um estouro de VBlank no campo 1602, linha 0,
+com Slash e contato, 69 bytes de SAT. O recorte verificado no framebuffer,
+as 392 variantes estáticas e os 13 efeitos passaram. Mix ativo 100%.
+Battle ainda reprova por espaçamento de 1,69 quadro no canal 0.
+
+[Ensaio com controle visível](../out/qa/fighters_title/controle_toque/Alis-controle.mp4)
+na sessão privada encerrada 07c5712ce3b44776bc476a264b79ad0c.
+Rodar `replay.py alis60_cel_toque controle_toque fight movie long training forma toque`
+em pasta de saída nova e conferir com `conferir_toque.py PASTA drill`.
+Das 18 pressões, os seis toques de 1 a 3 quadros geraram leves, os dois
+de 4 geraram fortes nesta execução e manter 47 ou 48 não repetiu. Três
+atalhos entraram em ataque 2 quadros após a borda. Os três gestos de magia
+mostraram poses especiais sem normal intruso. A sonda de pose sozinha
+não separa as variantes de Fire. FPS 55,32 / 54,50 / 53,07, 165 perdas,
+253 atrasos, sem estouro nem falha de render. Mix ativo sem clipping.
+
+Aceite pendente. No primeiro atalho de espada o contato foi registrado em
+11 e a pose ativa em 16. Investigar a concorrência entre troca de página
+de fundo e carga de sprites no campo 881 e o custo do envio de magia em
+1602 do comparativo. Medir novamente as duas sequências antes de promover.
+
 ## 15/12/2026 · Alis em Palma, redesenho e cadência
 
 [Candidata de diagnóstico](../out/candidates/alis60_cel4/rom/master_of_fighters.sms)

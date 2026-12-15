@@ -1,5 +1,19 @@
 # 11-gdd — master_of_fighters
 
+## Alis em Palma · teste de toque curto de 15/12/2026
+
+Mantém o desenho de 15/12. A decisão de força pertence a uma pressão.
+Soltar antes da quarta leitura válida executa o fraco. Na quarta leitura
+com o botão ainda abaixado sai o forte, sem exigir soltura. Em pé, frente
+mais um botão recém-apertado executa o forte de imediato, relativo ao
+oponente. Botão 1 usa escudo ou espada, botão 2 usa chute. Manter o botão
+não repete o golpe. Gesto de magia reconhecido, Super, arremesso e comandos
+especiais direcionais conservam precedência. Na disputa de força, a Alis
+deve fazer uma preparação contínua, sem esboçar o fraco antes do forte.
+O teste também encurta a preparação do chute alto e a decisão de Fire
+e Saber. Não alterar a arte nem o repertório dos demais lutadores.
+Limiar proposto para avaliação de controle, sujeito à prova de cadência.
+
 ## Controle da apresentação e escolha do P1
 
 Uma nova pressão de 1 ou 2 avança do estúdio para a dedicatória, desta

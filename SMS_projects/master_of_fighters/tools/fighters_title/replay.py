@@ -293,6 +293,17 @@ def record():
                      (1270,36,11),(1430,4,38),(1494,8,3),(1500,8,3),
                      (1530,8,33),(1575,2,6),(1581,10,6),(1587,24,9),
                      (1695,4,29),(1734,2,42)]
+        if 'toque' in sys.argv:
+            assert forma and 'contacts' not in sys.argv
+            # Controller-only drill. The short forward edges must be
+            # distinct from a neutral tap, QCF+1 and a held button.
+            pattern=[(65,16,1),(137,32,1),(212,16,2),(283,32,2),
+                     (360,16,3),(433,32,3),(510,16,4),(592,32,4),
+                     (680,16,9),(770,32,10),(870,24,2),(968,40,2),
+                     (1060,16,47),(1170,32,48),
+                     (1290,2,5),(1295,10,5),(1300,24,3),
+                     (1430,2,5),(1441,18,2),
+                     (1580,2,5),(1591,18,12),(1720,24,2)]
         if 'contacts' in sys.argv:
             assert forma
             # Pressure drill separate from the pose study, including Myau.
