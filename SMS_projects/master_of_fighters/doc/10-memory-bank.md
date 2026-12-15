@@ -1,5 +1,27 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · Plano de golpes de Reiki · R1
+
+[Lista de comandos](command-list-reiki-r1.md) · [Word R1 local](ficha_tecnica_reiki_r1.docx) · [PDF R1 local](../out/qa/reiki_plano_r1/ficha_tecnica_reiki_r1.pdf) · [Contrato de hashes](ficha_tecnica_reiki_r1.json)
+
+A candidata local `reiki-black-belt-plano-r01` usa o conceito V1 aprovado
+e reserva a V2 para revisão visual. As 22 ações são propostas. O confronto
+de abertura da prova será o direto P02 contra Alis, em ambos os sentidos.
+Revisar a entrada por pressão, o alcance e o segundo contato condicional de
+E05 antes de desenhar o atlas. Nenhuma alteração na ROM.
+
+Conferência no Jupiter com Fôlego em série, 320 MiB de RAM e 120 MiB de
+disco reservados. O PDF foi gerado e inspecionado em 26 páginas. Conferidos os
+22 IDs, comandos, espelhamento, retorno e a figura aprovada no Word.
+A edição inicial foi recomposta no Word após a tentativa de uniformizar as
+setas. A nova exportação e o teste integral de equivalência com
+`audit_character_sheet.py` ficaram pendentes por paginação ativa detectada
+pelo Fôlego. O texto extraído da linha E01 na página 3 muda a ordem das
+setas. A ordem visual está correta. Os tempos ficaram na lista
+rápida em formato de tabela. A auditoria global ainda aponta a ausência
+de `conversion_report_61_pose_v5.json` do Dr. Social. A cópia local inclui PDF, registro
+e referência para recuperação em `.runtime/backups/mof-reiki-plano-r1.tar`.
+
 ## 14/12/2026 · Fichas de Lucia e Reiki
 
 As duas candidatas locais usam o formulário CPS2-Alpha-Cel de 2400 × 1440.

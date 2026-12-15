@@ -53,6 +53,16 @@ tem [aprovação audiovisual na revisão 09](decisions/2026-12-13_shinobi_ritual
 A invocação e as falas em português são originais. A escolha da magia e
 dos comandos na luta continua em aberto.
 
+## Plano de golpes de Reiki · proposta R1
+
+Reiki (Black Belt) disputa a curta distância com jab, direto e chute frontal.
+A [lista de comandos R1](command-list-reiki-r1.md) propõe duas decisões para
+GD03. O Chute Relâmpago só libera a segunda extensão após um acerto limpo.
+O direto que sucede ao jab encerra a combinação, enquanto o direto isolado
+pode encadear o especial. O primeiro ensaio previsto é P02 contra Alis na
+Cena 02. A V1 orienta a identidade. A ficha e os valores aguardam decisão
+do proprietário e prova em luta.
+
 ## Revisão de combate R8
 
 Myau empurra por fase e derruba no mergulho. O Laconian Slash passa a ser um corte antiaéreo ancorado na Alis, com risco de punição na guarda. A Palma encadeia estocada, corte descendente no chão e salto dourado que carrega o alvo. Os Guardiões devolvem o adversário em queda à arena antes do resultado. A revisão também define a resposta por força, defesa e chip, recuperação de quedas, prioridade de comandos e os três arcos de salto. [Tempos, comandos e critérios](command-list-alis-combate-r8.md)
