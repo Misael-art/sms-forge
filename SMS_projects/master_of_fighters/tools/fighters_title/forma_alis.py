@@ -128,6 +128,9 @@ def prepare():
         right=rows[2*pose+1]
         initial=raster(right,palette)
         target=refine(initial,pose)
+        if OUT.name=="alis_gesto":
+            from gesto_alis import finish
+            target=finish(target,pose,idle)
         # Resolve a pixel once, even if different orientations use different
         # planes. Both costumes get a fresh copy of that resolution.
         for x,y,c in right['background_pixels']:
@@ -189,12 +192,18 @@ def prepare():
     m=json.loads((D/'fighters_select_r3/build.json').read_bytes())
     merges=m['toolchain']['makesms_extra']
     i=merges.index('out/diagnostics/hayato_versus_h1b/mirror-banks.bin:0:24:2')
-    merges[i]='out/diagnostics/alis_forma/mirror-banks.bin:0:24:2'
+    merges[i]=f'{OUT.relative_to(P)}/mirror-banks.bin:0:24:2'
     (OUT/'build.json').write_text(json.dumps(m,indent=2)+'\n')
+    sources=[BASE,BANK,HEADER,MODEL,Path(__file__).resolve()]
+    if OUT.name=='alis_gesto':
+        sources.append(Path(__file__).resolve().with_name('gesto_alis.py'))
     (OUT/'origem.json').write_text(json.dumps(dict(sources={str(f.relative_to(P)):sha256(f.read_bytes()).hexdigest()
-        for f in (BASE,BANK,HEADER,MODEL,Path(__file__).resolve())},pack=sha256(data).hexdigest(),poses=stats),indent=2))
+        for f in sources},pack=sha256(data).hexdigest(),poses=stats),indent=2))
     print(sum(a!=b for a,b in zip(original,data)), 'updated bytes')
 
 
 if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--gesto']:
+        OUT=D/'alis_gesto'
     prepare()

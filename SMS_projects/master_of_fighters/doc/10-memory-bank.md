@@ -1,5 +1,37 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · Alis, expressão e antecipação em Palma
+
+[Candidata de diagnóstico](../out/candidates/alis60_gesto/rom/master_of_fighters.sms)
+SHA-256 `ac30a3077b7f1434aed2b2c214b8e90588bb6c3e152386a3806435165656a345`.
+Aplicar o [delta do gesto](../tools/fighters_title/alis-gesto.patch) depois do piso
+no capítulo local. O arquivo de runtime já tinha alterações de trabalho.
+Empacotar com `forma_alis.py --gesto` e usar o manifesto em
+`out/diagnostics/alis_gesto/build.json`. Recuperação em
+`.runtime/backups/alis60/gesto.tar`. Jupiter com Fôlego, serial,
+720 MiB de RAM e 950 MiB de disco para build, 550 e 480 para captura.
+
+[Prancha](../out/diagnostics/alis_gesto/comparacao.png) com forma2 acima e gesto abaixo.
+Ajustes de índices nas regiões de olhos, cabelo, luvas e peitoral a partir
+do R8 e do modelo v4. Mudaram 97 de 98 poses, sem alterar a máscara.
+As 392 variantes preservam espelhamento e trajes. Par estático sem efeitos
+com máximo de 60 sprites e 8 por linha. Oito poses isoladas conferidas
+pixel a pixel no framebuffer, incluindo duas agachadas. Revisão artística
+do repertório completo em movimento pendente.
+
+[Comparativo](../out/qa/fighters_title/palma_gesto/Alis-comparativo.mp4) de
+1.800 quadros VDP no Emulicious NTSC, treino com entradas idênticas.
+Sessões 7153420ebbf74ae79c8d9ba58d31ccc2 e 3b3c074ff10f483e8498ad26fe47ab5a
+encerradas. Áudio da segunda captura. Para curadoria futura, separar pose
+pedida de pose exibida no MFD1. Em 475–476 a forma2 pedia 21 e exibia 0.
+Gesto pede e exibe 18. Ambas alcançam 19 em 484 e 22 em 591.
+Com botão mantido a preparação leve ainda precede a forte na candidata.
+Mix ativo e efeitos aprovados na auditoria. Battle reprova M1 em 1,69 quadro
+por troca no canal 0. [Medição](../out/qa/fighters_title/palma_gesto/luta.json)
+de 57,29 / 47,99 / 56,63 FPS, 175 perdas, 275 atrasos, zero spill.
+Sem promoção. Priorizar o atraso na troca de poses em contato e repetir
+o teste de carga antes de validar o piso de 58.
+
 ## 14/12/2026 · Lucia · Plano de luta L1 em revisão
 
 [Comandos e fontes](command-list-lucia-l1.md) · [Word local](ficha_tecnica_lucia_l1.docx) · [PDF local](../out/qa/lucia_plano_l1/ficha_tecnica_lucia_l1.pdf) · [Contrato](ficha_tecnica_lucia_l1.json)

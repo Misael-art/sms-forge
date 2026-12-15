@@ -178,4 +178,6 @@ def main(args):
 
 
 if __name__=='__main__':
+    if sys.argv[1:2]==['alis60_gesto']:
+        OUT=OUT.with_name('alis_gesto')
     main(sys.argv[1:])

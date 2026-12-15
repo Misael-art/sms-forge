@@ -18,10 +18,13 @@ def count(frame,x0,view):
 def verify(folder):
     session=json.loads((folder/'session.json').read_text())
     assert session['closed'] and session['state']=='closed'
-    control=json.loads((OUT.parents[1]/'qa/alis60_forma2/controle.json').read_text())
+    gesture=folder.name=='palma_gesto'
+    assets=OUT.with_name('alis_gesto') if gesture else OUT
+    build='alis60_gesto' if gesture else 'alis60_forma2'
+    control=json.loads((OUT.parents[1]/'qa'/build/'controle.json').read_text())
     assert session['rom_sha256']==control['rom']
     rows=list(struct.iter_unpack('>Q136s',(folder/'fight.commits').read_bytes()))
-    data=json.loads((OUT/'repertoire-pages.json').read_text())
+    data=json.loads((assets/'repertoire-pages.json').read_text())
     poses=[raster(f,data['palette']) for f in data['frames']]
     frames={}
     with Path(session['movie']['source']).open('rb') as f:
