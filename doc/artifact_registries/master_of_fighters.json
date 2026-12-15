@@ -5789,7 +5789,7 @@
       "variant": "main",
       "id": "dr-social-plano-d01",
       "revision": 1,
-      "status": "candidate",
+      "status": "superseded",
       "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
       "parents": [
         "dr-social-model-sheet-cps2-alpha-cel-v04-candidate"
@@ -5811,6 +5811,37 @@
           "sha256": "be77c498395868ca33b63f166fd8c2e8dbedd9d0fdd5deb557988577bd0489c7"
         }
       ]
+    },
+    {
+      "asset_id": "dr_social",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "dr-social-plano-d02",
+      "revision": 2,
+      "status": "candidate",
+      "reason": "Ampliar o plano de luta no padrão do elenco, preservando a suspensão de sprites.",
+      "parents": [
+        "dr-social-plano-d01",
+        "dr-social-model-sheet-cps2-alpha-cel-v04-candidate"
+      ],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_dr_social_d2.docx",
+          "sha256": "e3e00dfee6211cfd0141ee9ca97d41497a6a6add6e785eda42e756104a5195d0"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-dr-social-d2.md",
+          "sha256": "cc27e2cbd8eee7c14937335931a0b715a0a61e1e2bb16baf980daf6f4c2d0cd1"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_dr_social_d2.json",
+          "sha256": "a5a0cbc3abc9e11139775524822514de7372c7b218e8510ca875fdc2ca5233ec"
+        }
+      ],
+      "supersedes": "dr-social-plano-d01"
     }
   ],
   "heads": [
@@ -6238,7 +6269,7 @@
       "asset_id": "dr_social",
       "kind": "planning_sheet",
       "variant": "main",
-      "candidate": "dr-social-plano-d01",
+      "candidate": "dr-social-plano-d02",
       "approved": null
     }
   ],

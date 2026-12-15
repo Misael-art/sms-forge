@@ -82,8 +82,8 @@ O [índice de combate](planos-de-luta-elenco.md) consolida os nove jogáveis.
 Para GD03, discutir separadamente o escudo do [Guerreiro](command-list-guerreiro-g1.md),
 as três magias de [Shinobi](command-list-shinobi-s1.md), as duas alturas
 de [Landau](command-list-landau-l1.md) e a emissão de [J.J.](command-list-jj-j1.md).
-A [D1 do Dr. Social](command-list-dr-social-d1.md) conserva o repertório de outubro.
-Controles e calibração ficam em avaliação. A suspensão de sprites continua.
+Para o [Dr. Social](command-list-dr-social-d2.md), avaliar a ampliação D2 de 15/12.
+Controles e calibração seguem em revisão. A suspensão de sprites continua.
 Os [chefes de campanha](planos-chefes-b1-b4.md) têm padrões de teste separados.
 Essas propostas substituem o rascunho genérico para discussão e não mudam
 o estado da ROM, do elenco ou das decisões de arte.
@@ -751,6 +751,24 @@ discutido e fechado individualmente na construção daquele personagem**, e só
 o arquivo de personagem selado na discussão vale como contrato. Pendências
 abertas no draft: cláusula multi-hit vs um-golpe-um-acerto, e golpes
 tela-cheia condicionados a `measure_worst_frame.py`.
+
+#### Dr. Ferdinand Social · D2 em revisão · 15/12/2026
+
+A [lista D2](command-list-dr-social-d2.md) expande os seis movimentos da
+[D1](command-list-dr-social-d1.md) para 24 ações. Doze normais cobrem três
+posturas. Um agarrão, uma esquiva, duas utilidades e dois Supers completam
+o conjunto com seis variantes das duas famílias de especiais de outubro.
+P01, B01, P02, E01, E02 e S01 mantêm seus IDs, alcance, dano, custo e tempos.
+
+A D2 propõe separar as duas pressões simultâneas pela direção lida no chão.
+Frente exata chama G01 mesmo com barra cheia. Neutro chama o Laudo Final
+com 8 MP e o jab abaixo desse custo. O Laudo só responde a contato físico
+frontal alto ou médio. O último álibi é a proposta de Super 2 após tontura
+confirmada e exige as condições de fechamento do [padrão do elenco](padrao_moveset_especiais.md).
+
+O pedido de ampliação cobre o plano. As 18 novas ações, a leitura de controle
+e os valores aguardam revisão. Permanece o [congelamento de 04/11](dr_social_ingame_freeze_20261104.md).
+As indicações antigas sobre produção visual abaixo são históricas.
 
 #### Dr. Ferdinand Social — moveset autoral aprovado (2026-10-10)
 

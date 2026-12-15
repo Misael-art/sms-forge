@@ -1,8 +1,8 @@
 # Planos de luta · cobertura do elenco
 
-Revisão de 14/12/2026 · [GDD](11-gdd.md) · [Padrão do elenco](padrao_moveset_especiais.md) · [Chefes de campanha](planos-chefes-b1-b4.md)
+Revisão de 15/12/2026 · [GDD](11-gdd.md) · [Padrão do elenco](padrao_moveset_especiais.md) · [Chefes de campanha](planos-chefes-b1-b4.md)
 
-Os nove jogáveis têm uma lista individual. Na entrada deste lote, quatro já tinham ficha completa. Faltavam os repertórios de Guerreiro, Shinobi, Landau e J.J. O Dr. Social tinha seis ações definidas e uma tabela de controle em discussão. A D1 reúne esse material. A presença na grade, uma cena de apresentação ou uma amostra corporal, por si só, não comprovam um repertório jogável.
+Os nove jogáveis têm listas individuais. O Dr. Social passa de seis ações na [D1 histórica](command-list-dr-social-d1.md) para 24 na proposta D2. A cobertura documental não implica aceite da jogabilidade.
 
 ## O que já existia
 
@@ -23,9 +23,9 @@ Cada PDF abre com a identidade e traz a lista rápida na página 4. A partir da 
 | 2 · [Shinobi S1](command-list-shinobi-s1.md) | 22 | Escolher vento, fogo ou invocação. A Boca do Sol entra apenas após a confirmação de S02. | [Word](ficha_tecnica_shinobi_s1.docx) · [PDF](../out/qa/planos_elenco_20261214/ficha_tecnica_shinobi_s1.pdf) · [Hashes](ficha_tecnica_shinobi_s1.json) |
 | 3 · [Landau L1](command-list-landau-l1.md) | 22 | Interromper a marcha e escolher a altura da flecha ou a distância da espada. | [Word](ficha_tecnica_landau_l1.docx) · [PDF](../out/qa/planos_elenco_20261214/ficha_tecnica_landau_l1.pdf) · [Hashes](ficha_tecnica_landau_l1.json) |
 | 4 · [J.J. J1](command-list-jj-j1.md) | 21 | Parar para o pulso ou atravessar o corredor com o impulso. | [Word](ficha_tecnica_jj_j1.docx) · [PDF](../out/qa/planos_elenco_20261214/ficha_tecnica_jj_j1.pdf) · [Hashes](ficha_tecnica_jj_j1.json) |
-| 5 · [Dr. Ferdinand Social D1](command-list-dr-social-d1.md) | 6 | Esperar o erro ou gastar a barra na contra-leitura do Laudo Final. | [Word](ficha_tecnica_dr_social_d1.docx) · [PDF](../out/qa/planos_elenco_20261214/ficha_tecnica_dr_social_d1.pdf) · [Hashes](ficha_tecnica_dr_social_d1.json) |
+| 5 · [Dr. Ferdinand Social D2](command-list-dr-social-d2.md) | 24 | Controlar a distância e decidir entre Laudo Final e O último álibi. | [Word](ficha_tecnica_dr_social_d2.docx) · [PDF](../out/qa/social_plano_d2/ficha_tecnica_dr_social_d2.pdf) · [Hashes](ficha_tecnica_dr_social_d2.json) |
 
-As quatro listas novas somam 86 ações e variantes. Com os seis registros de Social, são 92 fichas de ação. Os tempos indicam hipóteses para GD03. O [congelamento de Social](dr_social_ingame_freeze_20261104.md) permanece integral. A D1 conserva os três normais, dois especiais e o Laudo Final. A entrada simultânea de 1 e 2 é a [proposta V2](dr_social_two_button_proposal_v2.json) e exige decisão individual por disputar o acorde de agarrão do restante do elenco.
+As cinco propostas atuais somam 110 ações e variantes. A D2 mantém as duas famílias de especiais de Social. As seis ações anteriores continuam identificáveis. Os 18 acréscimos e o mapeamento aguardam avaliação. O [congelamento dos sprites](dr_social_ingame_freeze_20261104.md) permanece integral.
 
 ## Ensaios sugeridos após aprovação
 
@@ -33,7 +33,7 @@ As quatro listas novas somam 86 ações e variantes. Com os seis registros de So
 2. **Shinobi contra Alis.** Conferir os limites do vento e a entrada sob a invocação. Medir o comando sem áudio e conferir as 544 apresentações do [ritual R09](decisions/2026-12-13_shinobi_ritual_09_owner_approval.json) após confirmar a finalização.
 3. **Landau contra Alis.** Distinguir as duas alturas do arco e a resposta de reflexão. Testar depois a flecha baixa sob a janela do escudo de Guerreiro.
 4. **J.J. contra Alis.** Comparar a pose S03 em f12 e f13 com e sem a camada de emissão. A [amostra de corpo V6](decisions/jj-zillion-character_owner_approval.json) mantém a exposição de 7, 4, 2, 3 e 6 quadros.
-5. **Social.** Resolver em papel a prioridade do acorde e a captura elegível. A ficha não libera produção de sprites.
+5. **Social.** Conferir em papel o acorde frontal de G01 e o neutro de S01 com 7 e 8 MP. Comparar o alcance de P02 e E01, a volta inerte dos três arcos e as condições de S02. Sem retomada dos sprites.
 6. **Chefes.** Discutir os [13 padrões de campanha](planos-chefes-b1-b4.md) separadamente dos comandos dos jogáveis. A identidade B4 segue em aberto.
 
 Conferir cada par nas duas orientações e no canto. Testar comandos opostos, morte, interrupção, empate de contatos e limpeza de objetos. Provar o pior quadro e o orçamento no Emulicious antes de qualquer aceite de execução.

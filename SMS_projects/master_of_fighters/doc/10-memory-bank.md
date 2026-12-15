@@ -32,6 +32,26 @@ de 57,29 / 47,99 / 56,63 FPS, 175 perdas, 275 atrasos, zero spill.
 Sem promoção. Priorizar o atraso na troca de poses em contato e repetir
 o teste de carga antes de validar o piso de 58.
 
+## 15/12/2026 · Dr. Ferdinand Social · plano D2 em revisão
+
+[Comandos](command-list-dr-social-d2.md) · [Word local](ficha_tecnica_dr_social_d2.docx) · [PDF local](../out/qa/social_plano_d2/ficha_tecnica_dr_social_d2.pdf) · [Contrato](ficha_tecnica_dr_social_d2.json) · [Elenco](planos-de-luta-elenco.md)
+
+A candidata `dr-social-plano-d02` amplia a D1 de 6 para 24 ações. Preserva
+os seis IDs e as duas famílias de especiais. G01 usa frente + 1+2, S01
+usa 1+2 em neutro e S02 propõe O último álibi. Avaliar primeiro a troca
+de ação pela direção com 7 e 8 MP, a faixa de 32 a 45 px e o intervalo
+de f5 a f10 do Laudo. Decisões de design pendentes. A V4 é a única
+imagem na ficha. O congelamento de 04/11 continua integral. Sem alterações
+de sprites, produção de quadros, ROM ou sessão de emulador.
+
+Jupiter, Fôlego em série, reserva de 396 MiB de RAM e 120 MiB de disco.
+Conferidos 24 comandos nos dois sentidos, os dados das seis ações anteriores,
+limites de distância, tempos e 34 páginas Word/PDF a 100 dpi. Verificações
+locais em `out/qa/social_plano_d2/`. Auditoria restrita ao plano e à linhagem
+conceitual. O relatório V5 ausente dos sprites permanece fora do escopo.
+Recuperação em `.runtime/backups/mof-social-d2-20261215.tar`. A D1 e o
+pacote coletivo de 14/12 permanecem como histórico.
+
 ## 14/12/2026 · Cobertura dos nove jogáveis e dos chefes
 
 [Índice das fichas e vias locais](planos-de-luta-elenco.md) · [Padrões B1–B4](planos-chefes-b1-b4.md)
