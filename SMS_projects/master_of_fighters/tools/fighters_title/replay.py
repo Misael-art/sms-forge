@@ -246,8 +246,10 @@ def record():
     source=meta['audio_sink']+'.monitor'
     assert source.startswith('smsforge_')
     subprocess.run(['pactl','set-source-volume',source,'175%'],check=True)
-    count=1100 if journey else 1800
-    duration=1150 if journey else 2030
+    # The R3 selection and confirmation can put the first playable frame
+    # at 888. Keep a neutral tail for both complete 120-field windows.
+    count=1200 if journey else 1800
+    duration=count+50 if journey else 2030
     inputs=bytearray(count*2)
     commands=[]
     if fight:
@@ -423,6 +425,13 @@ try:
     if 'shortcuts' in sys.argv:pass
     elif movie:record()
     else:interactive()
+    if 'nominal' in sys.argv and movie and journey:
+        # Emulicious rewrites its ini on exit. Seal the actual final
+        # framebuffer with the configuration used to capture it.
+        bundle=isolated.publish(session,'final.png',P/'out/evidence/sessions')
+        ok,reason=isolated.check_bundle(bundle)
+        assert ok,reason
+        report['framebuffer_bundle']=str(bundle.relative_to(P))
 finally:
     report['closed']=isolated.close_session(session)
     report['state']=isolated.load(session)[1]['state']

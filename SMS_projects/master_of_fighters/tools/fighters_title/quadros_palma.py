@@ -46,15 +46,16 @@ def attack_report(rows, poses, source):
                 repeated_intervals_max=longest, samples=samples)
 
 
-def verify(folder):
+def verify(folder, cel_build=None):
     session=json.loads((folder/'session.json').read_text())
     assert session['closed'] and session['state']=='closed'
     gesture=folder.name=='palma_gesto'
     assets=OUT.with_name('alis_gesto') if gesture else OUT
     build='alis60_gesto' if gesture else 'alis60_forma2'
-    if folder.name.startswith('palma_cel'):
+    cel = cel_build is not None or folder.name.startswith('palma_cel')
+    if cel:
         assets=OUT.with_name('alis_cel')
-        build=folder.name.replace('palma_','alis60_')
+        build=cel_build or folder.name.replace('palma_','alis60_')
     control=json.loads((OUT.parents[1]/'qa'/build/'controle.json').read_text())
     assert session['rom_sha256']==control['rom']
     rows=list(struct.iter_unpack('>Q136s',(folder/'fight.commits').read_bytes()))
@@ -76,7 +77,7 @@ def verify(folder):
             want=poses[key]
             frames[key]=dict(pose=b[14],field=i,x=b[18],same=count(image.load(),b[18],want),opaque=len(want))
             image.save(folder/f'pose-{b[14]}.png')
-        if folder.name.startswith('palma_cel'):
+        if cel:
             moves=attack_report(rows,poses,f)
             moves.update(session=session['session'],rom=control['rom'])
             (folder/'golpes.json').write_text(json.dumps(moves,indent=2)+'\n')
@@ -109,4 +110,11 @@ if __name__=='__main__':
         assert test['repeated_intervals_max']==1
         print('OK')
     else:
-        verify(Path(sys.argv[1]))
+        import argparse
+        parser=argparse.ArgumentParser()
+        parser.add_argument('folder',type=Path)
+        parser.add_argument('--cel-build',help='Cel asset receipt for a separately named nominal replay')
+        args=parser.parse_args()
+        if args.cel_build is not None and not args.cel_build.replace('_','').isalnum():
+            parser.error('Expected a build name')
+        verify(args.folder,args.cel_build)

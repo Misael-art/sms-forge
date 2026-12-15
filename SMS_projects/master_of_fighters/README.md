@@ -10,14 +10,25 @@ esqueleto. Os manifestos de viewer são diagnósticos de arte e animação.
 
 ## Abrir a ROM oficial de desenvolvimento
 
-A **[ROM oficial v003](out/rom/master_of_fighters.sms)** abre com RetroDev
-Studio e a dedicatória. Depois de um dos cinco encontros, o J.J. divide
-a cena com o duelo de Alis e Hayato. Do clarão surge Fighters of Masters.
-No título, **1** ou **2** abre o menu. **RESET** repete a abertura.
-[Final no Emulicious](changelog/roms/build_v003/jj-titulo.mp4) ·
-[Registro da integração](doc/decisions/2026-12-13_abertura_jj_oficial.json) ·
-[Manifesto v003](changelog/roms/build_v003/build_manifest.json) ·
-[Arquivo v003](changelog/roms/build_v003/rom.sms)
+A **[ROM oficial de desenvolvimento v004](out/rom/master_of_fighters.sms)**
+inclui a Alis revisada em Palma. Mantém a entrada do estúdio, a dedicatória,
+os cinco encontros e o final do J.J. antes de Fighters of Masters.
+
+Para ver a Alis em jogo, pressione **1** no título e confirme **Arcade**
+e **Alis** com **1**. Para examinar as poses com calma, no menu inicial
+desça três opções até **Treino** e confirme a lutadora. Use **↓** para
+agachar e **↙** para a guarda baixa quando a oponente estiver à direita.
+Toque em **1** para escudo ou **2** para chute leve. Segure brevemente
+ou avance em direção ao rival e pressione o botão para o forte em pé.
+
+A integração prioriza a arte. O combate segue em teste, com quedas abaixo
+de 58 FPS e atraso da pose da espada em alguns contatos.
+[Treino no Emulicious](changelog/roms/build_v004/alis-treino.mp4) ·
+[Seleção e Arcade](out/qa/fighters_title/nominal004_arcade2/Fighters-of-Masters.mp4) ·
+[Registro e limites](doc/decisions/2026-12-15_alis_rom_v004.json) ·
+[Manifesto v004](.mddev/alis_v004_build.json) ·
+[Arquivo v004](changelog/roms/build_v004/rom.sms) ·
+[Versão anterior v003](changelog/roms/build_v003/rom.sms)
 
 Da raiz do SMSForge, abra o cartucho nominal com o lançador do projeto.
 
@@ -25,10 +36,11 @@ Da raiz do SMSForge, abra o cartucho nominal com o lançador do projeto.
 tools/sms_wrapper/run_host.sh rtk proxy SMS_projects/master_of_fighters/run.sh
 ```
 
-O `build.sh` sem argumentos compila o esqueleto. Para repetir a build
-integrada no ambiente atual, use o manifesto arquivado com `--manifest` e
-um novo destino em `out/candidates` com `--build-dir`. Se a saída local
-for apagada, a ROM aprovada permanece no histórico local de builds.
+O `build.sh` sem argumentos compila o esqueleto e pode substituir a ROM
+nominal. Para reconstruir a v004 com os insumos locais arquivados e o
+ambiente do wrapper, use `--manifest .mddev/alis_v004_build.json` e
+`--build-dir out/candidates/NOVO_ID` a partir do diretório do projeto.
+O arquivo da v004 preserva o binário, o mapa e os recibos da integração.
 [Manifesto v002](changelog/roms/build_v002/build_manifest.json) ·
 [ROM arquivada v002](changelog/roms/build_v002/rom.sms) ·
 [Histórico v001](changelog/roms/build_v001/rom.sms)

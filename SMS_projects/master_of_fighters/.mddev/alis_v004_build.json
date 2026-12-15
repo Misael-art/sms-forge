@@ -1,0 +1,110 @@
+{
+  "name": "master_of_fighters",
+  "platform": "sega_master_system",
+  "region_target": [
+    "NTSC"
+  ],
+  "toolchain": {
+    "compiler": "sdcc>=4.2",
+    "sdk": "devkitSMS",
+    "libs": [
+      "SMSlib",
+      "PSGlib"
+    ],
+    "defines": {
+      "MOF_DUEL_PILOT": 1,
+      "MOF_DUEL_HOLD": 6,
+      "MOF_DUEL_REPERTOIRE": 1,
+      "MOF_DUEL_FAST_SAT": 1,
+      "MOF_DUEL_SCENE_POSTURES": 1,
+      "MOF_DUEL_SCENE_CROSSOVER": 1,
+      "MOF_DUEL_SCENE_SPECIALS": 1,
+      "MOF_DUEL_SCENE_MIRROR": 1,
+      "MOF_ALIS_CHAPTER": 1,
+      "MOF_ALIS_RIPOSTE": 1,
+      "MOF_RULE_BANK": 39,
+      "MOF_ALIS_MAGIC": 1,
+      "MOF_MAGIC_BANK": 40,
+      "MOF_GUARDIANS_PAGE": 41,
+      "MOF_ALIS_CHOREOGRAPHY": 1,
+      "MOF_ALIS_COMBAT": 1,
+      "MOF_COMBAT_BANK": 63,
+      "MOF_ALIS_MATCHUP": 2,
+      "MOF_ALIS_FEEDBACK": 1,
+      "MOF_HAYATO_VERSUS_PILOT": 1,
+      "MOF_DUEL_BANKED_GROUND": 2,
+      "MOF_DUEL_FRAME_BUDGET": 1,
+      "MOF_HAYATO_GROUND_ATLAS": 65535,
+      "MOF_HAYATO_AIR_ATLAS": 1,
+      "MOF_HAYATO_TECHNIQUES": 3,
+      "MOF_ALIS_PROLOGUE": 1,
+      "MOF_RETRODEV_INTRO": 1,
+      "MOF_RETRODEV_INTRO_PAGE": 105,
+      "MOF_DEDICATION": 1,
+      "MOF_DEDICATION_PAGE": 106,
+      "MOF_MUNDOS_OFFICIAL": 2,
+      "MOF_ALIS_PRESS": 4
+    },
+    "include_dirs": [
+      "out/diagnostics/alis_cel",
+      "out/diagnostics/fighters_select_r3",
+      "out/diagnostics/fighters_journey",
+      "out/diagnostics/fighters_select_r2",
+      "out/diagnostics/hayato_repertoire_full_h5",
+      "out/diagnostics/alis_combate_r8_v2/panels",
+      "out/diagnostics/alis_combate_r8_v2/magic",
+      "out/diagnostics/alis_combate_r8_v2/matchup",
+      "out/diagnostics/alis_rampa_dialogo",
+      "out/diagnostics/retrodev_intro",
+      "out/diagnostics/dedicatoria-mix-v2-r2",
+      "out/diagnostics/abertura_oficial_encontros"
+    ],
+    "makesms_extra": [
+      "-pp",
+      "-mbank",
+      "out/diagnostics/alis_cel/mirror-banks.bin:0:24:2",
+      "-mbank",
+      "out/diagnostics/fighters_title/panels.bin:0:12:27",
+      "-mbank",
+      "out/diagnostics/alis_combate_r8_v2/magic/magic.bin:0:19:41",
+      "-mbank",
+      "out/diagnostics/fighters_journey/battle.bin:0:1:61",
+      "-mbank",
+      "out/diagnostics/hayato_repertoire_full_h5/hayato-ground-banks.bin:0:17:64",
+      "-mbank",
+      "out/diagnostics/alis_rampa_dialogo/prologue-banks.bin:0:24:81",
+      "-mbank",
+      "out/diagnostics/dedicatoria-mix-v2-r2/opening-banks.bin:0:4:105",
+      "-mbank",
+      "out/diagnostics/fighters_select_r3/opening-grid.bin:0:79:109"
+    ],
+    "mapper_code_banks": {
+      "SMSBANK_RULES": 39,
+      "SMSBANK_MAGIC": 40,
+      "SMSBANK_CAMERA": 62,
+      "SMSBANK_COMBAT": 63,
+      "SMSBANK_TITLE": 26,
+      "SMSBANK_JOURNEY": 60
+    },
+    "code_size_sources": [
+      "src/alis_chapter.c"
+    ]
+  },
+  "skeleton_version": 1,
+  "doc_authority": [
+    "doc/10-memory-bank.md",
+    "doc/11-gdd.md",
+    "doc/13-spec-cenas.md",
+    "doc/15-tdd.md"
+  ],
+  "gates": [
+    "build",
+    "resources",
+    "sprite_scanline",
+    "luma_floor",
+    "provenance",
+    "evidence",
+    "claims"
+  ],
+  "specialization": "fighting"
+}

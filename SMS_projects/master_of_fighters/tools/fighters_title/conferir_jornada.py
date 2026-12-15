@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 def windows(rows,start,span,count):
+    assert start>=0 and span>0 and count>0 and start+span*count<len(rows), "incomplete VDP windows"
     result=[]
     for i in range(count):
         a=start+span*i
@@ -24,7 +25,8 @@ def review(folder,baseline):
     assert record['movie']['route']['verified']
     data=(folder/'front.commits').read_bytes()
     rows=list(struct.iter_unpack('>Q38s',data))
-    assert len(rows)==1100 and all(r[14:19]==b'SMRT\x01' for _,r in rows)
+    assert len(rows) in (1100,1200) and len(rows)*2==(folder/'front.inputs').stat().st_size
+    assert all(r[14:19]==b'SMRT\x01' for _,r in rows)
     start=next(i for i,(_,v) in enumerate(rows) if v[27] in (1,2,3))
     summary=dict(rom_sha256=record['rom_sha256'],session=record['session'],
                  commits_sha256=hashlib.sha256(data).hexdigest(),
@@ -58,6 +60,12 @@ if __name__=='__main__':
     if '--self-check' in sys.argv:
         sample=[(i*20000000,bytes(30)+((65500+i)%65536).to_bytes(2,'little')) for i in range(201)]
         assert [r['fps'] for r in windows(sample,0,100,2)]==[50,50]
+        try:
+            windows(sample[:-1],0,100,2)
+        except AssertionError as exc:
+            assert str(exc)=='incomplete VDP windows'
+        else:
+            raise AssertionError('truncated replay accepted')
         print('OK')
     else:
         report=review(Path(sys.argv[1]),'baseline' in sys.argv)

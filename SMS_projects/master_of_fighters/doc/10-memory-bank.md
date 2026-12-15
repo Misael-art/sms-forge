@@ -1,5 +1,59 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · ROM oficial de desenvolvimento v004
+
+O pedido do proprietário prioriza a integração gráfica da Alis. A
+[ROM nominal](../out/rom/master_of_fighters.sms) e o [arquivo da v004](../changelog/roms/build_v004/rom.sms)
+têm SHA-256 `1b9be5118daba515b77d31022162de9870ce2ae03ae1526fbbaea2688d8c4d31`.
+[Decisão e sessões](decisions/2026-12-15_alis_rom_v004.json) ·
+[Manifesto NTSC](../.mddev/alis_v004_build.json) ·
+[Retorno à v003](../changelog/roms/build_v003/rom.sms).
+
+Foi integrado o binário de `alis60_cel_toque` após verificar as 105 entradas
+da compilação e as 32 entradas das verificações de recursos. A arte da cel4,
+o controle de toque curto e a seleção R3 já faziam parte do mesmo cartucho.
+Os 24 bancos de Alis conferem com o pacote autoral. As 392 variantes cobrem
+98 poses, duas faces e dois trajes. Os cinco encontros, o banco de Battle,
+os bancos de magia, o prólogo e a entrada do estúdio preservam os dados
+verificados na v003. Para reproduzir, seguir o README e a cadeia de deltas
+abaixo. Recuperação local dos insumos e do cartucho em
+`.runtime/backups/alis60/oficial-v004.tar` com recibo SHA-256.
+O build padrão sem argumentos ainda é o esqueleto.
+
+[Treino de Alis contra Eco](../out/qa/fighters_title/nominal004/Fighters-of-Masters.mp4)
+no Emulicious NTSC, sessão privada encerrada `cc3b23b01e244a099a5c3ef33ebeb8f9`.
+Em oito poses de chão, 7.569 pixels opacos conferiram nas posições esperadas.
+O teste de regiões da curadoria confirmou pele e apoio nas poses 0, 10 e 11.
+O teste de contato reproduziu dois campos de atraso visual na espada e
+coincidência no chute alto. A captura de seleção empacotada após a saída
+do emulador divergiu no INI. Preservar o diagnóstico e usar a sessão de
+Arcade com empacotamento antes de fechar para validar o boot.
+
+A integração de desenvolvimento não aprova a entrega. Treino com 57,46,
+52,87 e 46,97 FPS, 211 perdas, 314 atrasos e um estouro de VBlank. O mix
+capturado passou, mas a trilha Battle mantém a pendência no canal 0.
+Restam o prazo de apresentação da espada, o custo do Slash e o piso de 58
+em todas as janelas. Não herdar a validação de FPS da v003. QA em série
+no Jupiter com Fôlego, um job, 650 MiB de RAM e 850 MiB de disco na
+primeira rodada e 530 MiB de disco na repetição. Reserva de 4 e 10 GiB
+respectivamente e limite preventivo de 90 °C.
+
+[Final do J.J.](../out/qa/fighters_title/nominal004_intro2/Fighters-of-Masters.mp4)
+com 436 de 436 imagens ilustradas idênticas à v003 e 86 quadros antes
+pretos substituídos nas transições. Janelas de 59,45 e 50,92 FPS na
+primeira sessão e 59,88 e 56,93 na segunda, sem estouro observado.
+
+[Seleção e Arcade](../out/qa/fighters_title/nominal004_arcade2/Fighters-of-Masters.mp4)
+na sessão 894738edcb5e4b7a985d5530070d1f55. O primeiro combate começa
+no campo 888. Os 1.100 campos iniciais não bastaram para duas janelas
+de 120. Repetição com 1.200 campos e verificação explícita de truncamento.
+A captura ficou em 51,47 campos/s e o contador avançou 75 e 86 vezes
+nas duas janelas, ou 21,32 e 37,49 FPS em tempo real. Investigar separado
+o ritmo do host e o avanço da ROM sob carga. As cinco sessões foram
+encerradas. O pacote final do Arcade passou na verificação de boot.
+A conciliação confirmou build, pré-verificações, boot e memória.
+Manter gameplay, FPS e áudio pendentes.
+
 ## 15/12/2026 · Alis em Palma, toque e atalho do forte
 
 [ROM de teste](../out/candidates/alis60_cel_toque/rom/master_of_fighters.sms)
