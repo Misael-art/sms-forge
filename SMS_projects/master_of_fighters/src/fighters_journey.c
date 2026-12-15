@@ -164,12 +164,23 @@ static void call(uint8_t id,uint8_t x,uint8_t hold)
             SMS_loadTileMap(x,4,sky_row+x*2u,16);
             SMS_loadTileMap(x,5,sky_row+64u+x*2u,16);
         }
+#ifdef JOURNEY_CUES
+        if (id<4) {
+            if (chapter.music) PSGFrame();
+        } else {
+            /* The music deck is stopped. Each banner owns a one-shot,
+               including when the user disabled background music. */
+            if (t==4) PSGPlayNoRepeat((void *)(call_cues+call_offsets[id<=6 ? 0 : id-6]));
+            if (t>=4) PSGFrame();
+        }
+#else
         if (chapter.music) PSGFrame();
         if (t==4 && id>=4) {
             journey_psg=0xe5;
             journey_psg=id==10 ? 0xf1 : 0xf5;
         }
         if (t==9) journey_psg=0xff;
+#endif
         checkpoint(last,0);
         last=vblank_epoch;
     }
@@ -177,12 +188,16 @@ static void call(uint8_t id,uint8_t x,uint8_t hold)
 
 void mof_round_call(void)
 {
-    if (chapter.music) PSGPlayNoRepeat((void *)call_music);
     if (chapter.round==1u) {
+        if (chapter.music) PSGPlayNoRepeat((void *)call_music);
         mof_runtime_phase=13;
         call(chapter.fighter==MOF_DUEL_ALIS ? 0 : 1,5,72);
         call(chapter.fighter==MOF_DUEL_ALIS ? 2 : 3,16,72);
     }
+#ifdef JOURNEY_CUES
+    PSGStop();
+    silence();
+#endif
     mof_runtime_phase=14;
     call(3u+chapter.round,12,48);
     call(7,12,24);

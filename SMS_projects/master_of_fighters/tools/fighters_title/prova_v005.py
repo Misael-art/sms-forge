@@ -42,6 +42,8 @@ def state():
         chapter=list(ch),cel=m[84],stun=m[13],backend=ram(addr('mof_battle_backend'),1)[0])
 def snap(name):
     a=state()
+    deck=ram(addr('PSGMusicStatus'),40)
+    a.update(active=deck[0],song=int.from_bytes(deck[1:3],'little'),sfx=int.from_bytes(deck[38:40],'little'))
     report['states'][name]=a
     meta=em.capture(s,name+'.png')
     assert meta['rom_sha256']==sha
@@ -137,10 +139,6 @@ def title():
             play(30)
     else:
         play(54)
-        play(136,16)
-        play(14)
-        play(95,32)
-        play(12)
         play(84,16)
         play(50)
     a=snap('titulo')
@@ -187,6 +185,8 @@ def guardians():
         if state()['scene']==17:break
         play(1)
     a=state()
+    deck=ram(addr('PSGMusicStatus'),40)
+    a.update(active=deck[0],song=int.from_bytes(deck[1:3],'little'),sfx=int.from_bytes(deck[38:40],'little'))
     report['states']['entrada']=a
     assert a['scene']==17
     if 'av' in args:
@@ -218,19 +218,20 @@ def guardians():
     play(6)
     ch=snap('resultado')['chapter']
     assert ch[4]==1 and ch[5]==3 and ch[13]==1,ch
-s=em.start(rom,ttl=420,sms_fm='fm' in args)
-report['session']=s.name
-try:
-    title()
-    match()
-    if 'music-only' not in args:guardians()
-    if 'official' in args and 'fps' not in args:
-        bundle=em.publish(s,'luta.png' if 'music-only' in args else 'resultado.png',P/'out/evidence/sessions')
-        ok,reason=em.check_bundle(bundle)
-        assert ok,reason
-        report['bundle']=str(bundle.relative_to(P))
-finally:
-    report['cleanup']=em.close_session(s)
-    report['closed']=em.load(s)[1]['state']
-    save()
-    assert report['closed']=='closed'
+if __name__=='__main__':
+    s=em.start(rom,ttl=420,sms_fm='fm' in args)
+    report['session']=s.name
+    try:
+        title()
+        match()
+        if 'music-only' not in args:guardians()
+        if 'official' in args and 'fps' not in args:
+            bundle=em.publish(s,'luta.png' if 'music-only' in args else 'resultado.png',P/'out/evidence/sessions')
+            ok,reason=em.check_bundle(bundle)
+            assert ok,reason
+            report['bundle']=str(bundle.relative_to(P))
+    finally:
+        report['cleanup']=em.close_session(s)
+        report['closed']=em.load(s)[1]['state']
+        save()
+        assert report['closed']=='closed'

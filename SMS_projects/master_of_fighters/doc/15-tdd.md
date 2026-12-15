@@ -1,5 +1,22 @@
 # 15-tdd — master_of_fighters
 
+## V005 · Transições sonoras
+
+[Atalho na árvore de produção](../tools/fighters_title/atalho-v005.patch).
+A abertura zera o contador antes da vinheta. Somente 1305 campos completos
+habilitam a coda de J.J. No corte, a grade de texto pronta e a paleta de
+repouso entram com o tema no deslocamento 156. A leitura inicial do controle
+absorve o botão mantido.
+
+[Partituras e pacotes](../tools/fighters_title/trilhas_v005.py).
+O banco 26 contém título, grade de 640 campos e confirmação de 34 campos
+nos canais 2 e 3. Os pacotes 162–169 preservam 258 campos por versus e
+192 no porto. O banco 60 contém as falas de 144 campos e cinco efeitos.
+Cada faixa de contagem dispara o respectivo efeito no índice 4, ao publicar
+o letreiro. O tema de arena é liberado após os 156 campos da contagem.
+O P2 jogável desta revisão é Alis ou seu Eco em Palma. A fera mantém
+a mixagem anterior.
+
 ## Integração do especial e do título · v005
 
 O [perfil NTSC](../.mddev/alis_v005_build.json) reserva o banco 41 para

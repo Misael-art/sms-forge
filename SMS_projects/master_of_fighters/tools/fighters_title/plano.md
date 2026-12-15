@@ -189,3 +189,37 @@ O arquivo integrado já tem a ponte aplicada e seu SHA-256 é
 4. Para o arquivo nominal de mesmo SHA usar `official full av` e então
    [midia_v005.py](midia_v005.py) sobre o diretório de QA. Medir em sessão
    separada com `official fm fps`. A captura audiovisual não mede FPS.
+
+### V005 · trilhas e atalho
+
+O ajuste de volume do estudo `mix-v005-estudo.patch` já faz parte das fontes.
+Na árvore privada da V005 anterior, o [delta do atalho](atalho-v005.patch)
+registra as duas alterações em fontes locais. Verificar com
+`git apply --reverse --check` se já foram aplicadas. Gerar primeiro com
+[oficial_v005.py](oficial_v005.py). Os cabeçalhos e blocos integrados ficam em
+`out/diagnostics/official_v005_audio`. Conservar o arquivo da V005 anterior
+para [comparação de bancos](conferir_v005.py).
+
+O tema do título começa no byte 156 ao interromper qualquer vinheta.
+Sem corte, a partitura começa no byte zero. A seleção assume o PSG ao
+abrir a grade. A confirmação reserva tom 2 e ruído e preserva as outras
+duas vozes. O versus e o porto enviam eventos diretos pelo mesmo pacote
+das imagens. As falas usam uma segunda frase calma. Antes de ROUND,
+o reprodutor para e os quatro canais são silenciados. Cada letreiro
+dispara um efeito sem loop. A partida assume o áudio depois de LUTA!
+
+Executar [prova_trilhas_v005.py](prova_trilhas_v005.py) com a pasta da
+candidata e uma pasta inédita para cada sessão privada. Sem opções, usar
+botão 1 no estúdio. Com `heart hayato fm fps`, testar botão 2 na dedicatória,
+Hayato, FM e janelas em título, grade e arena. Usar `loops` em outra sessão
+para medir as três músicas completas no monitor isolado. Para o vídeo,
+`official movie` corta a montagem pelo botão 2 e percorre até Palma com
+entrada por campo. [Conferir os endereços PSG](conferir_trilhas_v005.py)
+com os mesmos dois diretórios e só então gerar a mídia da sessão com
+[midia_v005.py](midia_v005.py). Os WAV originais são a base de medição.
+
+[Medir as trilhas](medir_trilhas_v005.py) com as pastas de `official movie`
+e `official loops` da mesma ROM. O recorte usa os índices VDP de entrada
+de cada cena e o PCM anterior ao ganho de escuta do vídeo. Medir o combate
+Versus separadamente com `prova_v005.py` e `official fps music-only`.
+A guarda de dois controles não representa o custo da IA no Arcade.

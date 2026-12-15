@@ -134,7 +134,7 @@ def page(which):
         label(im,'PRESS BUTTON ONE OR TWO',114,6,218,11)
         d.line((24,131,231,131),12)
         d.line((95,131,160,131),4)
-        caption(im,'BETA EXPERIMENTAL V003 2026',136,10)
+        caption(im,'BETA EXPERIMENTAL V005 2026',136,10)
         caption(im,'AUTOR  MISAEL OLIVEIRA',152)
         caption(im,'ENGINE  RETRODEV STUDIO',160,5)
         caption(im,'FAN GAME - NÃO COMPRE OU VENDA',176,6)

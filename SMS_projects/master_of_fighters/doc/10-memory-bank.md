@@ -1,5 +1,43 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · V005 · Áudio da abertura ao primeiro round
+
+[ROM oficial](../out/rom/master_of_fighters.sms) · [arquivo](../changelog/roms/build_v005_audio/rom.sms) · [decisão e medições](decisions/2026-12-15_mix_final_v005.json)
+
+SHA-256 `1cd402ee3ce11f8949d3f6933b3732191dc351ef78b91f34a5be889b0600bb47`. A V005 anterior à mixagem permanece em
+[build_v005](../changelog/roms/build_v005/rom.sms). A passagem intermediária
+[build_v005_mix](../changelog/roms/build_v005_mix/rom.sms) teve atividade de
+77% na seleção e 88% em Palma. O estudo de mixagem da entrada anterior
+já está incorporado. Não reaplicar o patch.
+
+- [Do corte ao combate](../out/qa/mof_audio5/oficial/jornada-sms.mp4).
+  Botão 2 durante a montagem. O endereço do tema está ativo desde o
+  primeiro quadro visível do título. Também houve corte pelo botão 1 no
+  estúdio e pelo 2 na dedicatória. O botão mantido não abre o menu.
+  V005 aparece no rodapé. Cancelar a seleção recupera o tema do menu.
+- [Final de J.J. sem corte](../out/qa/mof_audio5/integral/abertura-sms.mp4).
+  Permanecem a coda, a pausa e o letreiro ascendente. Os dois vídeos
+  usam ganho de escuta de 8×. O monitor de medição não recebeu ganho.
+- [Eventos PSG](../out/qa/mof_audio5/oficial/decks.json). Confirmar toca
+  o arpejo. O porto e as falas antecedem cinco efeitos independentes.
+  A trilha da arena de Alis começa após LUTA! O elenco jogável atual
+  testa Alis ou Hayato como P1 e o mundo de Alis como P2.
+- [Áudio isolado](../out/qa/mof_audio5/oficial/mix.json). Atividade de
+  93,99% no título, 98,50% na seleção,
+  96,28% no confronto, 97,81% no porto,
+  96,25% nas falas e 92,43% em Palma. A contagem
+  é deliberadamente intermitente e foi verificada por endereço e quadro.
+- [Medição com FM](../out/qa/mof_audio5/desempenho/session.json).
+  Título 59,218 e 59,193 FPS. Grade
+  59,463 e 58,889 FPS. Hayato no Arcade com CPU
+  41,679 e 44,760 FPS. [Guarda Versus em PSG](../out/qa/mof_audio5/versus/session.json)
+  58,576 e 58,781 FPS. Cada janela bruta deve atingir 58.
+  Investigar o custo da CPU e a submissão das poses na luta antes de
+  aprovar desempenho geral. A ROM continua como beta de desenvolvimento.
+- SDCC e Emulicious NTSC em série no Jupiter. Folga de 20 bytes no
+  corredor, 930 campos do especial conferidos e retorno ao K.O.
+  [Guia e reprodução](../tools/fighters_title/plano.md).
+
 ## 15/12/2026 · ROM oficial de desenvolvimento v005
 
 [ROM nominal](../out/rom/master_of_fighters.sms) · [arquivo v005](../changelog/roms/build_v005/rom.sms) · [retorno à v004](../changelog/roms/build_v004/rom.sms)

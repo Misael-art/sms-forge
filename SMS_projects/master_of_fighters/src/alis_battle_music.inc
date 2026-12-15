@@ -73,8 +73,8 @@ static void battle_start(uint8_t palma)
         mof_battle_backend=BATTLE_PSG;
         SMS_mapROMBank(battle_bank);
         PSGPlay((void *)(palma ? PALMA_PSG : MOF_BATTLE_PSG));
-        /* Give the impact transients one PSG attenuation step of headroom. */
-        PSGSetMusicVolumeAttenuation(1);
+        /* Title already carries the native dynamics. Only the beast uses the old trim. */
+        PSGSetMusicVolumeAttenuation(palma ? 0 : 1);
     }
 }
 

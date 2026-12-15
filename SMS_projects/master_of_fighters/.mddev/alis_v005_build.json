@@ -46,6 +46,7 @@
       "MOF_ALGOL_OFFICIAL": 41
     },
     "include_dirs": [
+      "out/diagnostics/official_v005_audio",
       "out/diagnostics/alis_cel",
       "out/diagnostics/fighters_select_r3",
       "out/diagnostics/fighters_journey",
@@ -58,7 +59,6 @@
       "out/diagnostics/retrodev_intro",
       "out/diagnostics/dedicatoria-mix-v2-r2",
       "out/diagnostics/abertura_oficial_encontros",
-      "out/diagnostics/official_v005",
       "out/diagnostics/algol_sms04"
     ],
     "makesms_extra": [
@@ -68,7 +68,7 @@
       "-mbank",
       "out/diagnostics/fighters_title/panels.bin:0:12:27",
       "-mbank",
-      "out/diagnostics/official_v005/palma-magic.bin:0:18:42",
+      "out/diagnostics/official_v005_audio/palma-magic.bin:0:18:42",
       "-mbank",
       "out/diagnostics/fighters_journey/battle.bin:0:1:61",
       "-mbank",
@@ -78,7 +78,7 @@
       "-mbank",
       "out/diagnostics/dedicatoria-mix-v2-r2/opening-banks.bin:0:4:105",
       "-mbank",
-      "out/diagnostics/official_v005/opening-algol.bin:0:128:109"
+      "out/diagnostics/official_v005_audio/opening-algol.bin:0:128:109"
     ],
     "mapper_code_banks": {
       "SMSBANK_RULES": 39,

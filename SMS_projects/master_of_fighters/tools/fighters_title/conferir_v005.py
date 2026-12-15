@@ -20,9 +20,40 @@ def banks(data, first, n=1):
     return data[first*16384:(first+n)*16384]
 
 
-for i,n in [(2,24),(27,12),(43,17),(61,1),(64,124)]:
-    assert banks(v4,i,n) == banks(v5,i,n), (i,n)
-assert banks(v5,42) == (D/"official_v005/palma.bin").read_bytes()
+original = (P/"changelog/roms/build_v005/rom.sms").read_bytes()
+assert sha256(original).hexdigest() == "4bb511297f59a10d213f77c7d8cb1158632f6c707bf0aee570981f0f924b1012"
+if original == v5:
+    for i,n in [(2,24),(27,12),(43,17),(61,1),(64,124)]:
+        assert banks(v4,i,n) == banks(v5,i,n), (i,n)
+    assert banks(v5,42) == (D/"official_v005/palma.bin").read_bytes()
+else:
+    changed = {i for i in range(256) if banks(v5,i) != banks(original,i)}
+    print("Changed banks",sorted(changed))
+    # Growth in the fixed code shifts the addresses referenced by other banks.
+    # Only allow complete little-endian relocations by the exact linker delta.
+    relocated = {39,40,41,62}
+    assert changed <= {0,1,26,42,60,63,144,*relocated,*range(162,170)}
+    for bank in relocated:
+        old,new = banks(original,bank),banks(v5,bank)
+        i=0
+        while i<len(old):
+            if old[i]==new[i]:
+                i+=1
+                continue
+            before=int.from_bytes(old[i:i+2],"little")
+            after=int.from_bytes(new[i:i+2],"little")
+            if bank==40 and i in (0x3cb4,0x3ce1):  # _mof_dedicatoria_publish
+                assert (before,after)==(0x535,0x574)
+                i+=2
+                continue
+            assert before<after<0x8000 and after-before==0x4c, (bank,i,before,after)
+            i+=2
+    assert sum(x!=y for x,y in zip(banks(original,144),banks(v5,144))) == 8
+    assert banks(v5,42) == (D/"official_v005_audio/palma.bin").read_bytes()
+    for x,y in zip(banks(original,42),banks(v5,42)):
+        if x!=y:
+            assert x&0x90==0x90 and x&15!=15 and y==(x&0xf0)|max(0,(x&15)-2)
+    assert banks(v5,162,8) == (D/"official_v005_audio/timeline.bin").read_bytes()
 assert banks(v5,188,49) == (D/"algol_sms04/cine.bin").read_bytes()
 print("Bound banks", digest)
 if len(sys.argv)==2:

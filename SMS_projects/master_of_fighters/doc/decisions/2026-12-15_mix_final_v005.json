@@ -1,0 +1,302 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "date": "2026-12-15",
+  "decision": "integrated",
+  "scope": "development_rom_v005_audio",
+  "authority": "Pedido de recompilação da ROM oficial com título direto, rodapé V005, músicas e efeitos até o início da luta.",
+  "official_rom": "out/rom/master_of_fighters.sms",
+  "rom_sha256": "1cd402ee3ce11f8949d3f6933b3732191dc351ef78b91f34a5be889b0600bb47",
+  "archived_rom": "changelog/roms/build_v005_audio/rom.sms",
+  "previous_rom_sha256": "ac86fe64955b2ff88b4251cd12faa9cc832dffe5f7ed4872055cd438d40f6ec0",
+  "previous_rom": "changelog/roms/build_v005_mix/rom.sms",
+  "build_manifest": ".mddev/alis_v005_build.json",
+  "build_manifest_sha256": "938ea7e849e5266aca1469e022c9afe899b143b3a0aaa0467c1def359d76eb75",
+  "source_build": "out/candidates/mof_audio5/build_record.json",
+  "source_record_sha256": "9f9c59f5b99d321d60851a27476959222ac1f8eb52ee3112a6a14d2be6f77a6d",
+  "sources": {
+    "cine": "947ba8687f5c944e494d9ac8981b1b05934590060dcae3027f41b1b665dcec91",
+    "psg": {
+      "source_sha256": "0506ee3dfb98c69a30b09b0d456560990660998ce32a0827134a0f37abdfd849",
+      "frames": 1632,
+      "loop_frame": 0,
+      "bytes": 5523,
+      "writes": 4058,
+      "native_sha256": "8f6446e5de17da54df3ef0a46783f37867d999c0df6655ddbedfabe73f7dbb92",
+      "volume_steps": 2,
+      "mixed_sha256": "a647e89ac3ce853f04b8afd77717aae9adeabee53a28ed25bffc7d85996d32bf"
+    },
+    "fm": {
+      "source_sha256": "fa8285d81ccbfba39daefec797b31caf00efd880ebf55234647984d1785e3033",
+      "bytes": 6490,
+      "loop": 74,
+      "frames": 1632
+    },
+    "bank42": "41327a9bde560b247d092d75b83e31f46700276a33d8c6cd1721e6c0457eabe4",
+    "cues": {
+      "selection": {
+        "bytes": 1731,
+        "sha256": "3a19262a846a176d697daf8022f20f6bf87e94506f13605cffbf4f3fe5e74ded"
+      },
+      "chosen": {
+        "bytes": 69,
+        "sha256": "1506f3ac9603916a6743cf865cb8d024478ba587c93461892d533197f58331af"
+      },
+      "versus": {
+        "bytes": 875,
+        "sha256": "121e8464160cc442db973d7ea98fb38581a9e904cb3783243edd801a3c25c345"
+      },
+      "port": {
+        "bytes": 454,
+        "sha256": "82cf0cd2bbfc16de586334f10a7a3952264a9ef032450a9f7607662427f64e58"
+      },
+      "dialogue": {
+        "bytes": 315,
+        "sha256": "f38dbfc0c87ae59100ceecede3c3495931ca85551a119dc459d7b607ee552ad0"
+      },
+      "rounds": {
+        "bytes": 248,
+        "sha256": "827202b3d5cc6ffbbc3c68a9737f21e43cff0ade562f6e7bb08952b4f225bca2"
+      }
+    },
+    "title_changed_bytes": [
+      12915,
+      12917,
+      12919,
+      12921,
+      12923,
+      12925,
+      12927,
+      12929
+    ]
+  },
+  "replay": "out/qa/mof_audio5/piloto/session.json",
+  "session": "47854f13956248dbbe9a14db4a86af93",
+  "acceptance": {
+    "release": false,
+    "gameplay": false,
+    "fps": false,
+    "audio": false,
+    "limits": "Verificação de desenvolvimento. A atividade do áudio é medida por trecho no monitor isolado. O som dos anúncios é intencionalmente intermitente. O teste de guarda Versus e o combate Arcade com CPU têm cargas distintas. O piso de 58 FPS precisa ser atendido em cada janela para aceite de desempenho."
+  },
+  "timing": {
+    "coda_fields": 55,
+    "rest_fields": 12,
+    "rise_fields": [
+      67,
+      85
+    ],
+    "cut_theme_offset": 156,
+    "selection_fields": 640,
+    "confirm_fields": 34,
+    "vs_fields": 258,
+    "harbour_fields": 192,
+    "dialogue_fields": 144,
+    "countdown_fields": 156
+  },
+  "verification": {
+    "host": "Jupiter, Emulicious NTSC, Fôlego, uma carga por vez, reserva de RAM 4096 MiB e de disco 10 GiB",
+    "build": "out/candidates/mof_audio5/build_record.json",
+    "bound_inputs": 111,
+    "pre_gate_inputs": 33,
+    "sessions": {
+      "oficial": {
+        "id": "75940752fe6649cfba2678a84386aad8",
+        "path": "out/qa/mof_audio5/oficial/session.json",
+        "closed": "closed"
+      },
+      "voltas": {
+        "id": "68daf5d170ec43ea87aeb14e17abdc0c",
+        "path": "out/qa/mof_audio5/voltas/session.json",
+        "closed": "closed"
+      },
+      "desempenho": {
+        "id": "730ecad9df6d419ea483abe8cd2f44bd",
+        "path": "out/qa/mof_audio5/desempenho/session.json",
+        "closed": "closed"
+      },
+      "versus": {
+        "id": "a828b899a4c94e82bebb0e9329076b1b",
+        "path": "out/qa/mof_audio5/versus/session.json",
+        "closed": "closed"
+      },
+      "piloto": {
+        "id": "47854f13956248dbbe9a14db4a86af93",
+        "path": "out/qa/mof_audio5/piloto/session.json",
+        "closed": "closed"
+      },
+      "atalho": {
+        "id": "619cacd7e8fe4278bde74422dbda5f96",
+        "path": "out/qa/mof_audio5/atalho/session.json",
+        "closed": "closed"
+      },
+      "integral": {
+        "id": "12035443efd140be96b1ac986bb082fa",
+        "path": "out/qa/mof_audio5/integral/session.json",
+        "closed": "closed"
+      }
+    },
+    "bundle": "out/evidence/sessions/75940752fe6649cfba2678a84386aad8",
+    "raw_check": "out/qa/mof_audio5/piloto/campos.json",
+    "special_fields": 930,
+    "probe_corridor": "out/logs/v005_audio_corridor.json",
+    "probe_gap_bytes": 20,
+    "fps": {
+      "desempenho": {
+        "titulo_fps": [
+          59.2175468643161,
+          59.193390681178876
+        ],
+        "grade": [
+          59.463429947483654,
+          58.88886025959547
+        ],
+        "arena_fps": [
+          41.679412233489984,
+          44.75974918199922
+        ]
+      },
+      "versus": {
+        "title_fps": [
+          59.20276069233739,
+          59.23088739087048
+        ],
+        "arena_fps": [
+          58.57602087820507,
+          58.78063241773485
+        ]
+      }
+    },
+    "deck_timing": {
+      "titulo": {
+        "first": 90,
+        "fields": 178,
+        "playing": 178,
+        "pointers": [
+          32986
+        ],
+        "seconds": 1.502
+      },
+      "grade": {
+        "first": 333,
+        "fields": 396,
+        "playing": 396,
+        "pointers": [
+          41841
+        ],
+        "seconds": 5.557
+      },
+      "falas": {
+        "first": 1197,
+        "fields": 144,
+        "playing": 144,
+        "pointers": [
+          32790
+        ],
+        "seconds": 19.976
+      },
+      "contagem": {
+        "first": 1341,
+        "fields": 156,
+        "playing": 92,
+        "pointers": [
+          33105,
+          33157,
+          33199,
+          33241,
+          33283
+        ],
+        "seconds": 22.379
+      },
+      "efeitos": [
+        5,
+        53,
+        77,
+        101,
+        125
+      ]
+    },
+    "scores": {
+      "tema-titulo": {
+        "samples": 1130416,
+        "peak": 1743,
+        "active_pct": 93.99141630901288,
+        "errors": [],
+        "sha256": "2a2f5d987a915aa36ec0012c4539717de1bfa503a62082f11c98ef8e085409aa"
+      },
+      "selecao-tema": {
+        "samples": 471006,
+        "peak": 1360,
+        "active_pct": 98.50187265917603,
+        "errors": [],
+        "sha256": "32497751a8d02d4a5c1bb89dd73c464d1aa17c30bd97386f2e91c53e4f10c08e"
+      },
+      "palma-title": {
+        "samples": 1201067,
+        "peak": 1771,
+        "active_pct": 92.4348145427837,
+        "errors": [],
+        "sha256": "7160d4307a160428bd65a5e08a80204f331da23f90c8c93bf0bd0f185a77081a"
+      },
+      "versus": {
+        "samples": 189874,
+        "peak": 1678,
+        "active_pct": 96.27906976744185,
+        "errors": [],
+        "sha256": "e311452c65c96127f1d0ae8f1c533b0a7a5693e56ee7d1d54b31cea954528f0a"
+      },
+      "porto": {
+        "samples": 141302,
+        "peak": 1115,
+        "active_pct": 97.8125,
+        "errors": [],
+        "sha256": "0038e577e416d087d25716a11cf4f142aa78be4f30d6cb9e18c653b0c88737db"
+      },
+      "falas": {
+        "samples": 105976,
+        "peak": 933,
+        "active_pct": 96.25,
+        "errors": [],
+        "sha256": "7d9b1bd96e6b6491cf55d1847f350f47c4c38acfc2b15df0e73224c6352acece"
+      }
+    },
+    "levels_prior": {
+      "title": 82,
+      "palma": 84
+    },
+    "levels_first_pass": {
+      "title": 94,
+      "selection": 77,
+      "palma": 88
+    },
+    "monitor_gain_db": 0,
+    "preview_linear_gain": 8,
+    "preview": {
+      "jornada": {
+        "start": 16720,
+        "onset": 16720,
+        "gain": 8.0,
+        "frames": 1804,
+        "seconds": 30.105430718149933,
+        "sha256": "32af0b240dbb2b1a33b36b3ba8824d4621022c18e674c6a1853dd4eaa574a2d5"
+      }
+    },
+    "full_opening": {
+      "abertura": {
+        "start": 23760,
+        "onset": 23760,
+        "gain": 8.0,
+        "frames": 342,
+        "seconds": 5.707348839028424,
+        "sha256": "ca682590a364b7965a4a398d537a433537271e47560ba45690f593971d4fdcc3"
+      },
+      "musica": {
+        "start": 22320,
+        "onset": 22320,
+        "gain": 8.0,
+        "frames": 390,
+        "seconds": 6.508380255032414,
+        "sha256": "a77bcc7e934a8e4136bf5dde4731ac45409dc066518b4f9442f5b550fec658aa"
+      }
+    }
+  }
+}

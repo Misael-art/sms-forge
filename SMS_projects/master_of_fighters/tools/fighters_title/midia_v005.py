@@ -12,7 +12,7 @@ q=Path(sys.argv[1])
 s=json.loads((q/"session.json").read_text())
 assert s["closed"]=="closed"
 media={}
-for name in ("abertura","musica","guardioes"):
+for name in ("abertura","musica","guardioes","jornada"):
     if name not in s:continue
     v=s[name]["video"]
     src=Path(v["raw_rgb24"])

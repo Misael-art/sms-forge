@@ -7,6 +7,8 @@
 #include "fighters_ui.h"
 #ifdef MOF_ALGOL_OFFICIAL
 #include "title_rows.h"
+extern volatile uint16_t mof_mundos_tick;
+void mof_game_vblank(void);
 /* Preserve the last 55 fields of the J.J. cue. The theme enters on the
    first visible row after twelve silent fields. Only the lower map moves. */
 #define CODA_END 55u
@@ -142,11 +144,19 @@ static uint8_t grid_pick(uint8_t story)
     const uint8_t *record,*packet;
     for (;;) {
         mof_runtime_phase=0;
+#ifdef INTRO_COMPLETE
+        PSGSFXStop();
+        PSGStop();
+        PSGSilenceChannels();
+#endif
         menu_page(UI_GRID_PAGE);
         SMS_setBGScrollY(0);
         SMS_setSpriteMode(SPRITEMODE_NORMAL);
         SMS_useFirstHalfTilesforSprites(1);
         SMS_loadSpritePalette(ui_hud);
+#ifdef INTRO_COMPLETE
+        if (chapter.music) PSGPlay((void *)pick_theme);
+#endif
         prev=(uint8_t)SMS_getKeysStatus();
         epoch=vblank_epoch;
         first=1;
@@ -195,12 +205,19 @@ static uint8_t grid_pick(uint8_t story)
             prev=pad;
             if (!chosen) {
                 if (edge&MOF_DUEL_TWO) {
+#ifdef INTRO_COMPLETE
+                    music(0);
+#endif
                     PSGSFXPlay((void *)move_sfx,SFX_CHANNEL2);
                     return 0;
                 }
                 if (edge&MOF_DUEL_ONE) {
                     chosen=1;
+#ifdef INTRO_COMPLETE
+                    PSGSFXPlay((void *)pick_fanfare,SFX_CHANNELS2AND3);
+#else
                     PSGSFXPlay((void *)go_sfx,SFX_CHANNEL2);
+#endif
                 } else if ((edge&15u) && (pad&3u)!=3u && (pad&12u)!=12u) {
                     hayato^=1;
                     step=step<46 ? 1 : 0;
@@ -212,10 +229,13 @@ static uint8_t grid_pick(uint8_t story)
                 if (step<96) continue;
                 PSGSFXStop();
                 PSGStop();
+                PSGSilenceChannels();
                 mof_runtime_phase=0;
                 if (!story || hayato) return hayato ? MOF_DUEL_HAYATO+1u : MOF_DUEL_ALIS+1u;
                 menu_fighter(2u);
+#ifndef INTRO_COMPLETE
                 music(0);
+#endif
                 break;
             }
         }
@@ -315,6 +335,8 @@ uint8_t mof_front(void)
     uint8_t first=!chapter.target;
 #ifdef MOF_ALGOL_OFFICIAL
     uint8_t opening,step;
+    /* A button cut never replays the final chord or its delayed reveal. */
+    uint8_t cut=first && mof_mundos_tick!=INTRO_COMPLETE;
     const uint8_t *scroll;
 #endif
     uint16_t pad;
@@ -324,6 +346,9 @@ uint8_t mof_front(void)
         last_mode=0;
     }
     view=first ? TITLE : MODES;
+#ifdef MOF_ALGOL_OFFICIAL
+    SMS_setFrameInterruptHandler(mof_game_vblank);
+#endif
     mof_smrt_magic[0]='S'; mof_smrt_magic[1]='M';
     mof_smrt_magic[2]='R'; mof_smrt_magic[3]='T'; mof_smrt_schema=1;
     mof_ui_missed=0;
@@ -332,6 +357,7 @@ uint8_t mof_front(void)
     mof_vblank_end_high=0;
     mof_vblank_overrun=0;
     PSGSFXStop();
+    PSGSilenceChannels();
     SMS_setSpriteMode(SPRITEMODE_NORMAL);
     SMS_useFirstHalfTilesforSprites(1);
     SMS_setBGScrollY(0);
@@ -347,17 +373,32 @@ uint8_t mof_front(void)
             else help(sel);
         } else {
             SMS_VRAMmemsetW(0x3e00,6,256);
+#ifdef MOF_ALGOL_OFFICIAL
+            if (!cut)
+#endif
             SMS_setBGScrollY(settle[0]);
         }
 #ifdef MOF_ALGOL_OFFICIAL
-        opening=first;
+        opening=first && !cut;
         if (opening) SMS_VRAMmemsetW(0x3b80,0x094a,640);
 #endif
+#ifdef MOF_ALGOL_OFFICIAL
+        if (first || !mof_presented_frame) music(opening);
+#else
         if (first || !mof_presented_frame) music(first);
+#endif
         first=0;
         prev=(uint8_t)SMS_getKeysStatus();
         epoch=vblank_epoch;
         dirty=update=held=t=elapsed=0;
+#ifdef MOF_ALGOL_OFFICIAL
+        if (cut) {
+            /* Use the settled palette on the very first visible field. */
+            SMS_loadBGPalette(ui_cold);
+            cut=0;
+            t=40;
+        }
+#endif
         old=sel;
         for (;;) {
 #ifdef MOF_ALGOL_OFFICIAL
@@ -374,7 +415,7 @@ uint8_t mof_front(void)
                 SMS_setBackdropColor(0);
                 SMS_displayOn();
             }
-            if (!view && elapsed<sizeof(settle)) SMS_setBGScrollY(settle[elapsed]);
+            if (!view && elapsed<sizeof(settle) && t<sizeof(settle)) SMS_setBGScrollY(settle[elapsed]);
             if (dirty) {
                 row(view,old,0);
                 row(view,sel,1);
@@ -391,7 +432,7 @@ uint8_t mof_front(void)
                 shine(view,t);
             }
 #ifdef UI_CLIMAX
-            if (!view && elapsed<40u) {
+            if (!view && elapsed<40u && t<40u) {
                 if (!elapsed) SMS_loadBGPalette(ice);
                 if (elapsed==4u || elapsed==23u || elapsed==32u) SMS_loadBGPalette(arc);
                 if (elapsed==11u || elapsed==26u || elapsed==34u) SMS_loadBGPalette(ui_cold);

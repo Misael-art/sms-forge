@@ -1,5 +1,17 @@
 # 11-gdd — master_of_fighters
 
+## V005 · Do título à luta
+
+O botão 1 ou 2 durante a vinheta, a dedicatória ou a montagem vai direto
+ao título completo. A música própria entra imediatamente. Soltar o botão
+e pressionar de novo abre o menu. Sem interrupção, vale o final de J.J.
+com a pausa e a subida do texto. O rodapé identifica V005.
+
+A seleção tem tema e resposta sonora para a escolha. A música de confronto
+acompanha os dois olhares. O porto e as falas usam uma frase mais calma.
+De ROUND até LUTA! só se ouvem os sinais da contagem. O tema da arena
+do oponente entra quando os jogadores ganham controle.
+
 ## Título e arena de Palma · 15/12/2026
 
 Depois do disparo de J.J., o clarão revela apenas o logo. A música da
