@@ -165,3 +165,27 @@ mudanças de plano que reocupam a VRAM, as transferências longas ainda
 usam o vídeo desligado. O registrador de borda produz linhas azuis em
 movimento enquanto os blocos chegam. A carga inicial termina seis
 campos antes, dando ao primeiro retrato esse tempo de tela adicional.
+
+## v005 · produção sobre a v004 local
+
+Usar a árvore de produção com a versão de `tools/pack_alis_matchup.py`
+que expõe `recording_frames` e o acervo PSG e FM local. O Git isolado não
+contém a arte nem as músicas. A [ponte](ponte-v005.patch) registra somente
+as três mudanças em `src/alis_chapter.c` sobre o arquivo de produção v004
+(`a48247ac836d069e11f9b8a56a69995e246251b1282307ab2055d56dc5fc9ff5`).
+O arquivo integrado já tem a ponte aplicada e seu SHA-256 é
+`e32fc132116ad9d5fbc9eb34cb17badffaa6011eaafecae611cedeee21c96736`.
+
+1. Gerar os insumos com [oficial_v005.py](oficial_v005.py). A cena aprovada
+   fica em `out/diagnostics/algol_sms04`. O mapa usa oito intervalos de dados.
+   O empacotador local retorna sucesso mesmo quando ignora uma nona mescla.
+2. Usar o wrapper de build com [o manifesto v005](../../.mddev/alis_v005_build.json)
+   e uma pasta de candidata inédita. Executar [conferir_v005.py](conferir_v005.py)
+   passando essa pasta. Comparar os dados no próprio cartucho antes do replay.
+3. Executar [prova_v005.py](prova_v005.py) com a pasta de candidata, um destino
+   novo de QA e `full`. Repetir o verificador com o diretório de QA como
+   segundo argumento. Na luta Versus em uma rodada, o P2 deixa o P1 tonto,
+   faz o gesto final e ganha. Conferir a queda e o K.O. em Palma.
+4. Para o arquivo nominal de mesmo SHA usar `official full av` e então
+   [midia_v005.py](midia_v005.py) sobre o diretório de QA. Medir em sessão
+   separada com `official fm fps`. A captura audiovisual não mede FPS.

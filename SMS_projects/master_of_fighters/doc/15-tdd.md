@@ -1,5 +1,24 @@
 # 15-tdd — master_of_fighters
 
+## Integração do especial e do título · v005
+
+O [perfil NTSC](../.mddev/alis_v005_build.json) reserva o banco 41 para
+[o reprodutor](../src/algol.c) e 42 para a faixa de Palma. Os bancos 43–59
+permanecem no lugar, inclusive as barras do banco 48. O programa fica em
+0x8000. A janela de 0x4000 acessa os dados 188–236 e volta ao banco 1
+antes de restaurar as interrupções. O [mesmo código VDP](../tools/algol/vdp.inc)
+atende ao piloto e à luta. A vítima registrada pelo contato decide a reação
+no quadro 820. A arena mantém a posse da queda e do resultado.
+
+Na entrada do título, os quadros 0–54 completam a montagem. O sequenciador
+espera de 55 a 66. No 67, retoma a partitura e publica a primeira linha.
+De dois em dois quadros, o rodapé sobe uma linha até o quadro 85. A região
+de escrita começa em 0x3B80 e termina em 0x3DFF. O logo permanece no lugar.
+O [empacotador](../tools/fighters_title/oficial_v005.py) confere os hashes
+dos dois arquivos locais de música e do especial. A faixa dura 1.632
+quadros por volta. O teste do fluxo FM compara cada escrita até a segunda
+emenda, incluindo os registros de inicialização tocados uma única vez.
+
 ## Guardiões de Algol · componente de 15/12/2026
 
 O [piloto isolado](../tools/algol/piloto.inc) usa a ordem de `roster_encounter.h`. Na confirmação, o contato no campo 820 fixa `players[attacker ^ 1]`. Um único mapa em 0x3800 recebe conjuntos de até 14 padrões exatos e suas entradas por VBlank. As mudanças de plano usam tintas alternadas na PNT. A atuação sustentada recebe trocas locais e sprites. [Contrato](../tools/algol/README.md).

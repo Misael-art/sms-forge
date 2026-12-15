@@ -150,7 +150,7 @@ void mof_chapter_theme(uint16_t song)
 #ifdef MOF_ALIS_MATCHUP
     battle_stop();
     if (chapter.music && battle_p2==MOF_DUEL_ALIS && song==mof_presentation->battle_song) {
-        battle_start();
+        battle_start(1);
         return;
     }
 #endif
@@ -187,7 +187,7 @@ static void show_page(uint8_t page)
     SMS_mapROMBank(page);
     length=*(const uint16_t *)data;
     SMS_loadBGPalette(data+2);
-#ifdef MOF_ALIS_MAGIC
+#if defined(MOF_ALIS_MAGIC) && !defined(MOF_ALGOL_OFFICIAL)
     /* The Lutz brow tiles use a stationary gold palette during lightning. */
     if (page==MOF_GUARDIANS_PAGE+2u) SMS_loadSpritePalette((const uint8_t *)0xbff0);
 #endif

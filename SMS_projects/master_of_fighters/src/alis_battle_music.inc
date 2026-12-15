@@ -1,4 +1,11 @@
-/* Compiled only for the cartridge with the two original Battle scores. */
+/* The beast keeps Battle. The Palma arena owns Title in both backends. */
+#ifdef MOF_ALGOL_OFFICIAL
+#include "palma.h"
+#else
+#define PALMA_BANK MOF_BATTLE_BANK
+#define PALMA_PSG MOF_BATTLE_PSG
+#define PALMA_LOOP MOF_BATTLE_LOOP
+#endif
 #include "matchup.h"
 extern volatile uint8_t vblank_epoch;
 __sfr __at(0xf2) battle_audio_control;
@@ -51,8 +58,11 @@ static void battle_stop(void)
     mof_battle_backend=BATTLE_INACTIVE;
 }
 
-static void battle_start(void)
+static uint8_t battle_bank;
+
+static void battle_start(uint8_t palma)
 {
+    battle_bank=palma ? PALMA_BANK : MOF_BATTLE_BANK;
     battle_wait=0;
     battle_stamp=vblank_epoch-1u;
     if (battle_has_fm()) {
@@ -61,8 +71,8 @@ static void battle_start(void)
         mof_battle_backend=BATTLE_FM;
     } else {
         mof_battle_backend=BATTLE_PSG;
-        SMS_mapROMBank(MOF_BATTLE_BANK);
-        PSGPlay((void *)MOF_BATTLE_PSG);
+        SMS_mapROMBank(battle_bank);
+        PSGPlay((void *)(palma ? PALMA_PSG : MOF_BATTLE_PSG));
         /* Give the impact transients one PSG attenuation step of headroom. */
         PSGSetMusicVolumeAttenuation(1);
     }
@@ -79,7 +89,8 @@ static void battle_fm_frame(void)
             battle_write(*(const uint16_t *)battle_cursor);
             battle_cursor+=2;
         }
-        if (!delay) battle_cursor=(const uint8_t *)MOF_BATTLE_LOOP;
+        if (!delay) battle_cursor=(const uint8_t *)
+            (battle_bank==PALMA_BANK ? PALMA_LOOP : MOF_BATTLE_LOOP);
     } while (!delay);
     battle_wait=delay-1u;
 }
@@ -89,7 +100,7 @@ static void battle_music_frame(void)
     uint8_t now=vblank_epoch, ticks=now-battle_stamp;
     SMS_saveROMBank();
     battle_stamp=now;
-    SMS_mapROMBank(MOF_BATTLE_BANK);
+    SMS_mapROMBank(battle_bank);
     while (ticks--) {
         if (mof_battle_backend==BATTLE_FM) battle_fm_frame();
         else PSGFrame();

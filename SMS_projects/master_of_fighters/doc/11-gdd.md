@@ -1,5 +1,13 @@
 # 11-gdd — master_of_fighters
 
+## Título e arena de Palma · 15/12/2026
+
+Depois do disparo de J.J., o clarão revela apenas o logo. A música da
+montagem conclui sua frase. Após uma pausa de 12 quadros, o tema do título
+entra junto com a primeira linha do rodapé. Os botões 1 e 2 continuam
+ativos durante a entrada. No porto de Palma, o combate usa **Title** de
+*Phantasy Star*. A aparição da fera no prólogo conserva **Battle**.
+
 ## Guardiões de Algol · direção de 15/12/2026
 
 A reação é sempre do oponente real. Os nove IDs da apresentação têm desenhos de impacto próprios, inclusive Alis para espelho. O atacante fornece o efeito, corte ou pulso. A queda pertence à luta. A cena usa planos sustentados com movimentos locais. [Ficha da candidata](../tools/algol/README.md).

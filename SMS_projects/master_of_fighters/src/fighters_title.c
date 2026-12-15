@@ -5,6 +5,21 @@
 #include "SMSlib.h"
 #include "PSGlib.h"
 #include "fighters_ui.h"
+#ifdef MOF_ALGOL_OFFICIAL
+#include "title_rows.h"
+/* Preserve the last 55 fields of the J.J. cue. The theme enters on the
+   first visible row after twelve silent fields. Only the lower map moves. */
+#define CODA_END 55u
+#define RISE_START (CODA_END+12u)
+static void rise(const uint8_t *map)
+{
+    UNSAFE_SMS_VRAMmemcpy128(0x3b80,map);
+    UNSAFE_SMS_VRAMmemcpy128(0x3c00,map+128);
+    UNSAFE_SMS_VRAMmemcpy128(0x3c80,map+256);
+    UNSAFE_SMS_VRAMmemcpy128(0x3d00,map+384);
+    UNSAFE_SMS_VRAMmemcpy128(0x3d80,map+512);
+}
+#endif
 
 enum { TITLE, MODES, SETTINGS };
 enum { ARCADE, STORY, VERSUS, TRAINING, OPTIONS };
@@ -65,8 +80,10 @@ static void particles(uint8_t view,uint8_t index,uint8_t t)
         SMS_addSprite(59u+(t&127u),7,dx);
         SMS_addSprite(184u-(t&127u),42,3u-dx);
     } else {
-        SMS_addSprite(6u+dx,115,4);
-        SMS_addSprite(242u-dx,115,5);
+        if (!index) {
+            SMS_addSprite(6u+dx,115,4);
+            SMS_addSprite(242u-dx,115,5);
+        }
         SMS_addSprite(24u+((t+37u)&127u),11,dx);
         SMS_addSprite(218u-(t&127u),89,3u-dx);
         SMS_addSprite((uint8_t)(t<<1),50,dx);
@@ -296,6 +313,10 @@ uint8_t mof_front(void)
 {
     uint8_t view,sel,old,edges,prev,epoch,elapsed,t,dirty,update,held;
     uint8_t first=!chapter.target;
+#ifdef MOF_ALGOL_OFFICIAL
+    uint8_t opening,step;
+    const uint8_t *scroll;
+#endif
     uint16_t pad;
     if (first) {
         chapter.music=1;
@@ -328,6 +349,10 @@ uint8_t mof_front(void)
             SMS_VRAMmemsetW(0x3e00,6,256);
             SMS_setBGScrollY(settle[0]);
         }
+#ifdef MOF_ALGOL_OFFICIAL
+        opening=first;
+        if (opening) SMS_VRAMmemsetW(0x3b80,0x094a,640);
+#endif
         if (first || !mof_presented_frame) music(first);
         first=0;
         prev=(uint8_t)SMS_getKeysStatus();
@@ -335,7 +360,13 @@ uint8_t mof_front(void)
         dirty=update=held=t=elapsed=0;
         old=sel;
         for (;;) {
+#ifdef MOF_ALGOL_OFFICIAL
+            step=elapsed-RISE_START;
+            scroll=opening && step<=18u && !(step&1u) ? title_rows+((uint16_t)step<<5) : 0;
+            particles(view,opening && elapsed<RISE_START+19u ? 1u : sel,t);
+#else
             particles(view,sel,t);
+#endif
             SMS_waitForVBlank();
             if (elapsed && (uint8_t)(vblank_epoch-epoch)!=1u) ++mof_ui_missed;
             epoch=vblank_epoch;
@@ -351,14 +382,23 @@ uint8_t mof_front(void)
                 dirty=0;
             }
             if (update) { values(); update=0; }
-            SMS_copySpritestoSAT();
-            shine(view,t);
+#ifdef MOF_ALGOL_OFFICIAL
+            if (scroll) rise(scroll);
+            else
+#endif
+            {
+                SMS_copySpritestoSAT();
+                shine(view,t);
+            }
 #ifdef UI_CLIMAX
             if (!view && elapsed<40u) {
                 if (!elapsed) SMS_loadBGPalette(ice);
                 if (elapsed==4u || elapsed==23u || elapsed==32u) SMS_loadBGPalette(arc);
                 if (elapsed==11u || elapsed==26u || elapsed==34u) SMS_loadBGPalette(ui_cold);
             }
+#endif
+#ifdef MOF_ALGOL_OFFICIAL
+            if (!opening || elapsed<CODA_END || elapsed>=RISE_START)
 #endif
             if (chapter.music) PSGFrame();
             PSGSFXFrame();

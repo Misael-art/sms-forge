@@ -1,6 +1,37 @@
 /* These exposures play only after the deciding cut connects. */
 #include "../inc/alis_magic.h"
 #include "magic_cine.h"
+#ifdef MOF_ALGOL_OFFICIAL
+#include "../inc/roster_encounter.h"
+void mof_algol_play(uint8_t target);
+
+void mof_magic_victory(void)
+{
+    SMS_saveROMBank();
+    uint8_t target=mof_magic.target_fighter;
+    /* The duel and the encounter use opposite numbering for the first pair. */
+    if (target==MOF_DUEL_HAYATO) target=MOF_ENCOUNTER_HAYATO;
+    else if (target==MOF_DUEL_ALIS) target=MOF_ENCOUNTER_ALIS;
+    PSGStop(); PSGSFXStop(); PSGSilenceChannels();
+    battle_stop();
+    SMS_waitForVBlank();
+    SMS_disableLineInterrupt();
+    SMS_displayOff();
+    SMS_setSpriteMode(SPRITEMODE_NORMAL);
+    SMS_useFirstHalfTilesforSprites(1);
+    SMS_VDPturnOnFeature(VDPFEATURE_LEFTCOLBLANK);
+    SMS_setBGScrollY(0);
+    SMS_VRAMmemset(0x3800,0,0x700);
+    SMS_mapROMBank(MOF_ALGOL_DATA);
+    SMS_VRAMmemcpy(0,(const void *)0x8000,56*32);
+    SMS_mapROMBank(MOF_ALGOL_OFFICIAL);
+    mof_algol_play(target);
+    mof_magic.scene=mof_magic.finisher=0;
+    SMS_setBGScrollX(0);
+    mof_chapter_theme(mof_presentation->result_song);
+    SMS_restoreROMBank();
+}
+#else
 /* PSG volume DAC. The panel remains visible; the VDP interrupt stays enabled. */
 __sfr __at(0x7f) magic_psg;
 static void magic_voice(void)
@@ -119,3 +150,4 @@ void mof_magic_victory(void)
     mof_chapter_reaction(mof_magic.target_fighter,41,prepare_laconian_cut,draw_laconian_cut);
     mof_magic.scene=mof_magic.finisher=0;
 }
+#endif

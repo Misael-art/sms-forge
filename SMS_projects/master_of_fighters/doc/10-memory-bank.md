@@ -1,5 +1,41 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · ROM oficial de desenvolvimento v005
+
+[ROM nominal](../out/rom/master_of_fighters.sms) · [arquivo v005](../changelog/roms/build_v005/rom.sms) · [retorno à v004](../changelog/roms/build_v004/rom.sms)
+
+SHA-256 `4bb511297f59a10d213f77c7d8cb1158632f6c707bf0aee570981f0f924b1012`.
+[Decisão e sessões](decisions/2026-12-15_algol_rom_v005.json) ·
+[montagem sobre a produção v004](../tools/fighters_title/plano.md#v005--produção-sobre-a-v004-local).
+Os 111 insumos de compilação e 33 entradas de pré-validação conferiram.
+O corredor C770–C7F8 ficou com 20 bytes de folga. A leitura da auditoria
+usou a saída de pré-processamento do SDCC com uint8_t resolvido para
+unsigned char e declarações extern idênticas à definição deduplicadas.
+
+- [Disparo e título](../out/qa/mof_v005/oficial3/abertura-sms.mp4).
+  O rodapé sobe entre os quadros 208 e 226 do vídeo. O texto mantém o
+  desenho anterior com V003, que não identifica a revisão do arquivo.
+- [Combate em Palma](../out/qa/mof_v005/oficial3/musica-sms.mp4).
+  O original Title foi medido em PSG e o caminho FM também foi exercitado.
+  Battle continua no banco 61 para a fera.
+- [Guardiões de Algol](../out/qa/mof_v005/oficial3/guardioes-sms.mp4).
+  No Versus de uma rodada, Eco vence Alis. Nove marcos coincidem pixel a
+  pixel com o piloto. Nos [930 campos](../out/qa/mof_v005/jogo4/campos.json)
+  o contador avança sem saltos ou estouros. A queda e o K.O. retornam à luta.
+
+[Tempos de execução](../out/qa/mof_v005/desempenho/session.json) acima
+de 58 FPS nas duas janelas por trecho em título, guarda e especial. A guarda
+não comprova o pior caso da luta. Continuam abertas as pendências da v004
+para golpes comuns. Os vídeos têm ganho de escuta de 8×. A auditoria usa
+o PCM original. O especial passa com 91% de atividade. Nas
+[voltas completas](../out/qa/mof_v005/voltas/session.json) de título e Palma,
+82% e 84% ficaram abaixo dos 90%. O ajuste adicional de volume está em
+`tools/fighters_title/mix-v005-estudo.patch`, separado do cartucho até
+recompilação e nova prova em sessão privada. A reserva de RAM do Fôlego
+impediu esse segundo ajuste. Para retomar, aplicar o delta sobre a v005,
+gerar novamente os bancos e rodar o perfil em um diretório novo.
+Recuperação local em `.runtime/backups/alis60/oficial-v005.tar` com recibo.
+
 ## 15/12/2026 · Guardiões de Algol, planos sustentados
 
 [Candidata de 1 MiB](../out/candidates/algol_sms04/rom/master_of_fighters.sms) · SHA-256 `e5a79d11483ad5adc65b90630f8b08f7afc3566e467060fd9f5a181ba80990dc` · [Vídeo](../out/qa/algol_sms04/Guardioes-de-Algol-SMS.mp4) · [Nove defensores](../out/qa/algol_sms04_roster/defensores.png) · [Método](../tools/algol/README.md). Esta revisão substitui a prova e544aca. Sem Hades. Captura no Emulicious NTSC com 930 campos sem saltos nem derrames registrados. As [janelas de desempenho](../out/qa/algol_sms04/fps.json) mediram 59,626289 e 59,624041 FPS. Áudio e [marcas de atuação](../out/qa/algol_sms04/timing.json) passaram nas verificações. As duas sessões privadas foram encerradas. Revisão artística pendente. O jogo oficial v004 continua intacto. O especial ainda precisa da chamada após acerto e da volta à arena.
