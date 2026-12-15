@@ -1,0 +1,103 @@
+{
+  "asset_id": "reiki-black-belt-model-sheet-v02",
+  "status": "candidate_pending_owner_review",
+  "character": "REIKI",
+  "sequence": 1,
+  "revision": 2,
+  "style_id": "CPS2-Alpha-Cel",
+  "franchise": "Black Belt",
+  "platform_era": "Sega Master System   ·   Master of Fighters",
+  "status_label": "V02   /   EM REVISÃO",
+  "layout": {
+    "art_x": 200,
+    "art_y": 120,
+    "view_labels": [
+      {
+        "text": "FRENTE",
+        "center_x": 342
+      },
+      {
+        "text": "PERFIL DIREITO",
+        "center_x": 648
+      },
+      {
+        "text": "COSTAS",
+        "center_x": 956
+      },
+      {
+        "text": "ROSTO  /  ¾",
+        "center_x": 1364
+      },
+      {
+        "text": "POSE-ASSINATURA  /  DIRETO",
+        "center_x": 1928
+      }
+    ],
+    "view_label_y": 859,
+    "ruler_units": 8,
+    "ruler_top": 161,
+    "ruler_bottom": 826,
+    "ruler_x": 104,
+    "baseline_start_x": 152,
+    "baseline_end_x": 1090,
+    "baseline_label": "LINHA DE APOIO COMUM"
+  },
+  "cards": [
+    {
+      "title": "Documento / estilo",
+      "body": "Ficha de personagem   ·   CPS2-Alpha-Cel   ·   Catálogo 01\nStreet Fighter Zero (Alpha)   ·   Arcade CPS-2   ·   Anos 1990\nBengus é a referência de arte conceitual da Capcom. Ilustração do projeto via ImageGen."
+    },
+    {
+      "title": "Traço",
+      "body": "Ilustração digital com contorno escuro e linhas internas mais finas.\nMarcar a sobreposição das lapelas e a tensão das mangas no cotovelo.\nO nó da faixa define o centro do corpo."
+    },
+    {
+      "title": "Morfologia",
+      "body": "Ombros largos, cintura marcada e pernas longas.\nA manga termina no cotovelo. A barra da calça deixa o tornozelo livre.\nNo soco, o braço estendido prolonga a linha do ombro."
+    },
+    {
+      "title": "Sombra e luz",
+      "body": "Luz alta e frontal. Recortar a sombra sob a franja, o queixo e as mangas.\nUsar planos largos nas dobras do quimono marfim.\nSeparar as pontas da faixa preta do tecido claro nas duas pernas."
+    },
+    {
+      "title": "Biotipo",
+      "body": "Atlético, com musculatura definida e apoio firme dos pés descalços.\nNo direto, flexionar a perna dianteira e estender a de trás.\nRecolher o outro punho até a cintura e manter o olhar na linha do golpe."
+    },
+    {
+      "title": "Escala relativa",
+      "body": "H corresponde à distância do topo do crânio ao queixo, sem o volume do cabelo.\nCerca de 8 H na vista frontal. Frente, perfil e costas usam a mesma escala.\nO detalhe do rosto tem ampliação própria."
+    },
+    {
+      "title": "Paleta por material   /   SMS",
+      "body": "Quimono   ·   Pele   ·   Faixa e cabelo   ·   Punhos\nProposta CRAM em hexadecimal, da esquerda para a direita.",
+      "chip_labels": [
+        "$2F",
+        "$2A",
+        "$1B",
+        "$06",
+        "$00",
+        "$15",
+        "$16",
+        "$01"
+      ],
+      "chips": [
+        "#ffffaa",
+        "#aaaaaa",
+        "#ffaa55",
+        "#aa5500",
+        "#000000",
+        "#555555",
+        "#aa5555",
+        "#550000"
+      ]
+    },
+    {
+      "title": "Fundo e alinhamento",
+      "body": "Fundo marfim liso. A linha de apoio une as três vistas em repouso.\nConferir a altura da faixa, dos punhos e da barra da calça entre as vistas.\nA pose de ação mostra a transferência de peso."
+    },
+    {
+      "title": "Identidade visual",
+      "body": "Reiki   ·   Black Belt   ·   Edição ocidental\nCabelo escuro curto, sobrancelhas retas e expressão concentrada.\nQuimono marfim, faixa preta e ataduras vinho nos punhos."
+    }
+  ]
+}

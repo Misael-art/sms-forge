@@ -1,5 +1,31 @@
 # 10-memory-bank — master_of_fighters
 
+## 14/12/2026 · Fichas de Lucia e Reiki
+
+As duas candidatas locais usam o formulário CPS2-Alpha-Cel de 2400 × 1440.
+A régua estima a altura em cabeças. O compositor mantém a escala das vistas
+e centraliza o código CRAM sobre cada amostra.
+
+| Ficha local | ID da candidata no registro | SHA-256 |
+| --- | --- | --- |
+| [Lucia V3](../data/source_art/concept_art/lucia_psychic_world/review_drafts/model_sheet_v3/Lucia_Model_Sheet_V3.png) | `lucia-psychic-world-model-sheet-v03` | `ca7999978a6325568e6e3a6a1acaa31ad12a2dca95c0147dfba19a12b19c4471` |
+| [Reiki V2](../data/source_art/concept_art/karateka_black_belt/review_drafts/model_sheet_v2/Reiki_Model_Sheet_V2.png) | `reiki-black-belt-model-sheet-v02` | `db353a92efa781cc2a4f9152b5eb25e9d8c8c62dfb811c377cfaf261c73fe55a` |
+
+Lucia mantém as quatro figuras da V2 e ganha um retrato do ESP Booster.
+Reiki usa uma nova ilustração a partir da V1, com detalhe do rosto em vez
+da guarda e soco direto na quinta vista. As aprovações continuam restritas
+aos conceitos anteriores. As duas revisões aguardam parecer independente
+e decisão do proprietário. Nenhuma mudança na ROM.
+
+No Jupiter, composição serial com 5,4 GiB disponíveis e 278 GiB livres.
+Apoios alinhados por ficha, 20 amostras verificadas e saída anterior idêntica
+no teste de compatibilidade. O checklist conferiu os hashes e 13 eixos por
+ficha. O recorte de seis entradas do registro confere. A auditoria global
+continua bloqueada pela ausência de `conversion_report_61_pose_v5.json` do
+Dr. Social. Recuperar a fonte histórica antes da promoção.
+Cópia local verificada em `.runtime/backups/mof-fichas-lucia-reiki-20261214.tar`.
+
+
 ## 14/12/2026 · Alis em Palma e revisão do som PSG
 
 [ROM de diagnóstico](../out/candidates/alis60_forma2/rom/master_of_fighters.sms)

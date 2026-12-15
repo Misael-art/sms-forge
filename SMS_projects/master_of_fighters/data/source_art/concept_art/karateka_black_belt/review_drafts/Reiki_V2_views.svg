@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="720" viewBox="0 0 2000 720">
+  <defs>
+    <image id="source" width="1774" height="887" xlink:href="model_sheet_v2/reiki_v2_fonte_imagegen.png"/>
+    <clipPath id="front"><rect width="312" height="862"/></clipPath>
+    <clipPath id="profile"><rect x="315" width="185" height="862"/></clipPath>
+    <clipPath id="back"><rect x="505" width="292" height="862"/></clipPath>
+    <clipPath id="portrait"><path d="M798 100H1212V655L1150 792H798Z"/></clipPath>
+    <clipPath id="action"><path d="M1213 100H1774V862H1155V795L1213 655Z"/></clipPath>
+  </defs>
+  <rect width="2000" height="720" fill="#f7f4ed"/>
+  <use xlink:href="#source" clip-path="url(#front)" transform="translate(13 -3) scale(.84)"/>
+  <use xlink:href="#source" clip-path="url(#profile)" transform="translate(106 -2) scale(.84)"/>
+  <use xlink:href="#source" clip-path="url(#back)" transform="translate(203 -2) scale(.84)"/>
+  <use xlink:href="#source" clip-path="url(#portrait)" transform="translate(184 -57) scale(.98)"/>
+  <use xlink:href="#source" clip-path="url(#action)" transform="translate(498 -3) scale(.84)"/>
+</svg>
