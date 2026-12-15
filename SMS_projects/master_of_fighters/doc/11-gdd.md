@@ -53,15 +53,26 @@ tem [aprovação audiovisual na revisão 09](decisions/2026-12-13_shinobi_ritual
 A invocação e as falas em português são originais. A escolha da magia e
 dos comandos na luta continua em aberto.
 
-## Plano de golpes de Reiki · proposta R1
+## Plano de golpes de Reiki · R1 aprovado
 
-Reiki (Black Belt) disputa a curta distância com jab, direto e chute frontal.
-A [lista de comandos R1](command-list-reiki-r1.md) propõe duas decisões para
-GD03. O Chute Relâmpago só libera a segunda extensão após um acerto limpo.
-O direto que sucede ao jab encerra a combinação, enquanto o direto isolado
-pode encadear o especial. O primeiro ensaio previsto é P02 contra Alis na
-Cena 02. A V1 orienta a identidade. A ficha e os valores aguardam decisão
-do proprietário e prova em luta.
+O proprietário [aprovou as 22 ações](decisions/reiki-black-belt-plano-r01_owner_approval.json)
+da [R1 de Reiki](command-list-reiki-r1.md) em 14/12/2026. O direto após o jab
+encerra a sequência. Isolado, permite um especial. O Chute Relâmpago só
+estende a segunda vez após acerto limpo. Para GD03, ensaiar primeiro o
+Direto de Base P02 contra Alis na Cena 02. A V1 orienta a identidade.
+Balanceamento, atlas e desempenho em luta aguardam prova.
+
+## Plano de luta de Lucia · proposta L1
+
+A [ficha de Lucia](command-list-lucia-l1.md) traduz as cinco áreas de
+*Psychic World* e as nove funções do ESP Booster em 26 ações e variantes.
+Lucia controla a média distância. Ice Blast marca o chão. Se Fire Shot
+alcançar a marca antes do rival, a chama dá lugar à coluna de vapor.
+O rival pode destruir o cristal com um baixo. O Super 2 evoca o resgate
+de Cecile e conclui com um chute aéreo na arena. Comandos diretos preservam
+o fluxo do duelo. Ensaiar primeiro Psionic Blast e a reflexão de Alis em
+ambas as orientações. A arte de referência é a V2 aprovada. O plano L1
+aguarda decisão do proprietário.
 
 ## Revisão de combate R8
 
@@ -440,8 +451,8 @@ pendente**. Não transformar seus tempos herdados em números de combate.
 | Hayato | `katana_cut`, `diagonal_slash`, `scroll_fire`, `iai_dash`: corte diagnóstico não sela esses IDs nem suas propriedades. |
 | Joe | `quick_punch`, `low_lunge`, `shuriken`, `wood_body`: conciliar fonte/identidade e decidir kit, especialmente invulnerabilidade. |
 | Social | `cane_jab`, `rapier_thrust`, `occult_boomerang`, `duel_pistol`: proposta antiga superada pela direção individual de 10/10; não criar aliases automáticos. |
-| Karateca | `jab`, `cross`, `flying_kick`, `lightning_kick`: derivar atuação própria; multi-hit permanece aberto. |
-| Psychic World | `wand_swing`, `sweep`, `psychic_orb`, `teleport_backhit`: equipamento e poderes não selados. |
+| Reiki (Black Belt) | `jab`, `cross`, `flying_kick`, `lightning_kick`: o segundo contato de E05 exige acerto limpo na R1. |
+| Lucia (Psychic World) | `wand_swing`, `sweep`, `psychic_orb`, `teleport_backhit`: hipóteses históricas. A L1 parte do ESP Booster e da palma aberta. |
 | Alis | `dagger`, `kick`, `energy_wave`, `dodge_counter`: reconciliar espada/escudo; energia e invulnerabilidade não aprovadas. |
 | Ninja Master | `clone_dash`, `shuriken_cloud`, `shadow_grab`: pistas, instâncias, captura e multi-hit pendentes. |
 | Dracula | `bats`, `mist_tp`, `life_drain`: capacidades, recursos e contrajogo pendentes. |

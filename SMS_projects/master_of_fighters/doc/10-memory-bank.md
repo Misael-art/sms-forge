@@ -1,11 +1,31 @@
 # 10-memory-bank — master_of_fighters
 
-## 14/12/2026 · Plano de golpes de Reiki · R1
+## 14/12/2026 · Lucia · Plano de luta L1 em revisão
+
+[Comandos e fontes](command-list-lucia-l1.md) · [Word local](ficha_tecnica_lucia_l1.docx) · [PDF local](../out/qa/lucia_plano_l1/ficha_tecnica_lucia_l1.pdf) · [Contrato](ficha_tecnica_lucia_l1.json)
+
+A candidata `lucia-psychic-world-plano-l01` parte da V2 aprovada.
+V3 visual e L1 de combate aguardam decisões separadas. Cinco áreas e nove
+funções do ESP Booster orientam 26 ações e variantes. A coluna de vapor é
+uma adaptação para o duelo. Após a decisão sobre L1, começar com E01
+contra a reflexão de Alis. Conferir alcance, erro, guarda e troca de lado.
+Sem mudança em assets de jogo ou ROM.
+
+No Jupiter, exportação em série com Fôlego (320 MiB de RAM, 120 MiB de
+disco). A auditoria de ficha confirmou 34 páginas idênticas a 100 dpi,
+texto e imagem da V2. Conferidos IDs, comandos espelhados e os 100 quadros
+do desfecho. Registro de Reiki e Lucia conferido em oito entradas e 22
+arquivos. A verificação global continua interrompida no relatório de
+conversão V5 do Dr. Social. Evidência local em `out/qa/lucia_plano_l1/`
+e cópia verificada em `.runtime/backups/mof-lucia-l1-reiki-r1.tar`.
+
+## 14/12/2026 · Plano de golpes de Reiki · R1 aprovado
 
 [Lista de comandos](command-list-reiki-r1.md) · [Word R1 local](ficha_tecnica_reiki_r1.docx) · [PDF R1 local](../out/qa/reiki_plano_r1/ficha_tecnica_reiki_r1.pdf) · [Contrato de hashes](ficha_tecnica_reiki_r1.json)
 
-A candidata local `reiki-black-belt-plano-r01` usa o conceito V1 aprovado
-e reserva a V2 para revisão visual. As 22 ações são propostas. O confronto
+O proprietário [aprovou as 22 ações do plano R1](decisions/reiki-black-belt-plano-r01_owner_approval.json).
+O registro `reiki-black-belt-plano-r01` mantém o conceito V1 aprovado.
+A revisão visual V2 e o balanceamento seguem pendentes. O confronto
 de abertura da prova será o direto P02 contra Alis, em ambos os sentidos.
 Revisar a entrada por pressão, o alcance e o segundo contato condicional de
 E05 antes de desenhar o atlas. Nenhuma alteração na ROM.
