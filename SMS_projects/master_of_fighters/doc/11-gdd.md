@@ -62,7 +62,7 @@ estende a segunda vez após acerto limpo. Para GD03, ensaiar primeiro o
 Direto de Base P02 contra Alis na Cena 02. A V1 orienta a identidade.
 Balanceamento, atlas e desempenho em luta aguardam prova.
 
-## Plano de luta de Lucia · proposta L1
+## Plano de luta de Lucia · L1 aprovado
 
 A [ficha de Lucia](command-list-lucia-l1.md) traduz as cinco áreas de
 *Psychic World* e as nove funções do ESP Booster em 26 ações e variantes.
@@ -71,8 +71,22 @@ alcançar a marca antes do rival, a chama dá lugar à coluna de vapor.
 O rival pode destruir o cristal com um baixo. O Super 2 evoca o resgate
 de Cecile e conclui com um chute aéreo na arena. Comandos diretos preservam
 o fluxo do duelo. Ensaiar primeiro Psionic Blast e a reflexão de Alis em
-ambas as orientações. A arte de referência é a V2 aprovada. O plano L1
-aguarda decisão do proprietário.
+ambas as orientações. A arte de referência é a V2 aprovada. O proprietário
+[aprovou o plano L1](decisions/lucia-psychic-world-plano-l01_owner_approval.json)
+em 14/12/2026. A aprovação cobre o repertório e a encenação proposta.
+Valores e comportamento no controle ainda precisam de calibração.
+
+## Planos individuais da Cena 02 · 14/12/2026
+
+O [índice de combate](planos-de-luta-elenco.md) consolida os nove jogáveis.
+Para GD03, discutir separadamente o escudo do [Guerreiro](command-list-guerreiro-g1.md),
+as três magias de [Shinobi](command-list-shinobi-s1.md), as duas alturas
+de [Landau](command-list-landau-l1.md) e a emissão de [J.J.](command-list-jj-j1.md).
+A [D1 do Dr. Social](command-list-dr-social-d1.md) conserva o repertório de outubro.
+Controles e calibração ficam em avaliação. A suspensão de sprites continua.
+Os [chefes de campanha](planos-chefes-b1-b4.md) têm padrões de teste separados.
+Essas propostas substituem o rascunho genérico para discussão e não mudam
+o estado da ROM, do elenco ou das decisões de arte.
 
 ## Revisão de combate R8
 
@@ -408,7 +422,7 @@ roster abaixo; classe de peso não redefine biotipo.
 | Joe Musashi | Ninja de proporção humana esguia, massa de membros usada como referência morfológica. Disciplina/economia de gesto são hipóteses de atuação. | Roster cita Shinobi; decisão visual posterior aceita Joe/Takashi de Shadow Dancer SMS com acentos amarelos, registrada no memory bank e no lineage do conceito. A direção de campanha de 01/11 fixa Shadow Dancer SMS; nome exibido e continuidade de combate ainda precisam fechamento. Traje clássico de Shinobi é alterno registrado. Cão, clones, substituição invulnerável e shuriken do draft não são moveset autorizado. | Hipótese de mobilidade/engano distinta de arma laser. Fonte agora fixada: Shadow Dancer SMS; três magias autorizadas como direção na seção inicial. Nome exibido e contratos competitivos pendentes; preservar imagem aprovada. |
 | Dr. Ferdinand Social | Humano, psicólogo investigativo; adulto esguio, grisalho, óculos de latão, casaco azul/ciano. Metódico e preciso, sem transformação vampírica ou controle mental. | Master of Darkness SMS + [model sheet v4](decisions/dr_social_model_sheet_cps2_alpha_cel_v04_owner_approval.json). Bengala romba, rapieira e bumerangue de aço formam o kit aprovado; violeta só no bumerangue. Armas listadas no original não autorizam novos golpes. | Duelista de alcance médio que pune erro de distância. Bengala é assinatura; luva/bota são suporte; rapieira e bumerangue os dois especiais; Laudo Final é contra-leitura. Direção aprovada em 10/10; contratos abaixo. |
 | Karateca de Black Belt | Artista marcial; nome próprio e biotipo final não decididos. Hipótese: atuação direta, base e transferência de peso claras, sem imitar o jab investigativo de Social como identidade inteira. | Black Belt SMS conforme roster. Versão japonesa não autoriza importar identidade/lore por associação. Sem concept aprovada localizada para este personagem; armas e energia projetada não autorizadas. | Papel de curta distância a discutir. Nenhum dos quatro golpes do draft, inclusive multi-hit, está fechado. |
-| Bruxa de Psychic World | Artes marciais e capacidades psíquicas no GDD; personalidade, nome e morfologia final pendentes. Hipótese: concentração legível antes de liberar poder, em vez de gestos idênticos aos espadachins. | Psychic World SMS. Não há concept aprovada localizada. O rótulo “bruxa” e o draft não autorizam varinha, teleporte, magia específica ou traje novo. | Papel psíquico a discutir com fonte e dono; sem dois especiais fechados. Não encomendar orbe/teleporte como se já aprovados. |
+| Lucia (Psychic World) | Assistente de Knavik. Concentração visível no olhar e nas mãos. | [Identidade V2 aprovada](decisions/lucia-psychic-world-model-sheet-v02_owner_approval.json). | Controle de espaço e ESP Booster aprovados no [plano L1](command-list-lucia-l1.md). |
 | Alis Landale | Jovem heroína, proporções humanas sem leitura chibi. Atuação proposta: determinação e guarda com escudo, não comportamento de tanque. | Phantasy Star SMS, [concept v4](decisions/alis-landale-concept-v04_owner_approval.json): família magenta/índigo/marfim, cabelo castanho-dourado, espada curta e escudo leve registrados. Referência cromática não aprova magia ou rolamento invulnerável. | Hipótese: alternar proteção e tomada de espaço próxima, distinguindo-se do compromisso pesado do Guerreiro. Moveset e personalidade detalhada ainda não selados. |
 | Landau | Jovem adulto do norte, sem barba/bigode; túnica verde, couro e calça azul. Hipótese de atuação: firmeza e atenção à distância, sem envelhecer/engrossar o corpo por classe pesada. | Lord of the Sword SMS/manual US conforme [concept v1](decisions/landau-concept-v01_owner_approval.json) e memory bank: espada, arco e aljava. Sprite lateral é referência; pose de luta precisa autoria. Escudo, coroa e raio solar do draft não estão aprovados. | Distinção potencial: decisão de distância entre espada e arco, sem atribuir munição ou novos golpes. Papel/moveset pendentes. |
 | J.J. | Jovem esguio e ágil, uniforme vermelho/magenta e proteções claras, cabelo azul. Atuação aceita da amostra: preparar a arma, executar uma ação e recolher à guarda. | Zillion II SMS rege identidade/cores/mecânicas; anime só esclarece figurino. [Aceite atual](decisions/jj-zillion-character_owner_approval.json): concept v5/fonte v6, Zillion longa, baixa, angular navy/cyan proporcional ao corpo; seis desenhos sem FX. Prancha Waku Waku 7 aprovada rege a correção específica da arma, não mecânicas. | Mobilidade/laser de médio alcance são proposta. Amostra aceita não emite projétil e não causa dano. Armorater, coronhada e demais ações continuam pendentes na [ficha](jj/jj_character_design.md). |
@@ -681,7 +695,7 @@ Não é cenário ilustrado final nem round jogável.
 | 03 | Shinobi (ID `joe_musashi`; nome exibido pendente) | Shadow Dancer SMS — decisão de 01/11 | três magias como direção; traje clássico do 1º Shinobi permanece alterno registrado, sem importar seu moveset |
 | 04 | Dr. Ferdinand Social | Master of Darkness (US: Demon Sword) | psicólogo vitoriano caça-vampiros; NÃO se transforma em vampiro (correção do dono 2026-10-03) — arsenal do original: bengala, rapier, faca, machado + pistola, bombas, boomerang |
 | 05 | Karateca de Black Belt | Black Belt (JP: Geki Shitou) | sem nome oficial — o projeto pode batizá-lo |
-| 06 | Bruxa de Psychic World | Psychic World | artes marciais + magia psíquica |
+| 06 | **Lucia** (ID `witch_psychic_world`) | Psychic World (Master System) | Assistente de laboratório, usuária do ESP Booster. Plano L1 aprovado. |
 | 07 | Alis Landale | Phantasy Star | heroína; side sci-fi/fantasy do roster |
 | 08 | Landau | Lord of the Sword | jovem adulto; guerreiro do norte com espada e arco (manual US); sprites originais em vista lateral, poses devem ser retrabalhadas para luta |
 | 09 | J.J. | Zillion II: The Tri Formation (Master System) | jogo ancora identidade, cores e mecânicas; model sheet do anime foi consultado apenas para corrigir o figurino, por pedido do dono; lutador ágil com pistola laser Zillion; Tri-Formation/Armorater pode inspirar mobilidade, ainda em proposta |
@@ -693,8 +707,8 @@ O dono adicionou J.J. à escalação em 2026-10-04 e especificou **Zillion II pa
 |---|------|-------|------|
 | B1 | Ninja Master | Shinobi | chefe final |
 | B2 | Count Dracula | Master of Darkness | chefe final |
-| B3 | Luter | Phantasy Star | chefe final de PS1 |
-| B4 | Dark Force (Dark Falz) | Phantasy Star II | a confirmar: Dark Falz é o chefe final de **PS2**, não de PS1 |
+| B3 | Luter | Phantasy Star | Rótulo do projeto. Conciliar com Lassic antes de fechar a identidade. |
+| B4 | Dark Force (Dark Falz) | Encarnação a decidir | [Darkfalz também aparece no primeiro título](https://www.pscave.com/ps1/walkthrough.shtml). Fonte de campanha pendente em GD03. |
 
 ## Personagens explicitamente NÃO registrados (fora até nova decisão)
 - Alex Kidd continua fora do elenco jogável. A direção de 01/11 autoriza somente
@@ -717,8 +731,8 @@ O dono adicionou J.J. à escalação em 2026-10-04 e especificou **Zillion II pa
   em controle físico e da cadência alvo60/piso58.
 - **specials**: meta histórica de 2 especiais por personagem, sujeitos a aceite
   individual. Shinobi tem exceção explícita de três magias na direção de 01/11.
-  Rapieira/bumerangue de Social seguem seu contrato; capacidades de Hayato e
-  Psychic World ainda exigem discussão própria. Especiais recebem comandos
+  Rapieira/bumerangue de Social seguem seu contrato; consultar a lista individual de
+  Hayato e o plano L1 aprovado de Lucia. Especiais recebem comandos
   e orçamento de sprite/scanline medido, sem promover sugestões a moveset.
 - **guard**: defesa alta/baixa com bloqueio visível (faísca de guard),
   dano de chip-documentado; Ninja Master e demais chefes usam guard IA para

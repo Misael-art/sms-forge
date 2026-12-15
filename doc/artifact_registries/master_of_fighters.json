@@ -5614,6 +5614,203 @@
           "sha256": "197f10007aa5b26c9e14929c9c1c8d844533b766b3c590496871285ca354ab8f"
         }
       ]
+    },
+    {
+      "asset_id": "witch_psychic_world",
+      "variant": "main",
+      "kind": "concept",
+      "id": "lucia-psychic-world-model-sheet-v02",
+      "revision": 2,
+      "status": "approved",
+      "parents": [],
+      "reason": "Identidade visual e prancha conceitual V2 de Lucia para a revisão 03 do storyboard.",
+      "files": [
+        {
+          "path": "data/source_art/concept_art/lucia_psychic_world/review_drafts/model_sheet_v2/Lucia_Model_Sheet_V2.png",
+          "sha256": "68b203f27ba74183bfc979ad79a59af5b27c4ecc51bbd09ef258e7821ae4e45e",
+          "role": "image"
+        }
+      ],
+      "decision": {
+        "path": "doc/decisions/lucia-psychic-world-model-sheet-v02_owner_approval.json",
+        "sha256": "123aab612472cf83c33cf21e2d8dcc0ad940fc31e6f4adc69710f0da8be22119"
+      }
+    },
+    {
+      "asset_id": "witch_psychic_world",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "lucia-psychic-world-plano-l01",
+      "parents": [
+        "lucia-psychic-world-model-sheet-v02"
+      ],
+      "status": "approved",
+      "revision": 1,
+      "reason": "Planejamento do duelo da Cena 02 a partir de Psychic World no Master System.",
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_lucia_l1.docx",
+          "sha256": "f9b4e096ae6356720cc2889ab63b2e69dd87d5c6c05c84a42fa1c2e2e96f34a2"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-lucia-l1.md",
+          "sha256": "4d2b86a4aa6d1fb2ae413fac65da2a88aa241af0b42942ced8cf0957d0bd9e68"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_lucia_l1.json",
+          "sha256": "6d3238e14712fa49075f21da8a5727172f9d987abd5d35fad7e1d3910ecc22fc"
+        }
+      ],
+      "decision": {
+        "path": "doc/decisions/lucia-psychic-world-plano-l01_owner_approval.json",
+        "sha256": "8890700fd17476804c484aee82cc12f66540d7044204fa099afbd84efdf2ea88"
+      }
+    },
+    {
+      "asset_id": "ga_warrior",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "guerreiro-plano-g01",
+      "revision": 1,
+      "status": "candidate",
+      "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
+      "parents": [
+        "ga-warrior-concept-v02-sms-palette"
+      ],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_guerreiro_g1.docx",
+          "sha256": "b3247fdadd6528ac86037d04b7ec1086555e01e5a2d450f64727c73d0745d082"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-guerreiro-g1.md",
+          "sha256": "f0596d9357b28eb962c411f6ce39b09a9e39fd4f35bd6f5d0548c27df2812ac7"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_guerreiro_g1.json",
+          "sha256": "9be7eac8ad3bc4bbcae5a46e197e3e42ec78729f36a8489ab7482404d73693a7"
+        }
+      ]
+    },
+    {
+      "asset_id": "joe_musashi",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "shinobi-plano-s01",
+      "revision": 1,
+      "status": "candidate",
+      "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
+      "parents": [],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_shinobi_s1.docx",
+          "sha256": "83b5a98f5d4c7c6b12abb89265e9873a1afd192a72015d7dd26cf4d4a70f6d0d"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-shinobi-s1.md",
+          "sha256": "46922fc7cb82370cc0c580aad1ec3ea24454d4b3d83571f7c931e96a565462a9"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_shinobi_s1.json",
+          "sha256": "d386365182a87469c5b54a2a6fde40a5c4987b4737d96b6a913abc6cadaa22e2"
+        }
+      ]
+    },
+    {
+      "asset_id": "landau",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "landau-plano-l01",
+      "revision": 1,
+      "status": "candidate",
+      "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
+      "parents": [
+        "landau-concept-v01"
+      ],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_landau_l1.docx",
+          "sha256": "e59e199d0da0bd02248344ce1618d534051051edf49cbadeab7c5a2ea78dd2a2"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-landau-l1.md",
+          "sha256": "f288963792a0c533a4c4079cea5dcce0a00ace4ce896a5e26915e6d2658fe117"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_landau_l1.json",
+          "sha256": "cbe44426bb5c0db708787fe4087acf530e841493c43c7ab3c613ebc9273099e8"
+        }
+      ]
+    },
+    {
+      "asset_id": "jj_zillion_ii",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "jj-plano-j01",
+      "revision": 1,
+      "status": "candidate",
+      "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
+      "parents": [
+        "jj-zillion-ii-concept-v05"
+      ],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_jj_j1.docx",
+          "sha256": "ea26f14ff5049f065bcaac133c1b33ce0719136488a13f49ab3fda309e0c8d13"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-jj-j1.md",
+          "sha256": "5fe560f6293fbc6e5858017f22222db94e4a1a8fe96a2eb0a21881efa2e43b6d"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_jj_j1.json",
+          "sha256": "a540dce44322c525e0d2f647d8bc3cb7bd0f7f8107ac445fcc0553a10e165fb6"
+        }
+      ]
+    },
+    {
+      "asset_id": "dr_social",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "id": "dr-social-plano-d01",
+      "revision": 1,
+      "status": "candidate",
+      "reason": "Ficha de duelo na Cena 02. Planejamento individual sem integração.",
+      "parents": [
+        "dr-social-model-sheet-cps2-alpha-cel-v04-candidate"
+      ],
+      "files": [
+        {
+          "role": "document",
+          "path": "doc/ficha_tecnica_dr_social_d1.docx",
+          "sha256": "cd597cb97e1c1fe4236208a5808221d7a40a204b1507681520c8cd322fb2c097"
+        },
+        {
+          "role": "command_list",
+          "path": "doc/command-list-dr-social-d1.md",
+          "sha256": "f187b87f3090a63d654b80c5ca98ff6c6cb00259181744580707e3df2ed0919b"
+        },
+        {
+          "role": "contract",
+          "path": "doc/ficha_tecnica_dr_social_d1.json",
+          "sha256": "be77c498395868ca33b63f166fd8c2e8dbedd9d0fdd5deb557988577bd0489c7"
+        }
+      ]
     }
   ],
   "heads": [
@@ -5993,6 +6190,55 @@
       "kind": "planning_sheet",
       "variant": "owner-production-freeze",
       "candidate": "dr-social-owner-production-freeze-v01",
+      "approved": null
+    },
+    {
+      "asset_id": "witch_psychic_world",
+      "variant": "main",
+      "kind": "concept",
+      "approved": "lucia-psychic-world-model-sheet-v02",
+      "candidate": null
+    },
+    {
+      "asset_id": "witch_psychic_world",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "approved": "lucia-psychic-world-plano-l01",
+      "candidate": null
+    },
+    {
+      "asset_id": "ga_warrior",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "candidate": "guerreiro-plano-g01",
+      "approved": null
+    },
+    {
+      "asset_id": "joe_musashi",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "candidate": "shinobi-plano-s01",
+      "approved": null
+    },
+    {
+      "asset_id": "landau",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "candidate": "landau-plano-l01",
+      "approved": null
+    },
+    {
+      "asset_id": "jj_zillion_ii",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "candidate": "jj-plano-j01",
+      "approved": null
+    },
+    {
+      "asset_id": "dr_social",
+      "kind": "planning_sheet",
+      "variant": "main",
+      "candidate": "dr-social-plano-d01",
       "approved": null
     }
   ],

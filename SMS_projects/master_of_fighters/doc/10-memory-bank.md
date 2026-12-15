@@ -32,14 +32,34 @@ de 57,29 / 47,99 / 56,63 FPS, 175 perdas, 275 atrasos, zero spill.
 Sem promoção. Priorizar o atraso na troca de poses em contato e repetir
 o teste de carga antes de validar o piso de 58.
 
-## 14/12/2026 · Lucia · Plano de luta L1 em revisão
+## 14/12/2026 · Cobertura dos nove jogáveis e dos chefes
+
+[Índice das fichas e vias locais](planos-de-luta-elenco.md) · [Padrões B1–B4](planos-chefes-b1-b4.md)
+
+Quatro planos novos em avaliação individual. Guerreiro G1 com 21 ações,
+Shinobi S1 com 22, Landau L1 com 22 e J.J. J1 com 21. Social D1 reúne seis
+ações da direção aprovada. Entrada V2 e números são hipóteses. O desenho
+in-game continua congelado. A proposta de Shinobi preserva os 544 campos
+do ritual 09. O pulso de J.J. separa a leitura do corpo V6 do objeto novo.
+Os 13 padrões de chefes são hipóteses de IA. B4 ainda exige decidir a
+encarnação. Não alterar o elenco pelo rascunho antigo de 12 entradas.
+
+Jupiter, Fôlego, uma exportação por vez, 396 MiB de RAM e 120 MiB de disco
+reservados. Cinco pares Word e PDF, 132 páginas, texto, imagens das pranchas
+e comparação a 100 dpi. Evidências em `out/qa/planos_elenco_20261214/`.
+Recuperação local em `.runtime/backups/mof-planos-elenco-20261214.tar`.
+A auditoria global ainda para no relatório V5 do Dr. Social. Sem mudança
+de ROM ou aceite de balanceamento. Próximo ensaio após aprovação do G1
+é o escudo de partida contra Fire simples e duplo de Alis.
+
+## 14/12/2026 · Lucia · Plano de luta L1 aprovado
 
 [Comandos e fontes](command-list-lucia-l1.md) · [Word local](ficha_tecnica_lucia_l1.docx) · [PDF local](../out/qa/lucia_plano_l1/ficha_tecnica_lucia_l1.pdf) · [Contrato](ficha_tecnica_lucia_l1.json)
 
-A candidata `lucia-psychic-world-plano-l01` parte da V2 aprovada.
-V3 visual e L1 de combate aguardam decisões separadas. Cinco áreas e nove
+O proprietário [aprovou o plano L1](decisions/lucia-psychic-world-plano-l01_owner_approval.json).
+A referência visual continua na V2. A V3 aguarda revisão. Cinco áreas e nove
 funções do ESP Booster orientam 26 ações e variantes. A coluna de vapor é
-uma adaptação para o duelo. Após a decisão sobre L1, começar com E01
+uma adaptação para o duelo. Começar a prova de combate com E01
 contra a reflexão de Alis. Conferir alcance, erro, guarda e troca de lado.
 Sem mudança em assets de jogo ou ROM.
 

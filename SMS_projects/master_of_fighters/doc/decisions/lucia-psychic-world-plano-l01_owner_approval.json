@@ -1,0 +1,29 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "artifact_id": "lucia-psychic-world-plano-l01",
+  "character_id": "witch_psychic_world",
+  "scope": "planning_sheet",
+  "decision": "approved",
+  "actor_role": "owner",
+  "actor": "project_owner",
+  "date": "2026-12-14",
+  "source_note": "O proprietário respondeu “Aprovado. Registre o plano de luta da Lucia”.",
+  "approval_scope": "Plano L1 de Lucia com 26 ações e variantes, incluindo Vapor de Ice Field e o desfecho de Cecile. A prancha V2 continua como referência. A V3, a calibração, os sprites e a ROM mantêm avaliações próprias.",
+  "files": [
+    {
+      "role": "document",
+      "path": "doc/ficha_tecnica_lucia_l1.docx",
+      "sha256": "f9b4e096ae6356720cc2889ab63b2e69dd87d5c6c05c84a42fa1c2e2e96f34a2"
+    },
+    {
+      "role": "command_list",
+      "path": "doc/command-list-lucia-l1.md",
+      "sha256": "4d2b86a4aa6d1fb2ae413fac65da2a88aa241af0b42942ced8cf0957d0bd9e68"
+    },
+    {
+      "role": "contract",
+      "path": "doc/ficha_tecnica_lucia_l1.json",
+      "sha256": "6d3238e14712fa49075f21da8a5727172f9d987abd5d35fad7e1d3910ecc22fc"
+    }
+  ]
+}

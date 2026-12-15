@@ -1,0 +1,29 @@
+{
+  "schema": "character_sheet_v1",
+  "character": "Shinobi",
+  "edition": "S1",
+  "docx": {
+    "path": "doc/ficha_tecnica_shinobi_s1.docx",
+    "sha256": "83b5a98f5d4c7c6b12abb89265e9873a1afd192a72015d7dd26cf4d4a70f6d0d"
+  },
+  "pdf": {
+    "path": "out/qa/planos_elenco_20261214/ficha_tecnica_shinobi_s1.pdf",
+    "sha256": "bac7ecdd07ee340cb9379efbf97e91d2fcbe3a44fbc94ab872578dd43effd62d"
+  },
+  "figures": {
+    "1": {
+      "blip": "983e58e159d44f3b8d9bb41baf4b2e856e08e6d3764ae6e28d30db401f9ae1f1"
+    }
+  },
+  "reference": {
+    "path": "data/source_art/sprite_studies/joe_musashi_shadow_dancer_sms/joe_musashi_shadow_dancer_model_user_approved.png",
+    "sha256": "983e58e159d44f3b8d9bb41baf4b2e856e08e6d3764ae6e28d30db401f9ae1f1"
+  },
+  "command_list": {
+    "path": "doc/command-list-shinobi-s1.md",
+    "sha256": "46922fc7cb82370cc0c580aad1ec3ea24454d4b3d83571f7c931e96a565462a9"
+  },
+  "scope": "Proposta S1. As três magias seguem a direção do GDD. O uso competitivo do ritual é novo. O rótulo Shinobi preserva o ID joe_musashi. Nome final ainda em aberto. Sem ajudante controlável.",
+  "actions": 22,
+  "pages": 30
+}

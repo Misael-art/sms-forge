@@ -1,0 +1,29 @@
+{
+  "schema": "character_sheet_v1",
+  "character": "Dr. Ferdinand Social",
+  "edition": "D1",
+  "docx": {
+    "path": "doc/ficha_tecnica_dr_social_d1.docx",
+    "sha256": "cd597cb97e1c1fe4236208a5808221d7a40a204b1507681520c8cd322fb2c097"
+  },
+  "pdf": {
+    "path": "out/qa/planos_elenco_20261214/ficha_tecnica_dr_social_d1.pdf",
+    "sha256": "a530b82154901ad139eac159189e2ff776d2d639718e9aa02c1b473c85098b95"
+  },
+  "figures": {
+    "1": {
+      "blip": "ddce2f5a302dd679610c1b0eb915ce10718a5df852f80e4a78af18db33426644"
+    }
+  },
+  "reference": {
+    "path": "data/source_art/concept_art/dr_social/dr_social_model_sheet_cps2_alpha_cel_v4.png",
+    "sha256": "ddce2f5a302dd679610c1b0eb915ce10718a5df852f80e4a78af18db33426644"
+  },
+  "command_list": {
+    "path": "doc/command-list-dr-social-d1.md",
+    "sha256": "f187b87f3090a63d654b80c5ca98ff6c6cb00259181744580707e3df2ed0919b"
+  },
+  "scope": "D1 reúne o repertório aprovado em outubro. Comandos da proposta V2, tempos, consequências e custo exato aguardam decisão. Sprites congelados desde 04/11. Estudo exclusivo de design.",
+  "actions": 6,
+  "pages": 14
+}
