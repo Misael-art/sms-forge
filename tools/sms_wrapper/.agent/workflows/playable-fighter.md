@@ -125,6 +125,59 @@ e [decisão sobre o Dr. Social](../../../../SMS_projects/master_of_fighters/doc/
 Esses caminhos são exemplos da fábrica central. Em projeto materializado,
 consultar a raiz central do SMSForge para abrir o exercício.
 
+## Continuidade do lutador
+
+Use este recorte ao retomar um lutador ou estrear uma ação. Resolva primeiro
+uma troca completa junto de um rival. Conserve para a próxima revisão o
+mesmo enquadramento, a mesma distância inicial e os mesmos bytes de entrada.
+Abra a [régua de desenho](../skills/sms-fighter-direction.md#quando-agachar-parece-aumentar-o-corpo),
+o [teste de pressão](../skills/sms-fight-input-proof.md#quando-um-forte-parece-carregar)
+e a [prova de texto e cor](../skills/sms-visual-excellence.md#texto-fonte-e-páginas-do-mesmo-mundo)
+conforme a dúvida. No fechamento use a [revisão de experiência](../skills/sms-gameplay-experience-review.md#revisão-de-luta).
+
+O perfil `sms_fighter_continuity_v1` tem dois recortes independentes.
+Na raiz do checkout, com o ambiente do wrapper, reproduza os
+[exemplos de Alis](../../../../doc/curation/evidence/2026-12-15_alis)
+se os artefatos locais do consumidor estiverem disponíveis.
+
+```sh
+w=tools/sms_wrapper
+d=doc/curation/evidence/2026-12-15_alis
+p=SMS_projects/master_of_fighters
+"$w/run_host.sh" rtk proxy python3 "$w/audit_fighter_continuity.py" --self-check
+"$w/run_host.sh" rtk proxy python3 "$w/audit_fighter_continuity.py" --project-root "$p" --require poses --manifest "$d/poses.json"
+"$w/run_host.sh" rtk proxy python3 "$w/audit_fighter_continuity.py" --project-root "$p" --require strikes --manifest "$d/toques.json"
+```
+
+| Recorte | Como preparar a próxima prova | O que volta ao produtor |
+|---|---|---|
+| S6, `poses` | Defina canvas e regiões na vista aprovada. Em cada PNG com SHA, mude só a origem [x,y] de cada janela. Use [largura,altura] fixas, RGB opaco e intervalos inclusivos para quantidade, largura, altura ou última linha. Separe planos, rostos encobertos e poses aéreas. | Aumento na largura local, perda de cor ou sola deslocada. Cores vizinhas iguais contaminam a medida. Isole o material e confira a imagem composta. |
+| S8, `strikes` | Exporte a sessão encerrada, entrada binária P1/P2 intercalada por campo e eventos de pressão de uma porta. Em Alis use `tools/fighters_title/conferir_toque.py` do consumidor. Defina no contrato os casos e intervalos de início e pose ativa relativos à borda zero-based. Para contato observado, fixe também `active_minus_contact`. | Comando perdido, repetido ou trocado, leve indevido, ordem incorreta ou atraso. Valor positivo indica pose depois do contato. Sem amostra, a coincidência fica sem prova. |
+
+O formato da porta usa bits 16 e 32 para os botões. O exportador lista
+uma borda por transição de nenhum botão para algum, mantém os tempos em
+campos VDP e registra `moves`, `attack`, `windup`, `active`, `contact`,
+`premature` e `wrong_light`. O legado sem `port` refere-se a P1. Use
+o perfil só em golpes simples de preparação distinta. Separe as magias,
+multihits e antecipações intencionalmente compartilhadas. O auditor confere
+os eventos exportados e os bytes de entrada. Ainda é preciso rever a sonda,
+o framebuffer, o estado do defensor e a janela ativa com `audit_duel_contacts.py`
+nos consumidores compatíveis. A primeira pose ativa pode anteceder o toque.
+
+Na calibração, `antes.json` deve apontar a prévia incorreta e
+`depois.json` e `atalho.json` devem acusar respectivamente +2 e +5 na
+espada. `toques.json` cobre só a decisão e apresentação de 13 pressões.
+Revise o motivo exato de cada reprovação. Uma falha de arquivo não reproduz
+o defeito. Os limites desses exemplos descrevem o material arquivado.
+Registre as metas da próxima revisão antes de capturar a candidata.
+
+No handoff do consumidor, registre uma linha por problema com pose ou
+comando, fonte e SHA, ROM e sessão, campo da primeira divergência, resultado
+esperado e observado, causa confirmada ou hipótese, correção e próximo
+teste. Preserve uma amostra boa e uma ruim. Se o botão for reconhecido e
+a pose atrasar, investigue a publicação antes de redesenhar ou mexer no
+limiar. Leve as janelas de FPS e o pior VBlank ao checkpoint de produto.
+
 ## Ensaio de uma troca completa
 
 Direção escolhe um ataque do GDD e especifica o que o jogador deve perceber

@@ -1,0 +1,57 @@
+{
+  "schema": "sms_fighter_continuity_v1",
+  "strikes": {
+    "rom": "e7369271fa131873cf180e74def76529adcca5ac39aa4d8fe1f09c335b6c3520",
+    "port": 1,
+    "session": {
+      "path": "out/qa/fighters_title/palma_cel4/session.json",
+      "sha256": "2f9627c8eea63e9ac89834708b5dc2329a3295aae0b4f89e4e8c5450ee60c45f"
+    },
+    "trace": {
+      "path": "out/qa/fighters_title/palma_cel4/toques.json",
+      "sha256": "e2f6c8303acda1e38e100882f269da67a1770cc59f375c4dd10d0615ef8a87d5"
+    },
+    "pad": {
+      "path": "out/qa/fighters_title/palma_cel4/front.inputs",
+      "sha256": "e87929cdb507842f51b93bc29ce220f88bfed9b44c27fae0c46018d0a1bb6b59"
+    },
+    "cases": [
+      {
+        "start": 570,
+        "keys": 16,
+        "held_vdp": 18,
+        "move": 1,
+        "attack_vdp": [
+          0,
+          8
+        ],
+        "active_vdp": [
+          0,
+          17
+        ],
+        "active_minus_contact": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 818,
+        "keys": 32,
+        "held_vdp": 22,
+        "move": 3,
+        "attack_vdp": [
+          0,
+          8
+        ],
+        "active_vdp": [
+          0,
+          25
+        ],
+        "active_minus_contact": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

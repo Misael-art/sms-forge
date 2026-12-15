@@ -26,6 +26,17 @@ registre atraso entrada→reação→impacto/resultado separadamente de taxa mé
 Um contador de ISR não prova que a lógica/render terminou a cada deadline.
 Parecer de agente não é playtest com público nem valida aceitação de mercado.
 
+## Revisão de luta
+
+Reproduza o mesmo roteiro A/B em velocidade normal e sem legendas. Marque
+quando reconheceu a força e onde esperou o contato. Só então coteje vídeo,
+entradas e sonda no [ensaio do lutador](../workflows/playable-fighter.md#continuidade-do-lutador).
+Separe no parecer a pose falsa, o atraso até decidir, o atraso até mostrar
+e a recuperação. Revise o leve mesmo quando o objetivo era melhorar o forte.
+Teste se o defensor pode agir no intervalo que encerra o combo e se o HUD
+zera a sequência quando a defesa volta. Verifique o custo em FPS com ambos
+os atores, HUD e efeitos. Um atalho que ganha quadros pode perder legibilidade.
+
 ## Saída
 
 Bloco de domínio de `independent_quality_review`. Cada finding cita

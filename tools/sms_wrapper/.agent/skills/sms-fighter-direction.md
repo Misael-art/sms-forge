@@ -75,6 +75,35 @@ da medição estão na [curadoria de pouso e materiais](../../../../doc/curation
    ou gesto retorna à fonte autoral. Código pode gerar diagramas e medir
    pixels; personagens e cenários finais exigem a proveniência artística da fábrica.
 
+## Quando agachar parece aumentar o corpo
+
+Faça uma tira com guarda, descida, agachamento, defesa baixa, extensão,
+retorno e subida, no mesmo palco e zoom. Repita para salto, queda e retomada
+com a raiz marcada. Preserve o espaço vazio à volta da figura. Ajustar cada
+recorte à altura da célula aumenta justamente as poses comprimidas.
+
+1. Tire do model sheet a distância olho–queixo, o volume do crânio sem a
+   franja, a largura do punho fechado e o trecho ombro–cotovelo na mesma
+   vista. Anote quais marcas somem por perspectiva ou oclusão. Compare por
+   grupo de vistas e registre o encurtamento esperado antes de revisar.
+2. Dobre joelho e quadril para baixar o centro de massa. Ao atacar, projete
+   apoio, pelve, ombro e punho na direção do contato. Confira onde o peso
+   volta ao pé. Para uma mão perto da câmera, desenhe o volume em perspectiva
+   e mantenha o antebraço ligado. Não estique toda a figura para ganhar alcance.
+3. Sobreponha cada face à sua equivalente refletida pelo pivô da luta.
+   Confira apoio e extremidades. Separe troca de mão autorizada, luz e
+   assimetrias do figurino de deriva involuntária. Piscar, mexer a franja
+   ou fechar a mão não exige copiar o mesmo recorte.
+4. Registre janelas locais do rosto, luva e sola antes da redução e confira
+   o resultado no framebuffer. Se o índice do cabelo cair na pele, separe
+   as máscaras na fonte e refaça só a região afetada. Reavalie em movimento
+   a 1×, com o rival sobreposto e o fundo mais próximo em luminosidade.
+
+Use o [ensaio de continuidade](../workflows/playable-fighter.md#continuidade-do-lutador)
+para comparar regiões equivalentes. Se a régua passar e o corpo ainda parecer
+maior, inspecione a área de cabelo, a massa do escudo e o espaço entre os
+braços e o tronco. Um rosto do mesmo tamanho pode estar num tronco inflado.
+
 ## Animar a movimentação que liga os golpes
 
 - **Guarda e respiração.** Defina o apoio dominante, o que sobe, o que atrasa

@@ -164,6 +164,28 @@ Parecer anatômico da raw não aprova layout novo nem aprovação do dono.
   gerar asset novo (L049).
 - Contraste medido (`audit_luma_floor.py`); CRT-aware: se só funciona ampliado, não existe.
 
+### Texto, fonte e páginas do mesmo mundo
+
+Escolha na bíblia duas pistas de cenário e uma regra de forma para a interface.
+No porto de Palma, por exemplo, teste o ritmo das placas do terminal na
+moldura e mantenha céu, pista e nave legíveis atrás da dupla. Trate essa
+escolha como estudo local. Para outro universo, volte às suas próprias fontes.
+
+- Monte uma página de prova com a fonte empacotada, grade de tiles, altura
+  de maiúsculas, linha de base, avanço, margens e quebras. Ponha lado a lado
+  título, seleção, VS, fala mais longa e HUD que o GDD prevê. Conserve a
+  hierarquia visual e o significado de cada cor nas trocas de página.
+- Leia em 1× os nomes reais, acentos e pontuação do idioma, 0/O, 1/I,
+  5/S, tempo, maior contador de combo e recurso cheio. Teste a transição
+  9→10 e o maior valor autorizado. Reveja o apagamento de dígitos antigos,
+  o pisca ligado e desligado e a troca de texto longo por curto no emulador.
+- Separe cor de leitura, contorno, estado selecionado e alerta. Use forma
+  ou ícone junto da cor. Reserve as entradas compartilhadas de P0/P1 e
+  confira o pior contraste real sobre faísca, céu e sombra, inclusive na
+  página seguinte. Teste mudança de banco e restauração da paleta sem
+  alterar pele, cabelo nem margem do HUD. Registre glifo, tile, cor e quadro
+  da primeira falha. Confira a [régua do lutador](sms-fighter-direction.md#quando-agachar-parece-aumentar-o-corpo).
+
 ## Gates
 
 - `audit_visual_delivery.py --delivery`

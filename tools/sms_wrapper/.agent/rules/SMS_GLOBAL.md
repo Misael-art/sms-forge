@@ -2884,6 +2884,13 @@ da captura continua necessária para julgar dicção, força e mistura.
 A aprovação depende do piloto em execução,
 da revisão da atuação e da evidência no SHA integrado.
 
+Na aplicação a lutadores, `workflows/playable-fighter.md` liga a régua
+local de cada vista ao gesto observado. `audit_fighter_continuity.py`
+mede regiões da mesma cor em janelas registradas e confronta pressões
+com a primeira pose e o contato relatados, conforme o perfil do golpe.
+É uma aplicação de §§87–92, 109, 133 e 135. Os limites são do consumidor.
+O ensaio não certifica anatomia, leitura de fonte, diversão ou taxa da ROM.
+
 ## 136. Ficha ilustrada do personagem e sua edição publicada (L141)
 
 Cada personagem em produção tem uma ficha Word editável e seu PDF exportado.

@@ -1,0 +1,98 @@
+{
+  "schema": "sms_fighter_continuity_v1",
+  "poses": {
+    "canvas": [
+      256,
+      192
+    ],
+    "frames": [
+      {
+        "name": "em pé",
+        "png": {
+          "path": "out/qa/fighters_title/palma_cel_toque/pose-0.png",
+          "sha256": "74699c5718bd80c44eef43eb80b017c4b15a3a4b1b0a87b614d911bc08dae32e"
+        },
+        "origins": {
+          "pele": [
+            108,
+            89
+          ],
+          "sola": [
+            97,
+            141
+          ]
+        }
+      },
+      {
+        "name": "agachada",
+        "png": {
+          "path": "out/qa/fighters_title/palma_cel_toque/pose-10.png",
+          "sha256": "82ec546a1727d022491f6433854b1f9e64eaa535441d5e729530d5612791ee05"
+        },
+        "origins": {
+          "pele": [
+            112,
+            105
+          ],
+          "sola": [
+            105,
+            141
+          ]
+        }
+      },
+      {
+        "name": "guarda baixa",
+        "png": {
+          "path": "out/qa/fighters_title/palma_cel_toque/pose-11.png",
+          "sha256": "efa8f3b330b15885dca953158f7a73d4b48e1371d2b633b99d9de7cb5baf17d7"
+        },
+        "origins": {
+          "pele": [
+            109,
+            106
+          ],
+          "sola": [
+            105,
+            141
+          ]
+        }
+      }
+    ],
+    "regions": {
+      "pele": {
+        "rgb": "#ffaa55",
+        "size": [
+          9,
+          17
+        ],
+        "limits": {
+          "count": [
+            19,
+            21
+          ],
+          "width": [
+            7,
+            7
+          ],
+          "height": [
+            6,
+            7
+          ]
+        }
+      },
+      "sola": {
+        "rgb": "#000000",
+        "size": [
+          3,
+          5
+        ],
+        "limits": {
+          "bottom": [
+            143,
+            143
+          ]
+        }
+      }
+    }
+  }
+}

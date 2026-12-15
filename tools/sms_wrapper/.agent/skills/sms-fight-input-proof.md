@@ -59,6 +59,31 @@ máscara, registre esse descarte e leve o conflito à direção. No contato
 simultâneo, verifique a consequência nos dois atores depois da resolução.
 Para o caso no emulador, siga o [ensaio de uma troca completa](../workflows/playable-fighter.md#ensaio-de-uma-troca-completa).
 
+## Quando um forte parece carregar
+
+Separe espera do botão, espera da animação e atraso na publicação. Marque
+a borda física, as leituras úteis, a decisão, a primeira pose exibida,
+o contato, a reação e o primeiro comando novamente aceito. Um golpe decidido
+cedo pode ficar invisível enquanto o rival carrega outra pose.
+
+- Se o GDD usa duração, compare soltar antes do limiar com manter até ele.
+  Prepare dados especulativos fora da imagem. Mostre só a fase comum de
+  verdade ou conserve o movimento atual até a decisão. Não anuncie o leve
+  para depois transformá-lo no forte. Verifique repetição longa e rearme.
+- Se houver atalho, teste frente relativa + borda nova, direção já mantida,
+  inversão e dois botões juntos. Refaça o último passo dos especiais com o
+  mesmo botão. Compare prioridade, custo, efeito e retorno. Na Alis testada,
+  o forte direto vem depois de especial, Super e arremesso. Quatro leituras
+  são uma experiência local, sem duração constante em quadros VDP.
+- Reproduza toques de um campo inclusive quando a lógica perde uma leitura.
+  Veja se a amostra recuperada conserva a direção e não duplica o comando.
+  Compare botões, portas e posturas. Repita com magia, hitstop e oponente
+  móvel. Se só falhar em carga, siga o pedido de tiles até a apresentação.
+
+Para ataques simples use o [ensaio com entradas observadas](../workflows/playable-fighter.md#continuidade-do-lutador).
+Compare também o tempo até a defesa seguinte. Tornar a entrada mais ágil
+não autoriza reduzir a punição no erro ou tornar um combo inevitável.
+
 ## Molde histórico e prova nova
 
 `SMS_projects/MSSF2T/tools/prove_input_memory.py` — `punch_window`,

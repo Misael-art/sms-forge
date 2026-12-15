@@ -211,6 +211,7 @@ def main():
               "audit_import_semantics.py",
               "quality_review_router.py",
               "audit_animation_semantics.py", "audit_animation_contract.py",
+              "audit_fighter_continuity.py",
               "audit_learning_capture.py",
               "audit_psg_channel_binding.py",
               "audit_hscroll_blank.py",
@@ -558,6 +559,32 @@ def main():
         routed &= required <= tools and all((Path(HERE) / name).is_file() for name in tools)
     results.append(routed)
     print(f"  [{'OK ' if routed else 'XX '}] cutscene: roteiro, marcas, vídeo e áudio no pipeline")
+
+    from tests.test_fighter_continuity import fixture as fighter_fixture
+    fighter_root = Path(tmp) / "fighter"
+    fighter_root.mkdir()
+    profile = fighter_root / "profile.json"
+    for fault in ("", "growth", "flash", "late", "repeat", "missing", "session"):
+        profile.write_text(json.dumps(fighter_fixture(fighter_root, fault)))
+        results.append(run(["audit_fighter_continuity.py", "--manifest", str(profile),
+                            "--project-root", str(fighter_root)], int(bool(fault)),
+                           "fighter: " + (fault or "poses e entrada coerentes")))
+    flow = steps["S1_storyboard"]["conditional_workflow"].get("fighter")
+    routed = flow == "workflows/playable-fighter.md" and (agent / flow).is_file()
+    for step, key in (("S6_assets", "fighter_poses"), ("S8_evidence", "fighter_strikes")):
+        gates = steps[step].get("conditional_gates", {}).get(key, [])
+        section = key.removeprefix("fighter_")
+        routed &= any(g["tool"] == "audit_fighter_continuity.py" and
+                      g["args"] == ["--require", section] and
+                      g["input"] == "sms_fighter_continuity_v1" for g in gates)
+        wrong = fighter_fixture(fighter_root)
+        del wrong[section]
+        profile.write_text(json.dumps(wrong))
+        results.append(run(["audit_fighter_continuity.py", "--manifest", str(profile),
+                            "--project-root", str(fighter_root), "--require", section],
+                           1, "fighter: recorte ausente em " + step))
+    results.append(routed)
+    print(f"  [{'OK ' if routed else 'XX '}] fighter: produção, poses e resposta no pipeline")
 
     from audit_cutscene_timing import continuity_fixture
     timing_args = ["audit_cutscene_timing.py", "--manifest", str(cel_path),
