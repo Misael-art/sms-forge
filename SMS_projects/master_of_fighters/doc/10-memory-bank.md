@@ -1,5 +1,66 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · Alis em Palma, redesenho e cadência
+
+[Candidata de diagnóstico](../out/candidates/alis60_cel4/rom/master_of_fighters.sms)
+SHA-256 `e7369271fa131873cf180e74def76529adcca5ac39aa4d8fe1f09c335b6c3520`. Sem promoção de qualidade ou de desempenho.
+No capítulo de trabalho com Gesto aplicado, usar o [delta](../tools/fighters_title/alis-cel.patch)
+a partir da raiz e o arquivo `src/duel_cel_player.inc`. Os módulos compartilhados
+já tinham edições anteriores. No projeto, executar `tools/fighters_title/cel_alis.py`
+com o ambiente do wrapper e usar `out/diagnostics/alis_cel/build.json` como manifesto
+da candidata. Recuperação privada em `.runtime/backups/alis60/cel.tar` e recibo SHA.
+O lote não altera o framework central.
+
+[Prancha](../out/diagnostics/alis_cel/prova.png) de 98 poses obtidas de três folhas
+ilustradas com ImageGen a partir das referências do projeto, modelo v4 e elenco
+local. Ver prompts e origem no mesmo diretório. Registro por quadril, altura e
+sola. Foram alteradas as 98 silhuetas, com reutilização de desenhos entre poses.
+Em pé 53 px, agachada 37 ou 36 px. Conferência do diretório e dos pacotes
+na ROM por `conferir_cel.py`, nos dois sentidos e trajes. Os 392 casos têm recorte
+conexo. Par estático de poses iguais antes dos efeitos até 52 sprites e 8 por linha.
+Rosto junto à franja nas poses baixas e leitura das mãos nos contatos ainda
+merecem revisão artística. O ensaio não cobre as 98 poses em movimento.
+
+Jupiter com Fôlego, em série, 720 MiB de RAM e 950 MiB de disco para build,
+550 e 480 para a captura, reserva de 4 GiB e 10 GiB, limite preventivo 90 °C.
+`test_cel.c` compara 62.720 casos com o resolvedor completo. Em 18.264 o cálculo
+rápido produziu o mesmo estado, nos demais devolveu o controle sem mutação.
+Diretório das poses em RAM, passo de chão e voo no banco 60. A queda com
+coordenada fracionária pode chegar visualmente ao solo ainda no modo aéreo.
+Na tentativa cel3 a exigência de envio até C2 impediu o avanço depois da
+invocação. A interrupção pode terminar em C4. Na cel4 o cálculo de carga
+antecede a espera e o envio dos gráficos de magia usa o índice na página CA.
+
+[Comparativo](../out/qa/fighters_title/palma_cel4/Alis-comparativo.mp4) no
+Emulicious NTSC. Sessões 3b3c074ff10f483e8498ad26fe47ab5a e
+64a6b1b9dbb64a3fb18b973a9ead21bb encerradas e controles liberados.
+Treino de Palma com 1.800 quadros VDP, comandos idênticos
+`e87929cdb507842f51b93bc29ce220f88bfed9b44c27fae0c46018d0a1bb6b59`.
+As ações divergem com a cadência. Na tentativa atual há invocação no quadro
+1272, enquanto Gesto passa ao chute. Imagens integrais em cima, recorte
+ampliado embaixo, áudio da candidata. Sem corte dos trechos lentos.
+Oito poses isoladas conferidas no framebuffer, 7.569 pixels opacos idênticos.
+[Golpes](../out/qa/fighters_title/palma_cel4/golpes.json) com 201 das 205
+amostras MFD1 de ataque de P1 mostrando a pose solicitada. No quadro 484
+coincidem 999/999 pixels, no 845 são 789/791 e no 1004 são 762/762.
+Há sobreposições, efeitos e diferenças de instante entre MFD1 e framebuffer.
+Mix ativo, sem saturação, 13 efeitos passam na auditoria. Battle continua
+reprovada em M1, canal 0 com 1,69 quadro por troca. Áudio inalterado.
+
+[Desempenho](../out/qa/fighters_title/palma_cel4/luta.json) reprovado.
+57,66 / 53,08 / 47,37 FPS contra 57,29 / 47,99 / 56,63 da Gesto.
+Atrasos de apresentação 316 contra 275, perdas 203 contra 175, zero
+estouros de VBlank e zero falhas sinalizadas pelo render. O piso de 58
+é aplicado aos valores integrais de precisão da captura. A última janela
+tem 114 perdas e mais nove intervalos sem avanço do contador no foco da
+magia, a partir de 1273. O contador de perdas isolado omite essa pausa.
+Para curadoria, cruzar sempre comandos, poses pedidas e exibidas, avanço e
+eventos sonoros. Priorizar a retirada da espera bloqueante em
+`mof_feedback_wait` preservando leitura de controle e foco visual, medir
+a recomposição de células de Myau e do arco da espada e repetir as três
+janelas, inclusive com mesma sequência de ações confirmada em ambos os lados.
+Não substituir a versão anterior nem aprovar entrega com estes dados.
+
 ## 14/12/2026 · Alis, expressão e antecipação em Palma
 
 [Candidata de diagnóstico](../out/candidates/alis60_gesto/rom/master_of_fighters.sms)

@@ -1,0 +1,526 @@
+--- a/SMS_projects/master_of_fighters/inc/duel_combat.h
++++ b/SMS_projects/master_of_fighters/inc/duel_combat.h
+@@ -1,5 +1,8 @@
+ #ifndef MOF_DUEL_COMBAT_H
+ #define MOF_DUEL_COMBAT_H
++#if MOF_DUEL_BANKED_GROUND == 2
++#define MOF_ALIS_CEL 1
++#endif
+ #include "duel_rules.h"
+
+ #ifdef MOF_ALIS_COMBAT
+--- a/SMS_projects/master_of_fighters/src/alis_magic_presentation.inc
++++ b/SMS_projects/master_of_fighters/src/alis_magic_presentation.inc
+@@ -41,6 +41,14 @@
+         ld c,#0
+         ld hl,#(_mof_magic+123)
+     spell_next:
++#ifdef MOF_ALIS_CEL
++        ; upload starts at CA1B (C900 + 283), all slots on one page
++        ld a,c
++        add a,#<(_mof_magic+283)
++        ld e,a
++        ld d,#>(_mof_magic+283)
++        ld a,(de)
++#else
+         push hl
+         ld l,c
+         ld h,#0
+@@ -48,6 +56,7 @@
+         add hl,de
+         ld a,(hl)
+         pop hl
++#endif
+         or a
+         jr z,spell_keep
+         ld e,(hl)
+--- a/SMS_projects/master_of_fighters/src/alis_magic_input.inc
++++ b/SMS_projects/master_of_fighters/src/alis_magic_input.inc
+@@ -206,7 +206,23 @@
+ }
+ void mof_magic_input(const MofDuel *d,uint8_t one,uint8_t two) {
+     mof_magic.live_step=!d->hitstop;
+-    input_player(d,0,one);input_player(d,1,two);
++    input_player(d,0,one);
++#if MOF_DUEL_BANKED_GROUND == 2
++    /* A stationary, unlocked caster without an edge can only age the
++       gesture. Keep transitions, stun, cancels and releases in input_player. */
++    if (!two && !mof_magic.caster[1].held_button && !mof_magic.caster[1].previous &&
++        !mof_magic.caster[1].pending && !mof_magic.caster[1].dizzy &&
++        !mof_magic.caster[1].move && !mof_magic.caster[1].pose &&
++        !mof_magic.myau_cancel[1] && !d->hitstop &&
++        mof_magic.caster[1].face==d->fighters[1].face_right &&
++        d->fighters[1].fighter==MOF_DUEL_ALIS) {
++        mof_magic.pad[1]=mof_magic.locked[1]=0;
++        if (d->fighters[1].state!=MOF_DUEL_READY || d->body[1].y_offset || d->body[1].jump_pending)
++            mof_magic.caster[1].window=0;
++        else if (mof_magic.caster[1].window) --mof_magic.caster[1].window;
++    } else
++#endif
++    input_player(d,1,two);
+     if (!d->hitstop) {
+         uint8_t p;
+         for (p=0;p<2;++p) {
+--- a/SMS_projects/master_of_fighters/src/duel_combat.c
++++ b/SMS_projects/master_of_fighters/src/duel_combat.c
+@@ -27,7 +27,7 @@
+
+ #include "duel_motion_step.inc"
+
+-#ifdef MOF_DUEL_BANKED_GROUND
++#if defined(MOF_DUEL_BANKED_GROUND) && (!defined(MOF_ALIS_CEL) || defined(MOF_DUEL_HOST_TEST))
+ extern MofDuel duel;
+ #include "duel_ground.inc"
+ #endif
+--- a/SMS_projects/master_of_fighters/src/duel_ground.inc
++++ b/SMS_projects/master_of_fighters/src/duel_ground.inc
+@@ -8,6 +8,74 @@
+ #define GROUND_ENTRY static uint8_t ground_step
+ #endif
+
++#ifdef MOF_ALIS_CEL
++/* Predict only uninterrupted flight outside the crossing corridor. No
++   speculative writes. Landings, rolls, slides and facing changes use rules. */
++static uint8_t free_flight(uint8_t p,uint8_t keys)
++{
++    const MofDuelBody *b=&duel.body[p];
++    const MofDuelFighter *f=&duel.fighters[p];
++    int16_t next,gap;
++    if (b->motion.mode!=MOF_MOTION_AIR || b->motion.y+b->motion.vy>=0 ||
++        b->transition || b->jump_pending || b->jump_buffer || (keys&MOF_DUEL_UP) ||
++        mof_combat.slide[0] || mof_combat.slide[1] ||
++        (duel.body[p^1u].motion.mode==MOF_MOTION_AIR &&
++         duel.fighters[p^1u].state<MOF_DUEL_DOWNED) ||
++        (f->state==MOF_DUEL_FALL && (!b->y_offset || (keys&~f->keys)))) return 0;
++    next=f->x+(b->motion.vx>>4);
++    if (next<duel.left_wall || next>duel.right_wall) return 0;
++    gap=duel.fighters[p^1u].x-next;
++    if (!f->face_right) gap=-gap;
++    return gap>=duel.minimum_gap || (!b->motion.vx && gap>0);
++}
++
++static void flight_tick(uint8_t p,uint8_t dir)
++{
++    MofDuelFighter *f=&duel.fighters[p];
++    MofDuelBody *b=&duel.body[p];
++    MofDuelMotion *m=&b->motion;
++    const MofDuelBox *local=&f->def->air;
++    MofDuelBox *hurt=&duel.tested_hurt[p];
++    int16_t vy=m->vy;
++    uint8_t g=f->def->motion.gravity;
++    m->previous_up=0;
++    m->previous_horizontal=dir;
++    if (m->previous_face!=f->face_right) m->tap_left=0;
++    m->previous_face=f->face_right;
++    if (m->tap_left) --m->tap_left;
++    m->x=f->x*MOF_MOTION_UNIT+m->vx;
++    b->air_step=(m->x>>4)-f->x;
++    f->x=m->x>>4;
++    m->y+=vy;
++    m->vy+=g==10 && vy>=0 ? 12 : g;
++    if (f->state==MOF_DUEL_FALL && mof_combat.fall[p]==MOF_COMBAT_BOUNCE)
++        m->vy+=8-g;
++    ++b->air_age;
++    b->y_offset=-(int16_t)((-m->y)>>4);
++    if (f->guarding) f->guarding=MOF_GUARD_AIRBORNE;
++    if (f->guarding || f->state==MOF_DUEL_BLOCK) local=&f->def->air_braced;
++    hurt->left=f->x+(f->face_right ? local->left : -local->right);
++    hurt->right=f->x+(f->face_right ? local->right : -local->left);
++    hurt->top=144+b->y_offset+local->top;
++    hurt->bottom=144+b->y_offset+local->bottom;
++    duel.tested_hurt_x[p]=f->x;
++    duel.tested_hurt_facing[p]=f->face_right;
++}
++#define SETTLED settled_left
++#define PLAYER player_left
++#define p 0
++#include "duel_cel_player.inc"
++#undef p
++#undef PLAYER
++#undef SETTLED
++#define SETTLED settled_right
++#define PLAYER player_right
++#define p 1
++#include "duel_cel_player.inc"
++#undef p
++#undef PLAYER
++#undef SETTLED
++#else
+ static inline uint8_t ground_settled(uint8_t p, uint8_t keys)
+ {
+     const MofDuelBody *b=&duel.body[p];
+@@ -19,31 +87,6 @@
+         duel.tested_hurt_x[p]!=INT16_MIN && duel.tested_hurt_facing[p]==duel.fighters[p].face_right;
+ }
+
+-/* Return FF when a contact or state transition needs the complete solver.
+-   Otherwise return the exact animation phase of the next tick. */
+-static uint8_t ground_phase(const MofDuelFighter *f)
+-{
+-    uint16_t elapsed;
+-    const MofDuelStandingNormal *move;
+-    uint8_t phase=0;
+-    if (f->state==MOF_DUEL_READY) return 0;
+-    elapsed=duel.tick+1u-f->state_since;
+-    if (f->state==MOF_DUEL_HIT && !f->thrown && elapsed<f->hit_duration) return 0;
+-    if (f->state==MOF_DUEL_BLOCK && elapsed<
+-#ifdef MOF_ALIS_COMBAT
+-        f->hit_duration
+-#else
+-        MOF_DUEL_BLOCK_TICKS
+-#endif
+-       ) return 0;
+-    if (f->state!=MOF_DUEL_ATTACK || f->standing_normal>=MOF_DUEL_AIR_NORMALS) return 255;
+-    move=&f->def->moves[f->standing_normal];
+-    if (elapsed>=move->duration || (!f->spent &&
+-        (uint8_t)((uint8_t)elapsed-move->first_active)<move->active_ticks)) return 255;
+-    while (phase+1u<move->pose_count && elapsed>=move->pose_ends[phase]) ++phase;
+-    return phase+1u;
+-}
+-
+ static inline int16_t ground_player(uint8_t p, uint8_t keys,uint8_t phase)
+ {
+     MofDuelFighter *f=&duel.fighters[p];
+@@ -93,6 +136,40 @@
+     return x;
+ }
+
++#endif
++/* Return FF when a contact or state transition needs the complete solver.
++   Otherwise return the exact animation phase of the next tick. */
++static uint8_t ground_phase(const MofDuelFighter *f)
++{
++    uint16_t elapsed;
++    const MofDuelStandingNormal *move;
++    uint8_t phase=0;
++    if (f->state==MOF_DUEL_READY) return 0;
++    elapsed=duel.tick+1u-f->state_since;
++    if (f->state==MOF_DUEL_HIT && !f->thrown && elapsed<f->hit_duration) return 0;
++    if (f->state==MOF_DUEL_BLOCK && elapsed<
++#ifdef MOF_ALIS_COMBAT
++        f->hit_duration
++#else
++        MOF_DUEL_BLOCK_TICKS
++#endif
++       ) return 0;
++#ifdef MOF_ALIS_CEL
++    if (f->state==MOF_DUEL_DOWNED && elapsed<(mof_combat.cutscene_return ? 6u :
++        mof_combat.fall[f==&duel.fighters[1]]==MOF_COMBAT_HARD ? 38u : 28u)) return 0;
++    if (f->state==MOF_DUEL_GETUP && elapsed<7u) return 0;
++    if (f->state==MOF_DUEL_FALL && duel.body[f==&duel.fighters[1]].motion.mode==MOF_MOTION_AIR) return 0;
++    if (f->state!=MOF_DUEL_ATTACK || f->standing_normal>=MOF_DUEL_SPECIAL) return 255;
++#else
++    if (f->state!=MOF_DUEL_ATTACK || f->standing_normal>=MOF_DUEL_AIR_NORMALS) return 255;
++#endif
++    move=&f->def->moves[f->standing_normal];
++    if (elapsed>=move->duration || (!f->spent &&
++        (uint8_t)((uint8_t)elapsed-move->first_active)<move->active_ticks)) return 255;
++    while (phase+1u<move->pose_count && elapsed>=move->pose_ends[phase]) ++phase;
++    return phase+1u;
++}
++
+ GROUND_ENTRY(uint8_t a,uint8_t b)
+ {
+     int16_t x,y,gap;
+@@ -114,7 +191,11 @@
+ #endif
+     a &= duel.fighters[0].def->vertical | (uint8_t)~(MOF_DUEL_UP|MOF_DUEL_DOWN);
+     b &= duel.fighters[1].def->vertical | (uint8_t)~(MOF_DUEL_UP|MOF_DUEL_DOWN);
++#ifdef MOF_ALIS_CEL
++    if (duel.hitstop || !settled_left(a) || !settled_right(b) ||
++#else
+     if (duel.hitstop || !ground_settled(0,a) || !ground_settled(1,b) ||
++#endif
+         duel.fighters[0].x==duel.fighters[1].x ||
+         right!=(duel.fighters[0].x<duel.fighters[1].x) || right==duel.fighters[1].face_right)
+         return 0;
+@@ -124,8 +205,13 @@
+ #ifdef MOF_ALIS_COMBAT
+     mof_combat.spark[0]=mof_combat.spark[1]=0;
+ #endif
++#ifdef MOF_ALIS_CEL
++    x=player_left(a,phase_a);
++    y=player_right(b,phase_b);
++#else
+     x=ground_player(0,a,phase_a);
+     y=ground_player(1,b,phase_b);
++#endif
+     gap=right ? y-x : x-y;
+     if (gap>=duel.minimum_gap) {
+         duel.fighters[0].x=x;
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
+@@ -68,6 +68,12 @@
+ static void mirror_index_init(void)
+ {
+     uint8_t key;
++#ifdef MOF_ALIS_CEL
++    /* The directory follows the chapter scratch area. Load with display off. */
++    SMS_mapROMBank(2u);
++    memcpy((void *)0xd800u,(const void *)0x8000u,sizeof(mirror_frames));
++    SMS_mapROMBank(MOF_RULE_BANK);
++#endif
+     memset(mirror_index.slots,MIRROR_EMPTY,sizeof(mirror_index.slots));
+     mirror_index.spills[MIRROR_EMPTY]=0;
+     for (key=0;key<sizeof(mirror_frames)/sizeof(mirror_frames[0]);++key) {
+@@ -499,6 +505,24 @@
+ #include "duel_mirror_sprite_plan.inc"
+ #endif
+
++#ifdef MOF_ALIS_CEL
++/* The active PNT and the staging page are independent. A stationary
++   knockdown or an already staged wind-up needs only the SAT scheduler. */
++static uint8_t mirror_page_ready(uint8_t p)
++{
++    uint8_t w=mirror_wanted[p].frame, next=mirror_next[p];
++    if (FRAME_SPILL(w)) {
++        if (mirror_bg_active_frame[p]!=w || mirror_bg_active_x[p]!=mirror_wanted[p].x)
++            return 0;
++    } else if (mirror_bg_active_frame[p]!=MIRROR_EMPTY) return 0;
++    if (!FRAME_SPILL(next)) return 1;
++    if (duel.fighters[p].state==MOF_DUEL_FALL &&
++        (duel.body[p].motion.vx || duel.hitstop)) return 1;
++    return mirror_bg_loaded==mirror_bg_count && mirror_bg_frame[p]==next &&
++           mirror_bg_x[p]==mirror_wanted[p].x;
++}
++#endif
++
+ static void mirror_prepare(void)
+ {
+     MirrorView background[2];
+@@ -509,6 +533,15 @@
+     mirror_sat_dirty = mirror_bg_dirty = mirror_bg_batch = mirror_upload_count = mirror_upload_tiles = 0u;
+ #ifdef MOF_HAYATO_AIR_ATLAS
+     /* Ordinary Alis pairs share a direct per-key spill directory. */
++#ifdef MOF_ALIS_CEL
++    if (duel.fighters[0].fighter==MOF_DUEL_ALIS) {
++        if (!mirror_old_bg_count &&
++            !(FRAME_SPILL(mirror_wanted[0].frame)|FRAME_SPILL(mirror_wanted[1].frame)|
++              FRAME_SPILL(mirror_next[0])|FRAME_SPILL(mirror_next[1]))) goto sprite_only;
++        if (mirror_page_ready(0) && mirror_page_ready(1)) goto sprite_only;
++        goto wide_pair;
++    }
++#else
+     if (duel.fighters[0].fighter==MOF_DUEL_ALIS && !mirror_old_bg_count &&
+         !(FRAME_SPILL(mirror_wanted[0].frame)|FRAME_SPILL(mirror_wanted[1].frame)|
+           FRAME_SPILL(mirror_next[0])|FRAME_SPILL(mirror_next[1])|
+@@ -516,6 +549,7 @@
+         goto sprite_only;
+     }
+ #endif
++#endif
+     has_spill = mirror_old_bg_count ||
+         ACTOR_SPILL(0u,mirror_wanted[0].frame) || ACTOR_SPILL(1u,mirror_wanted[1].frame);
+ #ifdef MOF_ALIS_MAGIC
+@@ -567,6 +601,9 @@
+         return;
+     }
+ #endif
++#ifdef MOF_ALIS_CEL
++    wide_pair:;
++#endif
+     for (order = 0u; order < 2u; ++order) {
+         player = first ^ order;
+         pinned[player] = SLOT_BIT(mirror_live_slot[player]);
+@@ -594,10 +631,14 @@
+             mirror_sat_dirty = 1u;
+     }
+     slot = mirror_sat_dirty ? MIRROR_UPLOAD_BUDGET : MIRROR_PRELOAD_BUDGET;
++#ifndef MOF_ALIS_CEL
+     if (has_spill || (mirror_next[0] != MIRROR_EMPTY && ACTOR_SPILL(0u,mirror_next[0])) ||
+                      (mirror_next[1] != MIRROR_EMPTY && ACTOR_SPILL(1u,mirror_next[1])) ||
+                      (mirror_later[0] != MIRROR_EMPTY && ACTOR_SPILL(0u,mirror_later[0])) ||
+                      (mirror_later[1] != MIRROR_EMPTY && ACTOR_SPILL(1u,mirror_later[1]))) {
++#else
++    {
++#endif
+         for (player = 0u; player < 2u; ++player) {
+             background[player] = mirror_submit[player];
+             key[player] = ACTOR_SPILL(player,background[player].frame) ?
+@@ -658,6 +699,9 @@
+         else mirror_build_sat(0u);
+     }
+     if (mirror_bg_dirty) return;
++#ifdef MOF_ALIS_CEL
++    if (mirror_upload_tiles>=slot && mirror_sat_dirty) return;
++#endif
+     if (!mirror_sat_dirty) {
+         /* A transfer-only VBlank can fill more of the inactive slots
+            and page. Finish the demanded pair before looking ahead. */
+@@ -684,14 +728,27 @@
+     }
+ }
+
++#ifdef MOF_ALIS_CEL
++/* Queue is immutable from planning through the start of publication. */
++static void mirror_measure_payload(void)
++{
++    mof_vblank_payload[0] = mirror_upload_tiles;
++    mof_vblank_payload[1] = mirror_bg_batch;
++    mof_vblank_payload[2] = mirror_sat_dirty ? mirror_sat_y_count + mirror_sat_xt_count : 0u;
++    mof_vblank_payload[3] = mirror_bg_dirty ? mirror_old_bg_count + mirror_bg_count : 0u;
++}
++#endif
++
+ static void mirror_publish(void)
+ {
+     uint8_t i;
+     uint16_t bg_base = MIRROR_BG_BASE + (mirror_bg_page ? 0u : MOF_MIRROR_SPILL);
++#ifndef MOF_ALIS_CEL
+     mof_vblank_payload[0] = mirror_upload_tiles;
+     mof_vblank_payload[1] = mirror_bg_batch;
+     mof_vblank_payload[2] = mirror_sat_dirty ? mirror_sat_y_count + mirror_sat_xt_count : 0u;
+     mof_vblank_payload[3] = mirror_bg_dirty ? mirror_old_bg_count + mirror_bg_count : 0u;
++#endif
+     for (i = 0u; i < mirror_upload_count; ++i) {
+         const MirrorUpload *upload = &mirror_uploads[i];
+         SMS_mapROMBank(upload->bank);
+@@ -817,6 +874,9 @@
+ #endif
+     mirror_sat_dirty = 1u;
+     mirror_build_sat(1u);
++#ifdef MOF_ALIS_CEL
++    mirror_measure_payload();
++#endif
+     mirror_publish();
+     mirror_commit();
+ }
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_sprite_plan.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_sprite_plan.inc
+@@ -12,9 +12,61 @@
+     return mirror_request(owner,key,&mirror_pins[owner],room);
+ }
+
++#ifdef MOF_ALIS_CEL
++static void mirror_select_one(uint8_t p,uint8_t priority)
++{
++    uint8_t key=mirror_wanted[p].frame;
++    uint8_t tag=mirror_index.slots[p][key];
++    uint8_t slot;
++    if ((tag&0xfcu)==4u) {
++        slot=tag&3u;
++        mirror_pins[p]|=slot_pin[slot];
++    } else {
++        slot=mirror_request(p,key,&mirror_pins[p],sprite_budget);
++        if (slot==MIRROR_EMPTY) {
++            mirror_submit[p].frame=mirror_display[p].frame;
++            if (mirror_submit[p].y && ACTOR_SPILL(p,mirror_submit[p].frame))
++                mirror_submit[p]=mirror_display[p];
++            mirror_submit_slot[p]=mirror_live_slot[p];
++            ++mof_repertoire_delayed;
++            return;
++        }
++    }
++    mirror_submit_slot[p]=slot;
++    if (p==priority && duel.tested_pose[p]<2 && mirror_wanted[p].y &&
++        mirror_upload_tiles<sprite_budget) mirror_take(p,mirror_next[p],sprite_budget);
++}
++#endif
++
+ static void mirror_sprite_plan(uint8_t priority,uint8_t first)
+ {
+-    uint8_t p,i,room,tag,slot;
++    uint8_t p,room,tag;
++#ifndef MOF_ALIS_CEL
++    uint8_t i,slot;
++#endif
++#ifdef MOF_ALIS_CEL
++    /* At most one allocator pass per owner on the critical path.
++       Direct offsets keep the Z80 out of the IX-based pair loop. */
++    mirror_submit[0]=mirror_wanted[0];
++    mirror_submit[1]=mirror_wanted[1];
++    mirror_pins[0]=SLOT_BIT(mirror_live_slot[0]);
++    mirror_pins[1]=SLOT_BIT(mirror_live_slot[1]);
++    tag=mirror_index.slots[0][mirror_next[0]];
++    if (tag<8u) mirror_pins[0]|=slot_pin[tag];
++    tag=mirror_index.slots[1][mirror_next[1]];
++    if (tag<8u) mirror_pins[1]|=slot_pin[tag];
++    tag=mirror_index.slots[0][mirror_later[0]];
++    if (tag<8u) mirror_pins[0]|=slot_pin[tag];
++    tag=mirror_index.slots[1][mirror_later[1]];
++    if (tag<8u) mirror_pins[1]|=slot_pin[tag];
++    if (first) {
++        mirror_select_one(1,priority);
++        mirror_select_one(0,priority);
++    } else {
++        mirror_select_one(0,priority);
++        mirror_select_one(1,priority);
++    }
++#else
+     for (i=0;i<2;++i) {
+         p=i^first;
+         mirror_pins[p]=SLOT_BIT(mirror_live_slot[p]);
+@@ -35,6 +87,7 @@
+         }
+         mirror_submit_slot[p]=slot;
+     }
++#endif
+     if (mirror_display[0].frame!=mirror_submit[0].frame || mirror_display[1].frame!=mirror_submit[1].frame) {
+         mirror_sat_dirty=1;
+         mirror_build_sat(0u);
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
+@@ -260,7 +260,11 @@
+ static uint8_t ground_step(uint8_t a,uint8_t b)
+ {
+     uint8_t stepped;
++#ifdef MOF_ALIS_CEL
++    SMS_mapROMBank(MOF_JOURNEY);
++#else
+     SMS_mapROMBank(MOF_COMBAT_BANK);
++#endif
+     stepped=mof_combat_ground_step(a,b);
+     SMS_mapROMBank(MOF_RULE_BANK);
+     return stepped;
+@@ -289,6 +293,10 @@
+ static uint8_t play_deadline(uint8_t fallback)
+ {
+     uint8_t i, sat, tiles=mirror_upload_tiles+mirror_bg_batch;
++#ifdef MOF_ALIS_CEL
++    /* The ISR itself can finish at C4. Do not require an earlier line. */
++    if (mof_magic.count>=5) return fallback;
++#endif
+     /* Lower bound of 216 Z80 cycles per line for the transfer model.
+        The SDK's OUTI stream takes 16 cycles per byte. Count rounded
+        transfers, calls, mapper changes and CPU service separately. */
+@@ -711,8 +719,16 @@
+         if (mof_magic.live_step && mof_magic.busy) {
+             SMS_mapROMBank(MOF_MAGIC_BANK);
+             mof_magic_plan(&duel,16u-((duel.fighters[0].x+duel.fighters[1].x)>>4));
++#ifdef MOF_ALIS_CEL
++            /* Large glyphs can fill the blank on their own, particularly
++               when a hit adds a HUD update. Keep cached poses available
++               and resume unfinished sprite packets on the next blank. */
++            if (mof_magic.count>=5) sprite_budget=preload_budget=0;
++            else if (mof_magic.count>=3) sprite_budget=preload_budget=4;
++#else
+             if (mof_magic.count>=9) sprite_budget=preload_budget=0;
+             else if (mof_magic.count>=5) sprite_budget=preload_budget=4;
++#endif
+         }
+ #endif
+         mirror_prepare();
+@@ -794,6 +810,9 @@
+ #ifdef MOF_DUEL_FRAME_BUDGET
+         mof_submit_deadline=deadline;
+ #endif
++#ifdef MOF_ALIS_CEL
++        mirror_measure_payload();
++#endif
+         epoch = wait_to_publish(submit_epoch, deadline);
+         mof_missed_epochs += (uint8_t)(epoch - submit_epoch) - 1u;
+         submit_epoch = epoch;
+--- a/SMS_projects/master_of_fighters/src/fighters_journey.c
++++ b/SMS_projects/master_of_fighters/src/fighters_journey.c
+@@ -200,6 +200,11 @@
+ #include "../inc/duel_probe.h"
+ #include <string.h>
+ extern MofDuel duel;
++#include "../inc/duel_combat.h"
++#if defined(MOF_ALIS_CEL) && defined(MOF_DUEL_BANKED_GROUND)
++#include <limits.h>
++#include "duel_ground.inc"
++#endif
+ typedef struct { uint8_t frame,x; int8_t y; } MirrorView;
+ extern MirrorView mirror_wanted[2], mirror_display[2];
+ extern volatile uint8_t __at(0xC770) mof_duel_trace[74];
