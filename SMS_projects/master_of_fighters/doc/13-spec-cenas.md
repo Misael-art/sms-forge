@@ -1,8 +1,8 @@
 # 13-spec-cenas — master_of_fighters
 
-## Guardiões de Algol · piloto isolado de 15/12/2026
+## Guardiões de Algol · planos sustentados de 15/12/2026
 
-Quadro NTSC de 256 × 192, janela ilustrada de 224 × 112, 34 exposições de ataque e quatro de reação. [Pacote da candidata](../out/diagnostics/algol_sms01/report.json) com picos simulados de seis sprites por linha e 25 na SAT. [Leitura de 420 campos](../out/qa/algol_sms02/campos.json) com VCount máximo de 245 na saída da escrita e zero derrames observados. Essa prova não inclui o orçamento da arena.
+Janela de 224 × 112 em 256 × 192 NTSC. Oito planos de Alis e seus aliados, mais a reação do defensor. Os 392 padrões exatos da ilustração substituem o agrupamento aproximado. Pico simulado de oito sprites por linha e 25 na SAT. [Relatório](../out/diagnostics/algol_sms04/report.json) · [Campos do Emulicious](../out/qa/algol_sms04/campos.json). A arena não participa do orçamento.
 
 ## Seleção R3 e cortes do J.J.
 

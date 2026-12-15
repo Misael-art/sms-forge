@@ -1,8 +1,8 @@
 # 10-memory-bank — master_of_fighters
 
-## 15/12/2026 · Guardiões de Algol, piloto de impacto
+## 15/12/2026 · Guardiões de Algol, planos sustentados
 
-[Candidata isolada](../out/candidates/algol_sms02/rom/master_of_fighters.sms) de 512 KiB, SHA-256 `2ea59b7326ceb5ad2bd8e8a71915d91f3f9a6eabcbfc54f49bd042359a05c13a`. [Vídeo do Emulicious](../out/qa/algol_sms02/Guardioes-de-Algol-SMS.mp4) · [Sessão e comandos](../out/qa/algol_sms02/sessao.json) · [Contrato](../tools/algol/README.md). Testados Hades, Alis e as duas sobreposições. Sequência de 420 campos sem saltos ou derrames registrados. Primeira medição da candidata com janela abaixo do piso, 55,63 FPS. Em [nova sessão independente](../out/qa/algol_sms02_perf/fps.json), as duas janelas do mesmo binário passaram com 59,12 e 59,21 FPS. Auditoria do áudio capturado aprovada. A v004 oficial segue inalterada. Próxima decisão de direção sobre ritmo e reação de Hades antes da integração com a arena. Os demais defensores ainda precisam de arte própria.
+[Candidata de 1 MiB](../out/candidates/algol_sms04/rom/master_of_fighters.sms) · SHA-256 `e5a79d11483ad5adc65b90630f8b08f7afc3566e467060fd9f5a181ba80990dc` · [Vídeo](../out/qa/algol_sms04/Guardioes-de-Algol-SMS.mp4) · [Nove defensores](../out/qa/algol_sms04_roster/defensores.png) · [Método](../tools/algol/README.md). Esta revisão substitui a prova e544aca. Sem Hades. Captura no Emulicious NTSC com 930 campos sem saltos nem derrames registrados. As [janelas de desempenho](../out/qa/algol_sms04/fps.json) mediram 59,626289 e 59,624041 FPS. Áudio e [marcas de atuação](../out/qa/algol_sms04/timing.json) passaram nas verificações. As duas sessões privadas foram encerradas. Revisão artística pendente. O jogo oficial v004 continua intacto. O especial ainda precisa da chamada após acerto e da volta à arena.
 
 ## 15/12/2026 · ROM oficial de desenvolvimento v004
 

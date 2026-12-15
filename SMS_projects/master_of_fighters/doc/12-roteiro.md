@@ -2,7 +2,7 @@
 
 ## Guardiões de Algol · piloto de 15/12/2026
 
-Alis chama “MEUS AMIGOS...”. Odin abre caminho e Noah invoca a descarga. Myau floresce em asas e mergulha. Uma pena atravessa o olhar de Alis. “POR ALGOL!” Ela completa o arco. Cinco campos de silêncio precedem o clarão. A câmera corta para o defensor, que abre os braços e arqueia o corpo. O especial termina antes da queda. [Marcas de atuação](../tools/algol/README.md).
+“MEUS AMIGOS...” Alis abre os olhos. Odin dispara e Noah invoca a descarga. Myau come a noz de Laerma e surge alado. Uma pena cai à esquerda de Alis. “POR ALGOL!” A luz acompanha a Espada Laconiana. Nove campos de silêncio precedem o clarão. O oponente recua e a luz se dissipa antes da volta à arena. [Decupagem](../tools/algol/README.md).
 
 ## Encontro jogável em Palma
 

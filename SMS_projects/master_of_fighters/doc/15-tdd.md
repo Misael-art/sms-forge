@@ -1,8 +1,8 @@
 # 15-tdd — master_of_fighters
 
-## Guardiões de Algol · componente de impacto de 15/12/2026
+## Guardiões de Algol · componente de 15/12/2026
 
-A define isolada `MOF_ALGOL_PILOT` seleciona o [piloto](../tools/algol/piloto.inc). A tabela de defensores aponta para pares de bancos com quatro poses e paleta comum. Trava por ID antes da pré-carga em 340, primeiro contato em 350. O efeito do golpe usa SAT própria. Os mapas em 0x3000 e 0x3800 alternam a página visível após dez transferências de 656 bytes. [Contrato e limites](../tools/algol/README.md).
+O [piloto isolado](../tools/algol/piloto.inc) usa a ordem de `roster_encounter.h`. Na confirmação, o contato no campo 820 fixa `players[attacker ^ 1]`. Um único mapa em 0x3800 recebe conjuntos de até 14 padrões exatos e suas entradas por VBlank. As mudanças de plano usam tintas alternadas na PNT. A atuação sustentada recebe trocas locais e sprites. [Contrato](../tools/algol/README.md).
 
 ## Alis em Palma · leitura de pressão de 15/12/2026
 
