@@ -1,5 +1,9 @@
 # 15-tdd — master_of_fighters
 
+## Guardiões de Algol · componente de impacto de 15/12/2026
+
+A define isolada `MOF_ALGOL_PILOT` seleciona o [piloto](../tools/algol/piloto.inc). A tabela de defensores aponta para pares de bancos com quatro poses e paleta comum. Trava por ID antes da pré-carga em 340, primeiro contato em 350. O efeito do golpe usa SAT própria. Os mapas em 0x3000 e 0x3800 alternam a página visível após dez transferências de 656 bytes. [Contrato e limites](../tools/algol/README.md).
+
 ## Alis em Palma · leitura de pressão de 15/12/2026
 
 A candidata usa o perfil local `MOF_ALIS_PRESS=4` sobre o capítulo cel.

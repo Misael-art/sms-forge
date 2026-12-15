@@ -1,5 +1,9 @@
 # 12-roteiro — master_of_fighters
 
+## Guardiões de Algol · piloto de 15/12/2026
+
+Alis chama “MEUS AMIGOS...”. Odin abre caminho e Noah invoca a descarga. Myau floresce em asas e mergulha. Uma pena atravessa o olhar de Alis. “POR ALGOL!” Ela completa o arco. Cinco campos de silêncio precedem o clarão. A câmera corta para o defensor, que abre os braços e arqueia o corpo. O especial termina antes da queda. [Marcas de atuação](../tools/algol/README.md).
+
 ## Encontro jogável em Palma
 
 A sombra antecede cada retrato. Os olhos se cruzam e uma descarga acende

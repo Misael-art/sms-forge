@@ -9,7 +9,9 @@
 
 #include "SMSlib.h"
 
-#if defined(MOF_RITUAL_PILOT)
+#if defined(MOF_ALGOL_PILOT)
+#include "../tools/algol/piloto.inc"
+#elif defined(MOF_RITUAL_PILOT)
 #include "../tools/ritual_piloto/ritual.inc"
 #elif !defined(MOF_DUEL_PILOT)
 

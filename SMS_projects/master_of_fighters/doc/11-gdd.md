@@ -1,5 +1,9 @@
 # 11-gdd — master_of_fighters
 
+## Guardiões de Algol · estudo de reação de 15/12/2026
+
+No especial confirmado, o retrato de impacto pertence ao defensor e o efeito pertence ao golpe. A mesma atuação aceita corte ou pulso. A queda pertence à arena. Hades é uma interpretação mitológica provisória para a [prova de direção](../tools/algol/README.md), fora do elenco e da seleção. Alis serve de segunda amostra.
+
 ## Alis em Palma · teste de toque curto de 15/12/2026
 
 Mantém o desenho de 15/12. A decisão de força pertence a uma pressão.

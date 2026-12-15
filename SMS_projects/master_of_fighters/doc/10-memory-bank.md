@@ -1,5 +1,9 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · Guardiões de Algol, piloto de impacto
+
+[Candidata isolada](../out/candidates/algol_sms02/rom/master_of_fighters.sms) de 512 KiB, SHA-256 `2ea59b7326ceb5ad2bd8e8a71915d91f3f9a6eabcbfc54f49bd042359a05c13a`. [Vídeo do Emulicious](../out/qa/algol_sms02/Guardioes-de-Algol-SMS.mp4) · [Sessão e comandos](../out/qa/algol_sms02/sessao.json) · [Contrato](../tools/algol/README.md). Testados Hades, Alis e as duas sobreposições. Sequência de 420 campos sem saltos ou derrames registrados. Primeira medição da candidata com janela abaixo do piso, 55,63 FPS. Em [nova sessão independente](../out/qa/algol_sms02_perf/fps.json), as duas janelas do mesmo binário passaram com 59,12 e 59,21 FPS. Auditoria do áudio capturado aprovada. A v004 oficial segue inalterada. Próxima decisão de direção sobre ritmo e reação de Hades antes da integração com a arena. Os demais defensores ainda precisam de arte própria.
+
 ## 15/12/2026 · ROM oficial de desenvolvimento v004
 
 O pedido do proprietário prioriza a integração gráfica da Alis. A
