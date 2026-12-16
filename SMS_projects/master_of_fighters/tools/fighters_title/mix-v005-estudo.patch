@@ -1,0 +1,78 @@
+diff --git a/SMS_projects/master_of_fighters/.mddev/alis_v005_build.json b/SMS_projects/master_of_fighters/.mddev/alis_v005_build.json
+index 2d47eec..1bf137a 100644
+--- a/SMS_projects/master_of_fighters/.mddev/alis_v005_build.json
++++ b/SMS_projects/master_of_fighters/.mddev/alis_v005_build.json
+@@ -46,6 +46,7 @@
+       "MOF_ALGOL_OFFICIAL": 41
+     },
+     "include_dirs": [
++      "out/diagnostics/official_v005",
+       "out/diagnostics/alis_cel",
+       "out/diagnostics/fighters_select_r3",
+       "out/diagnostics/fighters_journey",
+@@ -58,7 +59,6 @@
+       "out/diagnostics/retrodev_intro",
+       "out/diagnostics/dedicatoria-mix-v2-r2",
+       "out/diagnostics/abertura_oficial_encontros",
+-      "out/diagnostics/official_v005",
+       "out/diagnostics/algol_sms04"
+     ],
+     "makesms_extra": [
+diff --git a/SMS_projects/master_of_fighters/src/alis_battle_music.inc b/SMS_projects/master_of_fighters/src/alis_battle_music.inc
+index 119a209..de3cadf 100644
+--- a/SMS_projects/master_of_fighters/src/alis_battle_music.inc
++++ b/SMS_projects/master_of_fighters/src/alis_battle_music.inc
+@@ -73,8 +73,8 @@ static void battle_start(uint8_t palma)
+         mof_battle_backend=BATTLE_PSG;
+         SMS_mapROMBank(battle_bank);
+         PSGPlay((void *)(palma ? PALMA_PSG : MOF_BATTLE_PSG));
+-        /* Give the impact transients one PSG attenuation step of headroom. */
+-        PSGSetMusicVolumeAttenuation(1);
++        /* Title already carries the native dynamics. Only the beast uses the old trim. */
++        PSGSetMusicVolumeAttenuation(palma ? 0 : 1);
+     }
+ }
+
+diff --git a/SMS_projects/master_of_fighters/tools/fighters_title/oficial_v005.py b/SMS_projects/master_of_fighters/tools/fighters_title/oficial_v005.py
+index ed365af..607b5b8 100644
+--- a/SMS_projects/master_of_fighters/tools/fighters_title/oficial_v005.py
++++ b/SMS_projects/master_of_fighters/tools/fighters_title/oficial_v005.py
+@@ -55,8 +55,28 @@ def title_fm():
+     return data, repeat
+
+
++def title_mix():
++    # The first 155 bytes and the loop marker belong to the approved J.J. cut.
++    # Only adjust uncompressed PSG volume latches in the 16-bar menu theme.
++    header = (D/"fighters_select_r3/fighters_ui.h").read_text()
++    prefix, body = header.split("{",1)
++    notes, rest = body.split("};",1)
++    raw = bytes(int(x) for x in notes.strip().strip(",").split(","))
++    assert raw[155] == 1 and "#define UI_LOOP 156u" in rest
++    assert raw[-1] == 0 and min(raw[156:-1]) >= 0x38
++    mix = bytearray(raw)
++    for index in range(156,len(raw)-1):
++        value = raw[index]
++        if value & 0x90 == 0x90 and value & 15 != 15:
++            mix[index] = (value & 0xf0) | max(0, (value & 15)-2)
++    assert mix[:156] == raw[:156]
++    lines = [",".join(map(str,mix[i:i+24]))+"," for i in range(0,len(raw),24)]
++    (OUT/"fighters_ui.h").write_text(prefix+"{\n"+"\n".join(lines)+"\n};"+rest)
++
++
+ def main():
+     OUT.mkdir(exist_ok=True)
++    title_mix()
+     cine = (D/"algol_sms04/cine.bin").read_bytes()
+     assert len(cine) == 49*BANK and sha256(cine).hexdigest() == CINE
+     magic = (D/"alis_combate_r8_v2/magic/magic.bin").read_bytes()
+@@ -87,7 +107,8 @@ def main():
+     c = manifest["toolchain"]
+     c["defines"]["MOF_ALGOL_OFFICIAL"] = c["defines"].pop("MOF_GUARDIANS_PAGE")
+     c["mapper_code_banks"]["SMSBANK_ALGOL"] = 41
+-    c["include_dirs"] += ["out/diagnostics/official_v005", "out/diagnostics/algol_sms04"]
++    c["include_dirs"].insert(0,"out/diagnostics/official_v005")
++    c["include_dirs"].append("out/diagnostics/algol_sms04")
+     extra = c["makesms_extra"]
+     extra[extra.index("out/diagnostics/alis_combate_r8_v2/magic/magic.bin:0:19:41")] = (
+         "out/diagnostics/official_v005/palma-magic.bin:0:18:42")

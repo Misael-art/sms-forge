@@ -1,0 +1,74 @@
+{
+  "schema": "sms_cutscene_timing_v1",
+  "total_frames": 544,
+  "events": [
+    {
+      "id": "romper",
+      "frame": 202
+    },
+    {
+      "id": "mascara",
+      "frame": 254
+    },
+    {
+      "id": "grito",
+      "frame": 302
+    },
+    {
+      "id": "onda",
+      "frame": 446
+    },
+    {
+      "id": "chamar",
+      "frame": 94
+    },
+    {
+      "id": "voz",
+      "frame": 184
+    }
+  ],
+  "relations": [
+    {
+      "from": "voz",
+      "to": "romper",
+      "gap": [
+        18,
+        18
+      ]
+    },
+    {
+      "from": "grito",
+      "to": "onda",
+      "gap": [
+        144,
+        144
+      ]
+    }
+  ],
+  "regions": [],
+  "continuity": {
+    "psg_effect": {
+      "candidate": {
+        "path": "SMS_projects/master_of_fighters/out/diagnostics/ritual_piloto_r9/sol.psg",
+        "sha256": "c1316ea072c08eebcbad80f24343abdac80f7ff32f1e9be5fb09b02a9f03e5a2"
+      },
+      "channel": 3,
+      "window": [
+        282,
+        544
+      ],
+      "fields_without_tick": [
+        [
+          95,
+          146
+        ],
+        [
+          185,
+          236
+        ]
+      ],
+      "from": "grito",
+      "to": "onda"
+    }
+  }
+}

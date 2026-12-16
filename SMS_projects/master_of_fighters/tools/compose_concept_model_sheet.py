@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -27,7 +28,7 @@ def font(name: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 def draw_card(draw: ImageDraw.ImageDraw, box, title: str, body: str,
-              title_font, body_font, chips=(), line_spacing=24) -> None:
+              title_font, body_font, chips=(), line_spacing=24, chip_labels=()) -> None:
     x0, y0, x1, y1 = box
     draw.rounded_rectangle(box, radius=15, fill=CARD, outline=BORDER, width=2)
     draw.text((x0 + 17, y0 + 10), title.upper(), fill=INK, font=title_font)
@@ -36,10 +37,15 @@ def draw_card(draw: ImageDraw.ImageDraw, box, title: str, body: str,
     for line in lines:
         draw.text((x0 + 18, line_y), line, fill=(62, 68, 78), font=body_font)
         line_y += line_spacing
+    if chip_labels and len(chip_labels) != len(chips):
+        raise ValueError("Each palette chip needs exactly one label")
     if chips:
         chip_y = y1 - 25
         chip_x = x0 + 18
-        for color in chips:
+        for index, color in enumerate(chips):
+            if chip_labels:
+                draw.text((chip_x + 19, chip_y - 14), chip_labels[index],
+                          font=body_font, fill=INK, anchor="mm")
             draw.rounded_rectangle((chip_x, chip_y, chip_x + 37, chip_y + 14),
                                    radius=3, fill=color, outline=(86, 86, 86), width=1)
             chip_x += 48
@@ -105,22 +111,26 @@ def main() -> int:
             draw.text((center_x - text_width // 2, view_label_y), text,
                       fill=INK, font=view_label_font)
 
-    # Relative ruler: 0–7.5 H, aligned to the orthographic character baseline.
+    # Older sheets use a 7.5H comparison guide. A measured sheet may supply
+    # its own crown-to-chin ratio without stretching the character.
+    units = float(layout.get("ruler_units", 7.5))
+    if not 1 <= units <= 12:
+        raise ValueError("ruler_units must be between 1 and 12")
     ruler_top = int(layout.get("ruler_top", 194))
     ruler_bottom = int(layout.get("ruler_bottom", 844))
     ruler_x = int(layout.get("ruler_x", 99))
     draw.line((ruler_x, ruler_top, ruler_x, ruler_bottom), fill=(95, 111, 123), width=3)
-    for unit in range(8):
-        y = round(ruler_bottom - (ruler_bottom - ruler_top) * unit / 7.5)
-        tick = 15 if unit in (0, 7) else 11
+    for unit in range(math.ceil(units)):
+        y = round(ruler_bottom - (ruler_bottom - ruler_top) * unit / units)
+        tick = 15 if unit in (0, math.ceil(units) - 1) else 11
         draw.line((ruler_x - tick, y, ruler_x + tick, y), fill=(95, 111, 123), width=2)
         draw.text((ruler_x - 66, y - 13), str(unit), fill=INK, font=panel_font)
     draw.line((ruler_x - 19, ruler_top, ruler_x + 19, ruler_top), fill=INK, width=3)
-    draw.text((ruler_x - 75, ruler_top - 30), "7.5H", fill=INK, font=panel_font)
+    draw.text((ruler_x - 75, ruler_top - 30), f"{units:g}H", fill=INK, font=panel_font)
     baseline_start = int(layout.get("baseline_start_x", 136))
     baseline_end = int(layout.get("baseline_end_x", 1090))
     draw.line((baseline_start, ruler_bottom, baseline_end, ruler_bottom), fill=(192, 194, 191), width=2)
-    draw.text((baseline_start + 1, ruler_bottom + 4), "COMMON BASELINE GUIDE",
+    draw.text((baseline_start + 1, ruler_bottom + 4), layout.get("baseline_label", "COMMON BASELINE GUIDE"),
               fill=MUTED, font=font("LiberationSans-Bold.ttf", 15))
 
     grid_x = [50, 822, 1594]
@@ -134,7 +144,8 @@ def main() -> int:
         draw_card(draw,
                   (grid_x[col], grid_y[row], grid_x[col] + card_w, grid_y[row] + card_h),
                   card["title"], card["body"], card_title_font, card_body_font,
-                  card.get("chips", ()), card.get("line_spacing", 24))
+                  card.get("chips", ()), card.get("line_spacing", 24),
+                  card.get("chip_labels", ()))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(args.output, format="PNG", optimize=True)

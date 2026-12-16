@@ -1,0 +1,291 @@
+{
+  "curation_id": "2026-12-13_cutscenes_e_atuacao_sms",
+  "date": "2026-12-13",
+  "title": "Da direção audiovisual ao piloto de uma cutscene no SMS",
+  "kind": "application_of_existing_lessons",
+  "authorization": "O proprietário pediu que os aprendizados e oportunidades da abertura aprovada fossem incorporados à próxima produção de cutscenes e atuação no projeto e no SMSForge. Após aprovar o piloto 09 de Shinobi, pediu a curadoria das decisões de atuação e som.",
+  "scope": "Método de produção e revisão da fábrica. A abertura v002 é a referência aprovada. As revisões do piloto de J.J. servem para testar o método. A R17 aguarda avaliação artística e musical. O piloto de Shinobi é referência audiovisual isolada.",
+  "lessons": [],
+  "applied_lesson_ids": [
+    "L013",
+    "L041",
+    "L056",
+    "L058",
+    "L061",
+    "L078",
+    "L079",
+    "L084",
+    "L103",
+    "L104",
+    "L105",
+    "L113",
+    "L124",
+    "L133"
+  ],
+  "rule_section": "SMS_GLOBAL §§114, 133 e 135",
+  "entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+    "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+    "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
+    "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
+    "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
+    "tools/sms_wrapper/.agent/ARCHITECTURE.md",
+    "tools/sms_wrapper/.agent/pipelines/aaa_scene_v1.json",
+    "tools/sms_wrapper/.agent/workflows/new-scene.md",
+    "tools/sms_wrapper/.agent/workflows/new-audio.md",
+    "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
+    "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
+    "tools/sms_wrapper/.agent/skills/sms-psg-audio.md"
+  ],
+  "tool_that_measures": [
+    "tools/sms_wrapper/audit_cutscene_timing.py",
+    "tools/sms_wrapper/audit_art_review_checklist.py --require-cel-cutscene",
+    "tools/sms_wrapper/audit_psg_quality.py",
+    "tools/sms_wrapper/audit_sprite_line_sim.py",
+    "tools/sms_wrapper/measure_worst_frame.py",
+    "tools/sms_wrapper/measure_runtime_probe.py"
+  ],
+  "requirements": [
+    "Planejar a atuação e o ritmo por plano antes de replicar a arte. Usar o animatic como mapa de decisões e provar uma tradução nativa com movimento.",
+    "Travar escala, linha de base, identidade, orientação, espaço do gesto e tintas por material. Conferir cels e recortes explicitamente firmes ou móveis.",
+    "Levar as marcas de gesto, corte, efeito e PSG para o mesmo relógio. Medir prazos e escutar a gravação isolada.",
+    "Aprovar uma montagem fixa antes de expandir as variantes e o sorteio. Provar o cartucho, a volta ao fluxo comum, a cadência e o pior VBlank no SHA integrado."
+  ],
+  "negative_controls": [
+    "pulso sonoro adianta ou atrasa um quadro com simultaneidade planejada",
+    "mudança no recorte fixo do rosto",
+    "recorte marcado como móvel repete os mesmos pixels",
+    "cel tem SHA diferente ou marca está fora da cena"
+  ],
+  "evidence": {
+    "aceite_do_sorteio": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-13_encontro_sorteio_owner_approval.json",
+      "sha256": "660632c0270f62e4c84cf09394e687671407696b4836233f399ee9f1c76573e2",
+      "bytes": 2245
+    },
+    "registro_oficial": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-13_abertura_oficial_sorteio.json",
+      "sha256": "83a452070f7e7e7103910dcc4f83d8613f77d13db3f891d15f1e5e588b122d06",
+      "bytes": 4571
+    },
+    "rom_oficial_arquivada": {
+      "path": "SMS_projects/master_of_fighters/changelog/roms/build_v002/rom.sms",
+      "sha256": "d63eaee4761809c2eb559789927f5d0091e198c0c401183ccc2b835b5a5b7075",
+      "bytes": 4194304
+    },
+    "replay_oficial": {
+      "path": "SMS_projects/master_of_fighters/out/qa/abertura_oficial_encontros/observacoes.json",
+      "sha256": "c005391c9662f4ea8373d254b97562691271985ebd6912ac216756719b6a6f2d",
+      "bytes": 40251
+    },
+    "replay_nominal": {
+      "path": "SMS_projects/master_of_fighters/out/qa/abertura_oficial_encontros/rom-nominal.json",
+      "sha256": "12939af2753164cfe4e8f8bb4d6a1b6357cde5cf06e7feb7e47cb5521c7778aa",
+      "bytes": 2908
+    },
+    "rotas_cartucho": {
+      "path": "SMS_projects/master_of_fighters/changelog/roms/build_v002/rotas-rom.json",
+      "sha256": "495c7e9b76938e5a70725841c70ef61cfa64ea36cea4f05a6842e41f40315010",
+      "bytes": 3232
+    },
+    "calibracao": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/mundos-em-choque-marcas.json",
+      "sha256": "89970a7c6d2fdacd177b21b036fdfa76d5bb56b9d0cc0a3124ebb350de8654ec",
+      "bytes": 3954
+    },
+    "prevoo": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/prevoo.json",
+      "sha256": "c41f9b805d2e73ffc9043a461f0642e8ee91cb73bb8dff274afcfdec088c9065",
+      "bytes": 167
+    },
+    "prova_de_atuacao_alerta": {
+      "path": "SMS_projects/master_of_fighters/out/qa/mundos_choque_alerta_atuacao/alerta-atuacao-proof.json",
+      "sha256": "f7cf44433f35ee9d37ab542a423bb144689726c3ae4ddfe7f907b7ffd367aa4c",
+      "bytes": 1368
+    },
+    "reenquadramento_azul": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-12_mundo_azul_escala_owner_approval.json",
+      "sha256": "fe83b3b75f34649875583190df6821290e28b4f4420e02e5e78ae14a14da7d02",
+      "bytes": 2340
+    },
+    "referencia_vermelho": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-12_mundo_vermelho_owner_approval.json",
+      "sha256": "a81ebff3aeb6c05652d42b6f65cc003de41104362e076f50bfdfe6b739041476",
+      "bytes": 2107
+    },
+    "licoes_psg": {
+      "path": "SMS_projects/master_of_fighters/doc/curation/2026-12-12_abertura_cinematografica_e_psg.md",
+      "sha256": "3062c0f19e57b7fe58ad54e8b275cab8678b4158cc088fbeba519f6971228d2c",
+      "bytes": 7466
+    },
+    "retrospectiva": {
+      "path": "SMS_projects/master_of_fighters/doc/retrospectiva-producao-cutscenes-sms.md",
+      "sha256": "665f0d8445f9aa29ac0ad664cc3996f56925c85772d7d750ffc6324e8f6700f9",
+      "bytes": 19245
+    },
+    "controles_negativos_do_alerta": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/controles-negativos.json",
+      "sha256": "b0642a8c851c25dcaf1a1c59af7403d5121344987453073e300d4ad268728761",
+      "bytes": 662
+    },
+    "narrativa": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-21_auditoria_narrativa_e_cenas.md",
+      "sha256": "d52ffce7f6fdcd40042939eb8253b07284fa6577b85f921cf2d082c7a0de6b8b",
+      "bytes": 21136
+    },
+    "direcao": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-21_auditoria_direcao_personagens.md",
+      "sha256": "5d5cda95513dffa490222543b755194001393cc326b854bb8b5a308154043cef",
+      "bytes": 43577
+    },
+    "guarda": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-21_auditoria_idle_stance.md",
+      "sha256": "88ab011775fa02e8fab06645c34a10441868c5fb757dcbc697dafb2d16d30866",
+      "bytes": 14732
+    },
+    "identidade": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-21_scene02_identidade_por_pose.md",
+      "sha256": "0e26355a884368acb6f3a20caa6c5d65efe7954453855e0e174ef19d6e1a6740",
+      "bytes": 23941
+    },
+    "contorno": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-21_alis_punho_tecido_contorno.json",
+      "sha256": "8c942f7afb54e029bd94767c98b7887a886aaea3fd9da9ec1a5e5fa8f41aa07e",
+      "bytes": 3619
+    },
+    "efeitos": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-11-27_alis_ficha_comando_cor_e_combo.md",
+      "sha256": "7a5b6c6ac7555b5edd508a0a44449859d863ecaa85c6d59ab8ae0cc4b3f35351",
+      "bytes": 17736
+    },
+    "piloto": {
+      "path": "SMS_projects/master_of_fighters/doc/curation_candidates/2026-12-13_piloto_jj_agente_novo.md",
+      "sha256": "625444cb9c0b541d89ff83602980d200f3ad66c09f71e2d9433d6f5deab2f2fc",
+      "bytes": 23744
+    },
+    "manifesto_jj": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/continuidade-jj-local.json",
+      "sha256": "c23bb5de23d37faa8c5c1f104c7331cd95b67a70718221cb1204af1874e4daa6",
+      "bytes": 2622
+    },
+    "prevoo_jj": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/prevoo-jj.json",
+      "sha256": "fe3382a8aff2a73b68947c3d7fb0099eb75cbf2421564024b64aea0e0023e6db",
+      "bytes": 224
+    },
+    "captura_jj": {
+      "path": "SMS_projects/master_of_fighters/out/qa/jj_piloto_atuacao_r17/jj_piloto_atuacao_audiovisual.json",
+      "sha256": "e011ac0fec8c885c00a448a07be8cf8ec0e0eb93ffbc389ed843c7cda9b55907",
+      "bytes": 21413
+    },
+    "psg_r16": {
+      "path": "SMS_projects/master_of_fighters/out/diagnostics/jj_piloto_atuacao_r16/jj_piloto_atuacao_psg.psg",
+      "sha256": "483fc378a038ec5f96234345a84c5c27f9fb67d72124cb496bf1bb269df30c1f",
+      "bytes": 4308
+    },
+    "aceite_shinobi": {
+      "path": "SMS_projects/master_of_fighters/doc/decisions/2026-12-13_shinobi_ritual_09_owner_approval.json",
+      "sha256": "50cba79a7e64f514dccec76fb7bb92e9ed445543a98cdd941307a9f3b4397de7",
+      "bytes": 3064
+    },
+    "efeito_shinobi": {
+      "path": "doc/curation/evidence/2026-12-13_cutscene_method/efeito-shinobi-local.json",
+      "sha256": "0a20d00afa88fc68f7b61d0738004cbd0ef2afd58a261b267ad7bf84913a8610",
+      "bytes": 1152
+    }
+  },
+  "official_rom_sha256": "d63eaee4761809c2eb559789927f5d0091e198c0c401183ccc2b835b5a5b7075",
+  "psg_sha256": "9fbf54965e28e487f277f2c63f2c20666771cdb00d0718981c50225ed371a697",
+  "limits": "Os recortes e os canais são declarados. Os testes não inferem intenção, qualidade, andamento percebido, fase do oscilador, mix, vínculo da captura ou cadência funcional. Cada eixo exige sua própria revisão. Cels, ROMs, gravações e streams de projeto são insumos locais.",
+  "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "Aplicação das lições existentes em workflow central com preflight calibrado."
+  },
+  "review": [
+    {
+      "gap": "S8 admitia prova estática de ação e não verificava a devolução do controle.",
+      "sources": [
+        "narrativa",
+        "retrospectiva"
+      ],
+      "decision": "S1 e S2 passam a planejar a leitura sem som e a exposição. S8 especifica intervalo de vídeo, áudio aplicável e revisão da transição no fluxo de cena. Os campos condicionais do pipeline são instruções para o agente."
+    },
+    {
+      "gap": "A identidade da pose inicial encobria desvios em movimento.",
+      "sources": [
+        "direcao",
+        "guarda",
+        "identidade",
+        "reenquadramento_azul",
+        "referencia_vermelho"
+      ],
+      "decision": "Conferir escala, marcos anatômicos e silhueta nas passagens. Separar gesto de trajetória e verificar apoio e movimento secundário em espaço local."
+    },
+    {
+      "gap": "Uma paleta legal ainda permitia granulação, perda de contorno e luz sem receptor.",
+      "sources": [
+        "contorno",
+        "efeitos",
+        "piloto"
+      ],
+      "decision": "Separar autoria cel da conversão geral. Comparar materiais, sobreposições e índices na ROM, incluindo a consequência do efeito."
+    },
+    {
+      "gap": "O início e o fim do enquadramento podiam encobrir zoom, máscara ou substituição de padrões durante a trajetória.",
+      "sources": [
+        "piloto",
+        "captura_jj"
+      ],
+      "decision": "Planejar residência por leitura e comparar recortes sob luz constante em todos os campos declarados."
+    },
+    {
+      "gap": "Ataques no tempo e métricas PSG permitiam ruptura da frase.",
+      "sources": [
+        "licoes_psg",
+        "piloto",
+        "psg_r16"
+      ],
+      "decision": "Preservar os canais acordados além do corte, conferir registro antes da codificação e rever a emenda com áudio real."
+    }
+  ],
+  "calibration_jj": {
+    "rom_sha256": "6726a04f47fe427cbb8e83f82a5ae07c3697312ceb456ed5ef00a740ffcfe226",
+    "session_id": "6f392e4f3f064bb19a83b6a00356ad0b",
+    "status": "Reanálise da captura arquivada do Emulicious. Sem nova execução ou promoção.",
+    "camera": "Campos 810–902. Para tick local 27–119, t = min(1, (tick − 26) / 88), y = round(80 × (0.27t + 0.73t²(3 − 2t))). 93 campos, 75 posições. Excluídas a coluna mascarada x=0–7 e a camada independente x=236–243.",
+    "psg": "Eventos dos quatro canais em [0,783) e canais 0–2 em [0,1121) iguais à referência.",
+    "negative_inputs": [
+      "Trocar candidate de psg pelo registro psg_r16.",
+      "Substituir offsets[1] por [0,0], preservando os extremos."
+    ],
+    "observed_failures": [
+      "psg: primeira divergência PSG (tick, tipo, canal, valor) (783, 'f', 0, 170) → (783, 'v', 0, 15)",
+      "camera: campo 811 diverge em [8, 0, 236, 192] na posição [0, 0]"
+    ]
+  },
+  "calibration_shinobi": {
+    "rom_sha256": "28202fbff1f398a04939fb4903cc83463383b4c7b2d244a20e6ea17528e973c3",
+    "session_id": "9fb919b582b540e3b461565a385acf6d",
+    "status": "Reanálise do stream empacotado e das marcas da sessão arquivada. Arte e som aprovados pelo proprietário no piloto. Sem promoção da ROM.",
+    "sources": [
+      "aceite_shinobi",
+      "efeito_shinobi"
+    ],
+    "review": [
+      "O índigo inicial divergia da ficha aprovada. Conferir capuz e máscara brancos, gola e punhos vermelhos e faixa amarela antes da luz dramática.",
+      "Na 06, doze desenhos de mãos passaram na verificação de pixels e perderam a ligação com os ombros. A 09 retoma as seis poses completas da 03 e volta ao entrelace após o close da 08.",
+      "O chiado diminuiu ao distribuir escritas e reduzir saltos intermediários de volume. A medição de pausa da 04 e da 06 não certifica a dicção da 09. A chamada e o grito receberam curvas distintas. A soltura ocorre 18 campos após o início da segunda tomada.",
+      "A mandíbula desce em três etapas. A chama interna sustenta o grito antes da oclusão. O ataque grave cede ao vento. O canal de ruído silencia na saída da figura e a frase musical continua."
+    ],
+    "clock": "544 campos, 442 ticks. Chamadas de áudio em 94 e 184 ainda avançam o player. Pausas [95,146) e [185,236). O canal 3 fica dedicado na janela [282,544), ativo em [302,446).",
+    "negative_controls": "Em cópias do manifesto, isolar psg_effect com relations vazio. Deslocar apenas grito ou onda em um campo para cada lado.",
+    "observed_failures": {
+      "grito -1": "campo 301, tick 199",
+      "grito +1": "campo 302, tick 200",
+      "onda -1": "campo 445, tick 343",
+      "onda +1": "campo 446, tick 344"
+    },
+    "limits": "O teste observa a atenuação por tick no stream expandido. A identidade do som, a interpretação, a articulação e a legibilidade exigem reprodução. A duração e os canais são escolhas desta cena."
+  }
+}

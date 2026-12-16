@@ -20,6 +20,27 @@
 - YM2413 (FM unit/JP): opcional. Jogo precisa funcionar sem FM, sempre.
 - Atualização de áudio entra no orçamento do frame junto com VRAM.
 
+## Fala digitalizada em cena
+
+1. Dirija cada tomada antes de reduzir o áudio. Marque consoante inicial,
+   vogal tônica e fecho. Numa invocação, experimente uma chamada grave,
+   pausa com reação visível e resposta projetada. Dê à resposta contorno
+   próprio de altura e intensidade. Confira a sílaba no PCM da ROM, pois
+   o ataque da voz pode anteceder em vários campos a abertura das mãos.
+2. Se houver chiado, compare a mesma pausa e as mesmas consoantes na
+   fonte, na versão quantizada e na captura isolada, com ganho comparável.
+   Filtre antes de reamostrar e preserve a dicção. Em síntese por soma
+   de volumes, use os ganhos dos índices de atenuação. Entre duas amostras,
+   avalie também as somas parciais enquanto o Z80 atualiza um canal por
+   vez. Compare sequências alternativas e suavize a entrada e a saída.
+   Uma pausa mais silenciosa pode custar a consoante inicial. Ouça sem
+   roteiro e registre quais palavras se entendem.
+3. Orce bancos, cadência de escrita e o campo de maior carga. Se a rotina
+   assume o PSG, declare quando o player avança, quais escritas de vídeo
+   cabem entre amostras e como ler o controle. Teste saída durante cada
+   fala e conclusão natural. Confira IRQ, volume, mapa e retomada da frase.
+   Para a passagem ao efeito, siga a [composição](sms-psg-composition.md#efeito-sustentado-sobre-a-música).
+
 ## Prova em sessão privada (§93)
 
 `capture_audio.py --session ID --seconds 8 --out audio` captura apenas o sink
@@ -30,3 +51,18 @@ mantém fluxo/zeros durante pausas; feche por ID e descarregue sink após a JVM.
 Vídeo por stepping não inclui áudio. Capture sinal separadamente e compare
 trechos alinhados para fidelidade; peak positivo não prova música/notas certas.
 Não liberar música só por gate de sinal ou teste silencioso de outra ROM.
+
+## Eventos de combate e catálogo (L041/L058/L078–L081/L093)
+
+Receita do Mugenesis: fila limitada, idade máxima, relógio declarado,
+overflow/expiração separados e política no adaptador do consumidor. Ao
+implementar no SMS, dimensionar pool/custo no Z80 e testar canal ocupado,
+mute, pausa, wrap, fim de round e evento antigo. O TTL de 6 VInts do doador
+não é default SMS. Grupo 0 do SND não significa voz universalmente.
+
+Soundtest enumera entradas reais, origem/grupo/amostra e categorias vazias.
+Lista textual não prova áudio integrado. BGM/SFX/cue compartilham quatro
+canais; consultar PSGlib.h antes de implementar play, pause/stop ou arbitragem.
+A espera de ACK do XGM2 pertence ao driver MD: copiar a distinção intenção/
+estado apenas se o driver SMS realmente a exigir. Fonte e decisão:
+`doc/curation/2026-10-24_mugenesis_rev2.md`.

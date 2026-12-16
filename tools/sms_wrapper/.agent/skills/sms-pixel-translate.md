@@ -1,11 +1,26 @@
 # skill: sms-pixel-translate
 
-Use quando uma foto, conceito ou arte de outro console precisar **entrar**
-no contrato visual do Master System. Porta o MÉTODO da skill Hermes
-pixel-art v2.0.0 (MIT: downscale NEAREST → Floyd-Steinberg no grid),
-**nunca** a paleta NES/SNES/PICO-8/C64/Game Boy (§32/L001/L055).
+## Escolha pelo acabamento
 
-Ferramenta: `prepare_sms_pixel_art.py`.
+**Arte cel e retratos de cutscene.** Siga o [fluxo de cores chapadas e camadas](../workflows/artwork-to-rom-lifecycle.md#cutscenes-e-grafismos-em-cores-chapadas).
+Antes de pintar, reserve tintas de 6 bits para sombra, base e luz por
+material. Defina também quais índices vão reagir à iluminação. Preserve
+esses índices na composição e no empacotamento. Num rosto pequeno,
+priorize a separação entre olho, pele, cabelo e contorno.
+
+Trabalhe na escala de exibição. Compare a janela original, o cel indexado
+e a saída da ROM. Remova ilhas acidentais dentro do material, preservando
+pupila, reflexo, costura e borda de um pixel. Uma correção por RGB global
+pode atingir o punho e o tecido ao mesmo tempo. Refaça a rampa só na
+máscara afetada. Se o ruído surgir **durante o movimento**, confira
+os padrões depois da deduplicação e a estabilidade de cada índice sob
+luz constante. Mantenha o mesmo enquadramento e teste também a passagem
+entre tiles. Para promoção, use `audit_art_review_checklist.py --require-cel-cutscene`.
+
+**Conversão geral de foto ou conceito.** A rota abaixo usa
+`prepare_sms_pixel_art.py` e o método Hermes pixel-art v2.0.0 (MIT,
+NEAREST seguido de Floyd-Steinberg no grid). Restrinja a difusão aos
+materiais que admitem textura. Use a paleta SMS (§32/L001/L055).
 
 ## O que entra
 
@@ -15,8 +30,10 @@ Ferramenta: `prepare_sms_pixel_art.py`.
 
 ## O que sai
 
-PNG indexado, grid 8×8, índice 0 transparente, ≤15 úteis, RGB no
-contrato canal×85. Ainda **não** é personagem/palco final: é tradução.
+O conversor produz PNG indexado no grid 8×8, com índice 0 transparente,
+até 15 cores úteis e canais múltiplos de 85. É um estudo de tradução.
+Ao preparar um cenário, o empacotador precisa atribuir uma cor visível ao
+índice 0 e preservar os 16 índices da tabela se a composição os utilizar.
 Gates: `audit_validate_resources.py`, `audit_luma_floor.py`,
 `audit_provenance.py`. Entrega visual: `sms-visual-excellence.md`.
 

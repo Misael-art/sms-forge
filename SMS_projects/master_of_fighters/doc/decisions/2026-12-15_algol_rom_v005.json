@@ -1,0 +1,141 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "date": "2026-12-15",
+  "decision": "integrated",
+  "scope": "development_rom_algol_title_palma",
+  "authority": "Aprovação do especial Guardiões de Algol e pedido de integração com o título em duas etapas e Title em Palma.",
+  "official_rom": "out/rom/master_of_fighters.sms",
+  "rom_sha256": "4bb511297f59a10d213f77c7d8cb1158632f6c707bf0aee570981f0f924b1012",
+  "archived_rom": "changelog/roms/build_v005/rom.sms",
+  "previous_rom_sha256": "1b9be5118daba515b77d31022162de9870ce2ae03ae1526fbbaea2688d8c4d31",
+  "previous_rom": "changelog/roms/build_v004/rom.sms",
+  "build_manifest": ".mddev/alis_v005_build.json",
+  "build_manifest_sha256": "cb2903863706343b975de3e341b8d5ff1cdd4f7b8dbfd572b00bfad6a88307d0",
+  "source_build": "out/candidates/mof_v005b/build_record.json",
+  "source_record_sha256": "75d9118334eb60905f5d0d78242050ff551c56475c4e95686dbf8d3b8d025554",
+  "sources": {
+    "cine": "947ba8687f5c944e494d9ac8981b1b05934590060dcae3027f41b1b665dcec91",
+    "psg": {
+      "source_sha256": "0506ee3dfb98c69a30b09b0d456560990660998ce32a0827134a0f37abdfd849",
+      "frames": 1632,
+      "loop_frame": 0,
+      "bytes": 5523,
+      "writes": 4058
+    },
+    "fm": {
+      "source_sha256": "fa8285d81ccbfba39daefec797b31caf00efd880ebf55234647984d1785e3033",
+      "bytes": 6490,
+      "loop": 74,
+      "frames": 1632
+    },
+    "bank42": "cb515ddf859468be936165e4fea5ce6774be9eb107a80f073f50d601cad27214"
+  },
+  "replay": "out/qa/mof_v005/jogo4/session.json",
+  "session": "48a174f0cad141b2bf2d300a56498faa",
+  "acceptance": {
+    "release": false,
+    "gameplay": false,
+    "fps": false,
+    "audio": false,
+    "limits": "A integração de desenvolvimento não cobre o pior caso do combate nem certifica a mixagem. A inscrição gráfica V003 do rodapé é herdada da arte v004."
+  },
+  "timing": {
+    "coda_fields": 55,
+    "rest_fields": 12,
+    "rise_fields": [
+      67,
+      85
+    ],
+    "captured_first_prompt": 208,
+    "captured_settled": 226
+  },
+  "verification": {
+    "host": "Jupiter, Emulicious NTSC, reserva de RAM 4096 MiB, disco 10 GiB, uma carga por vez via Fôlego",
+    "build": "out/candidates/mof_v005b/build_record.json",
+    "bound_inputs": 111,
+    "pre_gate_inputs": 33,
+    "primary": "out/qa/mof_v005/oficial3/session.json",
+    "bundle": "out/evidence/sessions/199371f79698434b89133ba1761b0f2f",
+    "nominal_session": "199371f79698434b89133ba1761b0f2f",
+    "raw_check": "out/qa/mof_v005/jogo4/campos.json",
+    "fields": 930,
+    "misses": 0,
+    "overruns": 0,
+    "max_vcounter": 242,
+    "pilot_frame_matches": [
+      48,
+      157,
+      262,
+      378,
+      475,
+      578,
+      680,
+      779,
+      856
+    ],
+    "outcome": "Versus de um round, P2 Eco finaliza Alis, retorno com queda e K.O.",
+    "probe_corridor": "out/logs/v005_corridor.json",
+    "probe_gap_bytes": 20,
+    "performance": "out/qa/mof_v005/desempenho/session.json",
+    "performance_session": "4ec6fe28257e4edca7e475bfd379cef3",
+    "fps": {
+      "title_fps": [
+        59.19761570679027,
+        58.963470806840995
+      ],
+      "arena_fps": [
+        59.46550844369167,
+        58.7279466421237
+      ],
+      "algol_fps": [
+        59.529434721705705,
+        59.38496903345894
+      ]
+    },
+    "arena_load": "guardas iniciais sem troca de golpes",
+    "full_scores": "out/qa/mof_v005/voltas/session.json",
+    "full_session": "2578a674893c4105acee6ed51afe8d60",
+    "full_score_audits": {
+      "tema-titulo": "wav: 1130416 amostras, peak=1301, ativo=82%\n[FAIL] mix fraco: 82% ativo < 90% (revisar mix/canais)",
+      "palma-title": "wav: 1201067 amostras, peak=1222, ativo=84%\n[FAIL] mix fraco: 84% ativo < 90% (revisar mix/canais)"
+    },
+    "excerpt_activity_pct": {
+      "abertura": 83,
+      "musica": 81,
+      "guardioes": 91
+    },
+    "monitor_gain_db": 0,
+    "preview_linear_gain": 8,
+    "media": {
+      "abertura": {
+        "start": 21360,
+        "onset": 21360,
+        "gain": 8.0,
+        "frames": 342,
+        "seconds": 5.707348839028424,
+        "sha256": "86fbd89e355ad816e4ce5de27a02ddf6978b9987632c9f9ea99c76aebc9ab698"
+      },
+      "musica": {
+        "start": 21200,
+        "onset": 21200,
+        "gain": 8.0,
+        "frames": 390,
+        "seconds": 6.508380255032414,
+        "sha256": "885c45d6078066f3637ac28402c4806fe0db833dd9ade253b1f1680ca0c56fe1"
+      },
+      "guardioes": {
+        "start": 21163,
+        "onset": 21840,
+        "gain": 8.0,
+        "frames": 996,
+        "seconds": 16.62140188208278,
+        "sha256": "1264b1922c4362677ef0fef1bd6f1c129c6129f017a4e6b0c5b722766ba8dc4f"
+      }
+    }
+  },
+  "checks_before_integration": [
+    "O primeiro manifesto excedia 32 defines. O perfil vigente substitui a página antiga pelo banco do reprodutor.",
+    "A primeira candidata compilada perdeu os dois bancos compostos por limite de mesclas. A correção usa oito intervalos e compara os bytes na ROM.",
+    "Capturas iniciais em transições vazias foram substituídas por leituras do contador e quadros completos. A primeira sessão nominal selou um quadro anterior à configuração final e foi repetida usando o último quadro."
+  ]
+}

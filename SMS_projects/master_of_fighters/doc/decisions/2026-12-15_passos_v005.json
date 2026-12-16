@@ -1,0 +1,674 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "date": "2026-12-15",
+  "decision": "integrated",
+  "scope": "development_rom_v005_movement",
+  "authority": "Integrar à ROM oficial o avanço maior, a esquiva, a poeira e o empurrão ao caminhar e a contagem fixa nos cantos a partir de dois acertos.",
+  "official_rom": "out/rom/master_of_fighters.sms",
+  "rom_sha256": "e606cfb8a416c2119c7c1d690953d815a0d8b98ee537131985f351a7ad8a0c14",
+  "archived_rom": "changelog/roms/build_v005_passos/rom.sms",
+  "previous_rom_sha256": "1cd402ee3ce11f8949d3f6933b3732191dc351ef78b91f34a5be889b0600bb47",
+  "previous_rom": "changelog/roms/build_v005_audio/rom.sms",
+  "build_manifest": ".mddev/alis_v005_build.json",
+  "build_manifest_sha256": "938ea7e849e5266aca1469e022c9afe899b143b3a0aaa0467c1def359d76eb75",
+  "source_build": "out/candidates/mof_passos_final/build_record.json",
+  "source_record_sha256": "34b1615971e580402c1e1a978a79dcf91af8a54a5d408afaa9b389bfbf6a7ec3",
+  "sources": {
+    "cine": "947ba8687f5c944e494d9ac8981b1b05934590060dcae3027f41b1b665dcec91",
+    "psg": {
+      "source_sha256": "0506ee3dfb98c69a30b09b0d456560990660998ce32a0827134a0f37abdfd849",
+      "frames": 1632,
+      "loop_frame": 0,
+      "bytes": 5523,
+      "writes": 4058,
+      "native_sha256": "8f6446e5de17da54df3ef0a46783f37867d999c0df6655ddbedfabe73f7dbb92",
+      "volume_steps": 2,
+      "mixed_sha256": "a647e89ac3ce853f04b8afd77717aae9adeabee53a28ed25bffc7d85996d32bf"
+    },
+    "fm": {
+      "source_sha256": "fa8285d81ccbfba39daefec797b31caf00efd880ebf55234647984d1785e3033",
+      "bytes": 6490,
+      "loop": 74,
+      "frames": 1632
+    },
+    "bank42": "41327a9bde560b247d092d75b83e31f46700276a33d8c6cd1721e6c0457eabe4",
+    "cues": {
+      "selection": {
+        "bytes": 1731,
+        "sha256": "3a19262a846a176d697daf8022f20f6bf87e94506f13605cffbf4f3fe5e74ded"
+      },
+      "chosen": {
+        "bytes": 69,
+        "sha256": "1506f3ac9603916a6743cf865cb8d024478ba587c93461892d533197f58331af"
+      },
+      "versus": {
+        "bytes": 875,
+        "sha256": "121e8464160cc442db973d7ea98fb38581a9e904cb3783243edd801a3c25c345"
+      },
+      "port": {
+        "bytes": 454,
+        "sha256": "82cf0cd2bbfc16de586334f10a7a3952264a9ef032450a9f7607662427f64e58"
+      },
+      "dialogue": {
+        "bytes": 315,
+        "sha256": "f38dbfc0c87ae59100ceecede3c3495931ca85551a119dc459d7b607ee552ad0"
+      },
+      "rounds": {
+        "bytes": 248,
+        "sha256": "827202b3d5cc6ffbbc3c68a9737f21e43cff0ade562f6e7bb08952b4f225bca2"
+      }
+    },
+    "title_changed_bytes": [
+      12915,
+      12917,
+      12919,
+      12921,
+      12923,
+      12925,
+      12927,
+      12929
+    ]
+  },
+  "replay": "out/qa/mof_passos/hits/session.json",
+  "session": "559628fb03b547bcbf494d75a8eda497",
+  "acceptance": {
+    "release": false,
+    "gameplay": false,
+    "fps": false,
+    "audio": false,
+    "limits": "ROM oficial de desenvolvimento. Desempenho reprovado nesta rota. O repouso e o teste do áudio da amostra não aprovam todos os modos."
+  },
+  "verification": {
+    "host": "Jupiter, Emulicious NTSC, Fôlego, uma carga por vez, reserva de RAM 4096 MiB e de disco 10 GiB",
+    "build": "out/candidates/mof_passos_final/build_record.json",
+    "bound_inputs": 112,
+    "pre_gate_inputs": 33,
+    "sessions": {
+      "hits": {
+        "id": "559628fb03b547bcbf494d75a8eda497",
+        "path": "out/qa/mof_passos/hits/session.json",
+        "closed": "closed"
+      },
+      "filme": {
+        "id": "b2fe089737bf4fa39f7a7571dbccbe3b",
+        "path": "out/qa/mof_passos/filme/session.json",
+        "closed": "closed"
+      }
+    },
+    "bundle": "out/evidence/sessions/b2fe089737bf4fa39f7a7571dbccbe3b",
+    "probe_corridor": "out/logs/v005_passos_corridor.json",
+    "probe_gap_bytes": 20,
+    "fps_idle_versus": [
+      59.2283944939284,
+      59.18118965012532
+    ],
+    "movement": {
+      "base": {
+        "x": [
+          111,
+          144
+        ],
+        "tick": 15,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          0
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 0,
+        "spill": 0
+      },
+      "esquiva": {
+        "x": [
+          98,
+          144
+        ],
+        "tick": 26,
+        "rush": [
+          5,
+          0
+        ],
+        "evade": [
+          1,
+          0
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 1,
+        "spill": 0
+      },
+      "recuo": {
+        "x": [
+          78,
+          144
+        ],
+        "tick": 55,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          1,
+          0
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 3,
+        "spill": 0
+      },
+      "recuo2": {
+        "x": [
+          78,
+          178
+        ],
+        "tick": 97,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          1,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 4,
+        "spill": 0
+      },
+      "impulso": {
+        "x": [
+          98,
+          178
+        ],
+        "tick": 111,
+        "rush": [
+          8,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          8,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 5,
+        "spill": 0
+      },
+      "poeira": {
+        "x": [
+          112,
+          178
+        ],
+        "tick": 115,
+        "rush": [
+          3,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          10,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 5,
+        "spill": 0
+      },
+      "rastro": {
+        "x": [
+          122,
+          178
+        ],
+        "tick": 122,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          3,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 5,
+        "spill": 0
+      },
+      "avanco": {
+        "x": [
+          122,
+          178
+        ],
+        "tick": 146,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 5,
+        "spill": 0
+      },
+      "contato": {
+        "x": [
+          167,
+          191
+        ],
+        "tick": 220,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 1,
+        "strain": 2,
+        "missed": 7,
+        "spill": 0
+      },
+      "pressao": {
+        "x": [
+          181,
+          205
+        ],
+        "tick": 260,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 1,
+        "strain": 0,
+        "missed": 7,
+        "spill": 0
+      },
+      "soltou": {
+        "x": [
+          181,
+          205
+        ],
+        "tick": 284,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 1,
+        "missed": 7,
+        "spill": 0
+      },
+      "borda": {
+        "x": [
+          187,
+          211
+        ],
+        "tick": 403,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 0,
+        "strain": 0,
+        "missed": 10,
+        "spill": 0
+      },
+      "retorno": {
+        "x": [
+          155,
+          179
+        ],
+        "tick": 525,
+        "rush": [
+          0,
+          0
+        ],
+        "evade": [
+          0,
+          1
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "owner": 2,
+        "strain": 0,
+        "missed": 13,
+        "spill": 0
+      }
+    },
+    "hits": {
+      "p1_1hit": {
+        "expected": [
+          368,
+          368,
+          368,
+          368
+        ],
+        "actual": [
+          368,
+          368,
+          368,
+          368
+        ],
+        "column": 2,
+        "combo": [
+          1,
+          0
+        ],
+        "pivots": [
+          187,
+          213
+        ],
+        "life": 90,
+        "tick": 727
+      },
+      "p1_2hit": {
+        "expected": [
+          368,
+          422,
+          265,
+          266
+        ],
+        "actual": [
+          368,
+          422,
+          265,
+          266
+        ],
+        "column": 2,
+        "combo": [
+          2,
+          0
+        ],
+        "pivots": [
+          187,
+          211
+        ],
+        "life": 84,
+        "tick": 745
+      },
+      "p2_1hit": {
+        "expected": [
+          368,
+          368,
+          368,
+          368
+        ],
+        "actual": [
+          368,
+          368,
+          368,
+          368
+        ],
+        "column": 26,
+        "combo": [
+          0,
+          1
+        ],
+        "pivots": [
+          46,
+          68
+        ],
+        "life": 90,
+        "tick": 1367
+      },
+      "p2_2hit": {
+        "expected": [
+          368,
+          422,
+          265,
+          266
+        ],
+        "actual": [
+          368,
+          422,
+          265,
+          266
+        ],
+        "column": 26,
+        "combo": [
+          0,
+          2
+        ],
+        "pivots": [
+          44,
+          68
+        ],
+        "life": 84,
+        "tick": 1385
+      }
+    },
+    "counters": {
+      "rom_sha256": "e606cfb8a416c2119c7c1d690953d815a0d8b98ee537131985f351a7ad8a0c14",
+      "session": "b2fe089737bf4fa39f7a7571dbccbe3b",
+      "control": "559628fb03b547bcbf494d75a8eda497",
+      "inputs_sha256": "1de044563330707a3a694d4e37692e303c2c5a513e6806096d79fad29571f536",
+      "labels": [
+        {
+          "player": 1,
+          "column": 2,
+          "first_hit_empty": true,
+          "cleared": true,
+          "first_field": 788,
+          "last_field": 841,
+          "seconds": 13.150265746065491,
+          "life_changes": [
+            [
+              0,
+              100
+            ],
+            [
+              752,
+              90
+            ],
+            [
+              788,
+              84
+            ]
+          ]
+        },
+        {
+          "player": 2,
+          "column": 26,
+          "first_hit_empty": true,
+          "cleared": true,
+          "first_field": 1459,
+          "last_field": 1511,
+          "seconds": 24.34801741562126,
+          "life_changes": [
+            [
+              0,
+              100
+            ],
+            [
+              1422,
+              90
+            ],
+            [
+              1459,
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    "fps_motion": {
+      "dash": {
+        "start": 15,
+        "end": 150,
+        "frames": 130,
+        "fields": 135,
+        "fps_vdp": 57.70338253748592,
+        "seconds": 2.262512521,
+        "fps": 57.45824555372703,
+        "above_floor": false
+      },
+      "ida": {
+        "start": 151,
+        "end": 412,
+        "frames": 256,
+        "fields": 261,
+        "fps_vdp": 58.77479812836763,
+        "seconds": 4.35712658,
+        "fps": 58.754317851376264,
+        "above_floor": true
+      },
+      "volta": {
+        "start": 885,
+        "end": 1407,
+        "frames": 522,
+        "fields": 522,
+        "fps_vdp": 59.92274340431231,
+        "seconds": 8.705180136,
+        "fps": 59.964296182830886,
+        "above_floor": true
+      },
+      "p1": {
+        "start": 735,
+        "end": 884,
+        "frames": 131,
+        "fields": 149,
+        "fps_vdp": 52.68375426822089,
+        "seconds": 2.496388499,
+        "fps": 52.47580657116303,
+        "above_floor": false
+      },
+      "p2": {
+        "start": 1408,
+        "end": 1555,
+        "frames": 132,
+        "fields": 147,
+        "fps_vdp": 53.80817775081105,
+        "seconds": 2.450741347,
+        "fps": 53.86125311085307,
+        "above_floor": false
+      },
+      "rota": {
+        "start": 15,
+        "end": 1555,
+        "frames": 1489,
+        "fields": 1540,
+        "fps_vdp": 57.938288914948714,
+        "seconds": 25.706709583,
+        "fps": 57.9226211426407,
+        "above_floor": false
+      }
+    },
+    "bounds": {
+      "min_gap": 24,
+      "min_gap_rendered": 22,
+      "max_spill": 0,
+      "max_fault": 0,
+      "min_line": 197,
+      "start_missed": 0,
+      "end_missed": 51,
+      "incomplete": 6,
+      "hp": [
+        [
+          100,
+          90,
+          84
+        ],
+        [
+          100,
+          90,
+          84
+        ]
+      ]
+    },
+    "preview": {
+      "jornada": {
+        "start": 17920,
+        "onset": 17920,
+        "gain": 8.0,
+        "frames": 1571,
+        "seconds": 26.21709071963057,
+        "sha256": "8511cb11f25617b29195b2902b97d0f0abde617d9cd1f64d303914d2ef0d7ec7"
+      }
+    },
+    "deadlines": {
+      "path": "out/qa/mof_passos/filme/prazos.json",
+      "losses": 51,
+      "worst": 2,
+      "fields": [
+        751,
+        787,
+        1422,
+        1458
+      ]
+    },
+    "audio_sample": {
+      "source": "out/qa/mof_passos/filme/jornada.wav",
+      "sha256": "38f662de6c8cd858dd0a9688effba704c9644e0359e722b5afd6915ac7b0d134",
+      "audit": "pass",
+      "scope": "Amostra isolada de Palma. O MP4 usa ganho de escuta de 8 vezes."
+    }
+  }
+}

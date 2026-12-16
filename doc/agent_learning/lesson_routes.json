@@ -1,10 +1,10 @@
 {
  "schema": "sms_lesson_routes_v1",
  "status": "canonical_application_routes",
- "lesson_count": 122,
+ "lesson_count": 125,
  "source_coverage_sha256": "f086039f2d42542470ad5747b1693767e8dcd0ffedfab0e737f8b66d0b528755",
  "registry_source": "doc/curation/id_registry.json",
- "registry_issued_through": "L138",
+ "registry_issued_through": "L141",
  "excluded_holes": [
   "L012",
   "L020",
@@ -40,13 +40,13 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-scene.md",
-     "sha256": "d676f0b934e7f58c4abe63a478394d6ee0fa583a27cef1766244a9f50bfc0c52",
+     "sha256": "2135de744efe1a61df499bb575f97823ad8461f0d259549300d2df4a917be3ff",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -89,9 +89,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -118,7 +118,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/laboratory-mode.md",
-     "sha256": "1db01d7a8853a216ce5830378be1c581e67acecdac94b6a10a444e97a77a8ddd",
+     "sha256": "995f2e4a043ed9c11de02e0b6249968a0480510ef216164159e99b00138ae75f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -176,9 +176,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -246,9 +246,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -281,9 +281,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -353,9 +353,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -388,7 +388,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -425,9 +425,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -437,8 +437,8 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-observed-case-evidence.md",
@@ -487,7 +487,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/laboratory-mode.md",
-     "sha256": "1db01d7a8853a216ce5830378be1c581e67acecdac94b6a10a444e97a77a8ddd",
+     "sha256": "995f2e4a043ed9c11de02e0b6249968a0480510ef216164159e99b00138ae75f",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -571,7 +571,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -600,9 +600,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -635,7 +635,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -670,9 +670,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -711,14 +711,14 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-observed-case-evidence.md",
@@ -826,9 +826,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "99f0543f52c23a3c56bd19e3ff8d82fff6f83ccd024e281f0c3f7853211605f4",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     }
    ],
    "application_gap": null,
@@ -855,7 +855,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -890,9 +890,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -939,7 +939,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -968,19 +968,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1009,7 +1009,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1038,15 +1038,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -1099,9 +1099,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -1139,15 +1139,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -1165,9 +1165,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -1200,9 +1200,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-visual-asset.md",
-     "sha256": "f36f16cdaedf4d22306e6d32d0f8aee22da44b0aba0101b2ad510d4645f04780",
+     "sha256": "a63c66c58346b18c77996a662c101bf553afa538bb84a1a9e675e1a64f2cc692",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -1220,7 +1220,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/game-design-core-loop.md",
-     "sha256": "449b1260fc01231249b3c99d6dd2569747332b1276cd271047d2ede3055b8bd8",
+     "sha256": "46e868875c79ded3d5c9062622e05c5a7911e0baa3475fdd06ace71072377f88",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1240,19 +1240,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1281,9 +1281,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-pipeline.md",
-     "sha256": "076c32e8c65695d0f89253567043f4e8801d55906c5667b859a88a9c270eef1c",
+     "sha256": "cebbcbe6d7fa6e29fa9f93d22afeab4c25133d4b829ee3e31027671b7e4a82ce",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -1310,7 +1310,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1345,7 +1345,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1371,15 +1371,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "005c0a006f6f6940b822250c51b438a62be089e5d90e28adff4a0cba1a88ec75",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-visual-asset.md",
-     "sha256": "f36f16cdaedf4d22306e6d32d0f8aee22da44b0aba0101b2ad510d4645f04780",
+     "sha256": "a63c66c58346b18c77996a662c101bf553afa538bb84a1a9e675e1a64f2cc692",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -1409,6 +1409,12 @@
      "sha256": "1401531b590b99645c0b3a91bef3a93b975445e6557e64d4b881846c09cbfc01",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Exige provas em vídeo novo e distingue roteiro, publicação e raster capturado."
     }
    ],
    "application_gap": null,
@@ -1435,9 +1441,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -1470,19 +1476,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1511,19 +1517,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1552,7 +1558,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1561,6 +1567,12 @@
      "sha256": "bf9ffa60286ea885e974179f082270442d3c6d8808fb8ed277c02a9b7851d546",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-gameplay-experience-review.md",
+     "sha256": "aa1db52783bb3748b81f5b4d90602a6cbcd68063a9ec3118324ce8b355056203",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Revisa o instante de reconhecimento do golpe e o retorno do controle."
     }
    ],
    "application_gap": null,
@@ -1578,15 +1590,21 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "selection_basis": "Testa o pior quadro em que carga, efeito, scroll, SAT e PSG coexistem."
     }
    ],
    "application_gap": null,
@@ -1642,9 +1660,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -1683,9 +1701,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-observed-case-evidence.md",
@@ -1695,7 +1713,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -1724,9 +1742,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -1759,9 +1777,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/evidence-protocol.md",
@@ -1794,7 +1812,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1826,9 +1844,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -1855,7 +1873,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -1890,7 +1908,7 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md",
-     "sha256": "4ba307e6af7371eea997584c1e003c505deb3ef7b0e797ae88e30ad7cca7269e",
+     "sha256": "fff0d17cfc35dceebf1f0342c6098d7f03b99d464e12dbbe79cfd1762478bbf0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -1916,7 +1934,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -1951,7 +1969,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2020,9 +2038,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-recipe-animacao-impacto.md",
-     "sha256": "4186be61648bf1c0c1a7119dcde44b4ad19cd399d8e872f5ad54c85b3fdc3348",
+     "sha256": "12462183252bb6507c7e7ff0aa0edeeab1de481f9c8853bff9658480220717e5",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -2066,7 +2084,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -2095,26 +2113,32 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Leva as deixas visuais à mesma tabela do PSG e exige a escuta da captura isolada."
     }
    ],
    "application_gap": null,
@@ -2141,26 +2165,26 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -2187,19 +2211,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2228,19 +2252,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-audio.md",
-     "sha256": "446c7ff413a78f421f50f8c55b939ddf7820dcdc8d190f0b72614145345f50f4",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "cab81cf237e5655f1063bf602cc4c1b0f9bf3693e392039650694bce93c81313",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
-     "sha256": "fdc55fcbba31cc67c11e18a15ffeb130d75ef4f10d89a362bd364081a4db5fc2",
+     "sha256": "b5146edeb604c9705e993ae62d25fa3c5fff60d5f6fc7ad0466fcbb78c43c219",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-audio.md",
-     "sha256": "bdc1dd5e80371ac908ba2785fb0985909c6a0b86f36100f75f5d5a076634bf8e",
+     "sha256": "c64908ec4c1eb647c92f2db77a5550a3d4283a6e633ad5cf3ae40704f14baad7",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2269,15 +2293,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2304,15 +2328,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2339,15 +2363,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2374,15 +2398,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -2409,15 +2433,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2452,15 +2476,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -2487,15 +2511,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2530,15 +2554,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2565,15 +2589,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2608,15 +2632,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2643,15 +2667,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/mugen-engine-quality.md",
-     "sha256": "6d4ea34e36334965f446dc8a222c37f3dcab15c7c060e0f14b7d31e29c79bf3b",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "sha256": "fec8af5f1a86bebe436964952164338f1516fb41ffff08f3e400d4372a87c612",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ],
    "application_gap": null,
@@ -2678,13 +2702,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-mugen-source-semantics.md",
-     "sha256": "5197f6dfb97c1d363b1ee8cb6316f324d18c9af678236fb56cab129aad46712f",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "a41008298712df505fbe4467eb248c195695c815944e99e87deefdf42e136138",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2713,13 +2737,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-mugen-source-semantics.md",
-     "sha256": "5197f6dfb97c1d363b1ee8cb6316f324d18c9af678236fb56cab129aad46712f",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "a41008298712df505fbe4467eb248c195695c815944e99e87deefdf42e136138",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2756,13 +2780,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-mugen-source-semantics.md",
-     "sha256": "5197f6dfb97c1d363b1ee8cb6316f324d18c9af678236fb56cab129aad46712f",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "a41008298712df505fbe4467eb248c195695c815944e99e87deefdf42e136138",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
-     "sha256": "ca4bb10ae636c23671333a81c4af87d756a65e83377d2d9cf55b70ad85902e2f",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -2799,9 +2823,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-mugen-source-semantics.md",
-     "coverage": "gap_resolved_this_curation",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope.",
-     "sha256": "5197f6dfb97c1d363b1ee8cb6316f324d18c9af678236fb56cab129aad46712f"
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD.",
+     "sha256": "a41008298712df505fbe4467eb248c195695c815944e99e87deefdf42e136138"
     }
    ],
    "application_gap": null,
@@ -2842,9 +2866,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-observed-case-evidence.md",
@@ -2883,15 +2907,33 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
      "coverage": "application_strengthened_20261018",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-gameplay-experience-review.md",
+     "sha256": "aa1db52783bb3748b81f5b4d90602a6cbcd68063a9ec3118324ce8b355056203",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Revisa o instante de reconhecimento do golpe e o retorno do controle."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/playable-fighter.md",
+     "sha256": "718c51a43a248a0cca42539021bd771e1cd707319bc1fa39b1a7da5a85e8524f",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Confronta os recortes de pixels e a resposta observada nos casos da Alis."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
+     "sha256": "e337159e94863b71f2fc2343bd5874a54f84f71ffc93b6bf1772d9a7e8b6a75e",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Distingue pressão, preparação visível e publicação atrasada."
     }
    ],
    "application_gap": null,
@@ -2932,15 +2974,15 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/first-playable-slice.md",
-     "sha256": "e1b7ec7d3d116056537666862550431e2a622b96cc03c10489136d1a46672c3b",
+     "sha256": "9d9db9f92a94c0b3566b0d741475b222f1c1cdabb971ae6fab36a03a890ab2e5",
      "coverage": "application_strengthened_20261018",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
@@ -2967,15 +3009,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "005c0a006f6f6940b822250c51b438a62be089e5d90e28adff4a0cba1a88ec75",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-visual-asset.md",
-     "sha256": "f36f16cdaedf4d22306e6d32d0f8aee22da44b0aba0101b2ad510d4645f04780",
+     "sha256": "a63c66c58346b18c77996a662c101bf553afa538bb84a1a9e675e1a64f2cc692",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -3010,15 +3052,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "005c0a006f6f6940b822250c51b438a62be089e5d90e28adff4a0cba1a88ec75",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-visual-asset.md",
-     "sha256": "f36f16cdaedf4d22306e6d32d0f8aee22da44b0aba0101b2ad510d4645f04780",
+     "sha256": "a63c66c58346b18c77996a662c101bf553afa538bb84a1a9e675e1a64f2cc692",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -3053,15 +3095,27 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "99f0543f52c23a3c56bd19e3ff8d82fff6f83ccd024e281f0c3f7853211605f4",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/new-visual-asset.md",
-     "sha256": "f36f16cdaedf4d22306e6d32d0f8aee22da44b0aba0101b2ad510d4645f04780",
+     "sha256": "a63c66c58346b18c77996a662c101bf553afa538bb84a1a9e675e1a64f2cc692",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+     "sha256": "0c01b80a303a2e7b6f7c9af1c116500a7a78357a409af0084bc3f27eff34131c",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Relaciona a escala local das poses à revisão de volume e perspectiva."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/playable-fighter.md",
+     "sha256": "718c51a43a248a0cca42539021bd771e1cd707319bc1fa39b1a7da5a85e8524f",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Confronta os recortes de pixels e a resposta observada nos casos da Alis."
     }
    ],
    "application_gap": null,
@@ -3088,13 +3142,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/original-artwork.md",
-     "sha256": "e3c3af1b107f6b3ff2a6095d0e9802dcca90cf3d0bd62e928a335615cf4611d2",
+     "sha256": "6e723da0adbceff96d1b9b69548856a0e088d77df6765272e9bed5cf1dfb5411",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -3131,13 +3185,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3182,15 +3236,21 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
-     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "path": "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+     "sha256": "0c01b80a303a2e7b6f7c9af1c116500a7a78357a409af0084bc3f27eff34131c",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Relaciona a escala local das poses à revisão de volume e perspectiva."
     }
    ],
    "application_gap": null,
@@ -3241,15 +3301,21 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
-     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "path": "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+     "sha256": "0c01b80a303a2e7b6f7c9af1c116500a7a78357a409af0084bc3f27eff34131c",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Relaciona a escala local das poses à revisão de volume e perspectiva."
     }
    ],
    "application_gap": null,
@@ -3276,15 +3342,21 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
-     "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "path": "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+     "sha256": "0c01b80a303a2e7b6f7c9af1c116500a7a78357a409af0084bc3f27eff34131c",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Relaciona a escala local das poses à revisão de volume e perspectiva."
     }
    ],
    "application_gap": null,
@@ -3311,9 +3383,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/original-artwork.md",
-     "sha256": "e3c3af1b107f6b3ff2a6095d0e9802dcca90cf3d0bd62e928a335615cf4611d2",
+     "sha256": "6e723da0adbceff96d1b9b69548856a0e088d77df6765272e9bed5cf1dfb5411",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     }
    ],
    "application_gap": null,
@@ -3348,15 +3420,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-to-rom.md",
-     "sha256": "4a7d09f0197b74c475b7a9fb834765a3c53ead99557d47daa145275d76386265",
+     "sha256": "c2d0013c1da36c9723b14a64c5bac29d3557aeb22769b98866c0fb2f37b40d71",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -3399,15 +3471,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-to-rom.md",
-     "sha256": "4a7d09f0197b74c475b7a9fb834765a3c53ead99557d47daa145275d76386265",
+     "sha256": "c2d0013c1da36c9723b14a64c5bac29d3557aeb22769b98866c0fb2f37b40d71",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -3434,15 +3506,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-to-rom.md",
-     "sha256": "4a7d09f0197b74c475b7a9fb834765a3c53ead99557d47daa145275d76386265",
+     "sha256": "c2d0013c1da36c9723b14a64c5bac29d3557aeb22769b98866c0fb2f37b40d71",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -3483,7 +3555,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
@@ -3542,20 +3614,26 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
-     "sha256": "99f0543f52c23a3c56bd19e3ff8d82fff6f83ccd024e281f0c3f7853211605f4",
+     "sha256": "ae749f5757d6b6db4cf8554ab08311b5fe83c8bc8af39c191d90fbfa284a4392",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Fixa marcas de gesto e testa recortes firmes e móveis em cels registrados."
     }
    ],
    "application_gap": null,
    "historical_or_refuted": null,
-   "scope_or_open_limit": "Animation exercise proposed/not rendered; gate checks structural coverage only.",
+   "scope_or_open_limit": "2026-10-29 application: Social/Hayato data replay and observation-scope checks; Hayato continuous perception and owner acceptance pending; no universal quality/repeatability claim. Original historical scope preserved in source curation.",
    "measuring_tools": [
     {
      "reference": "audit_animation_contract.py",
@@ -3569,6 +3647,14 @@
      "reference": "tools/sms_wrapper/audit_animation_contract.py",
      "matches": [
       "audit_animation_contract.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "audit_cutscene_timing.py",
+     "matches": [
+      "audit_cutscene_timing.py"
      ],
      "exists": true,
      "ambiguous": false
@@ -3591,7 +3677,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3634,7 +3720,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3693,7 +3779,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3752,7 +3838,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3811,7 +3897,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3870,7 +3956,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3929,7 +4015,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     }
@@ -3998,15 +4084,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-to-rom.md",
-     "sha256": "4a7d09f0197b74c475b7a9fb834765a3c53ead99557d47daa145275d76386265",
+     "sha256": "c2d0013c1da36c9723b14a64c5bac29d3557aeb22769b98866c0fb2f37b40d71",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -4097,15 +4183,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-to-rom.md",
-     "sha256": "4a7d09f0197b74c475b7a9fb834765a3c53ead99557d47daa145275d76386265",
+     "sha256": "c2d0013c1da36c9723b14a64c5bac29d3557aeb22769b98866c0fb2f37b40d71",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ],
    "application_gap": null,
@@ -4181,19 +4267,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/product-quality-checkpoint.md",
-     "sha256": "82974879685b44ffa476b76961fc5f05b9a8e0e0d30b1511dba25d84135bb97e",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "d562e5d40c6bc2f6918a90c3ea5004f4b69c0999b3fab8a1fb382f5ac9ad65fb",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval.; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     }
    ],
    "application_gap": null,
    "historical_or_refuted": null,
-   "scope_or_open_limit": null,
+   "scope_or_open_limit": "2026-10-29 application: Social/Hayato data replay and observation-scope checks; Hayato continuous perception and owner acceptance pending; no universal quality/repeatability claim. Original historical scope preserved in source curation.",
    "measuring_tools": [
     {
      "reference": "audit_animation_contract.py",
@@ -4339,30 +4425,48 @@
     "doc/curation/2026-10-10_l124_fluxo_sombra_material_sprite.json"
    ],
    "rule_section": "SMS_GLOBAL §114",
-   "current_rule_status": "L124 cumulative: v10 is historical diagnostic evidence; owner rejected animation-source v07 on 2026-10-12; project-specific manual v08 rebuild directive is active; no replacement art is produced or approved.",
+   "current_rule_status": "L124 cumulative: v10 is historical diagnostic evidence; owner rejected animation-source v07 on 2026-10-12; project-specific manual v08 rebuild directive is active; no replacement art is produced or approved. Cutscenes cel: autoria por material, prova em camadas e perfil obrigatório na curadoria e na entrega visual.",
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
-     "sha256": "005c0a006f6f6940b822250c51b438a62be089e5d90e28adff4a0cba1a88ec75",
+     "sha256": "0487015b7bf8a0be4873e627e7ec57baaad95575dc0f9650e281f0ba88793bea",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
-     "sha256": "f6174f20a0a2ff9c65e87287f3284f04f6490c63c049f4226dfe3aade57e7846",
+     "sha256": "17349464b630de4710fc4970a87ee2b41effc108ca202706cb0370a6b3514918",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "semantic_domain_review; lexical evidence is link support, not proof of understanding"
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "O construtor fixa tintas por material e prova numa cena a montagem em camadas antes de replicar."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "A entrada da curadoria encaminha cutscenes cel ao checklist de composição."
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+     "sha256": "f412f657e3fa500ec1cfdb747bd3406bbe0970cd32f672fa708f71a2176b7d20",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Leva paleta por material e camadas do piloto à revisão do framebuffer."
     }
    ],
    "application_gap": null,
    "historical_or_refuted": null,
-   "scope_or_open_limit": "For Dr. Social v08, tools are read-only for pixel correction: verify manually annotated zones and report violations, never remap. User feedback is attached to L124; curator must decide whether to amend SMS_GLOBAL §114 and add a measured gate. Exact ROM render does not imply visual acceptance.",
+   "scope_or_open_limit": "For Dr. Social v08, tools are read-only for pixel correction: verify manually annotated zones and report violations, never remap. User feedback is attached to L124; curator must decide whether to amend SMS_GLOBAL §114 and add a measured gate. Exact ROM render does not imply visual acceptance. Para a fera de Fates of Masters, comparar amostras e composição não comprova a percepção da cena inteira nem o replay da ROM.",
    "measuring_tools": [
     {
      "reference": "SMS_projects/master_of_fighters/tools/audit_dr_social_fabric_ramp.py",
@@ -4432,6 +4536,14 @@
      ],
      "exists": true,
      "ambiguous": false
+    },
+    {
+     "reference": "audit_cutscene_timing.py",
+     "matches": [
+      "audit_cutscene_timing.py"
+     ],
+     "exists": true,
+     "ambiguous": false
     }
    ]
   },
@@ -4457,7 +4569,7 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -4475,13 +4587,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-asset-pipeline.md",
-     "sha256": "076c32e8c65695d0f89253567043f4e8801d55906c5667b859a88a9c270eef1c",
-     "selection_basis": "workflow integration and independent forward/review tests, within declared scope"
+     "sha256": "cebbcbe6d7fa6e29fa9f93d22afeab4c25133d4b829ee3e31027671b7e4a82ce",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
-     "sha256": "27b6941cfd32d5724a7695b30789d6762917c21e4fedef87c555ad4f7814dc91",
-     "selection_basis": "workflow integration and independent forward/review tests, within declared scope"
+     "sha256": "c0f8dbe709e09576c42a9a63328b8530eeafbf398e0ece7220e73bb601e5934f",
+     "selection_basis": "Content reviewed: 2026-10-29 scoped artistic method, body choreography, temporal observation and historical-example limits; no runtime/art approval."
     }
    ]
   },
@@ -4495,13 +4607,13 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/original-artwork.md",
-     "sha256": "e3c3af1b107f6b3ff2a6095d0e9802dcca90cf3d0bd62e928a335615cf4611d2",
-     "selection_basis": "workflow integration for revision delta, independent double-check, scope-bound approval and historical organization"
+     "sha256": "6e723da0adbceff96d1b9b69548856a0e088d77df6765272e9bed5cf1dfb5411",
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/art-review.md",
-     "sha256": "580a7dcdef56dadab3ab47b5d1b7352e1f55e846f6f18bd950ac5e9010102065",
-     "selection_basis": "workflow integration for revision delta, independent double-check, scope-bound approval and historical organization"
+     "sha256": "f02f3337dc0db9f264bb0f1fe38db677fe048e341930d5a97344a9e23e6ddadc",
+     "selection_basis": "2026-10-30 content review: explicit owner closure, equipment authority, shared palette and exact derivative reuse; no inferred playback."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/artifact-organization.md",
@@ -4511,7 +4623,7 @@
    ],
    "application_gap": null,
    "historical_or_refuted": null,
-   "scope_or_open_limit": "Applies to concept/model sheet production and promotion. Registry/checklist hashes measure declared consistency; visual truth still requires independent review and owner decision. Approval does not extend to derived sprites or ROM.",
+   "scope_or_open_limit": "2026-10-29 application: Social/Hayato data replay and observation-scope checks; Hayato continuous perception and owner acceptance pending; no universal quality/repeatability claim. Original historical scope preserved in source curation.",
    "measuring_tools": [
     {
      "reference": "audit_art_review_checklist.py",
@@ -4634,9 +4746,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ]
   },
@@ -4656,9 +4768,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-mugen-source-semantics.md",
-     "sha256": "5197f6dfb97c1d363b1ee8cb6316f324d18c9af678236fb56cab129aad46712f",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "a41008298712df505fbe4467eb248c195695c815944e99e87deefdf42e136138",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ]
   },
@@ -4672,15 +4784,15 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "application_strengthened_20261018",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ]
   },
@@ -4700,9 +4812,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ]
   },
@@ -4716,9 +4828,9 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-runtime-optimization.md",
-     "sha256": "8a4305d5667b7c28ca11d590dc3456be8972eaa220e867ad76f64b0292bad603",
-     "coverage": "existing_application_entrypoint",
-     "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
+     "sha256": "540a1fc03e8b16a66386b1b30c9bd2d4d8e2ee27f74562f204a095478d7e8740",
+     "coverage": "application_reviewed_20261024",
+     "selection_basis": "Entrypoint relido; mantém contrato anterior e aplica curadoria Mugenesis com limites, sem importar hardware ou claims MD."
     }
    ]
   },
@@ -4732,19 +4844,19 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
-     "sha256": "22e1f15b4104f7327c090bfdc0f1f3b70112a11c68ef750b5e2188c2496c5140",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "domain_review; a integridade da escrita fora do VBlank é hipótese de VDP/mapper resolvida em segunda implementação — o workflow que decide quando usar BlastEm carrega o caso"
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/curation-learning.md",
-     "sha256": "0e45cb30d8ee7f6f59de5244034867309d7c6c479c7d11c93f9cb7b9fd1d453d",
+     "sha256": "f6f4748a023923a5d1c739ce8c577a7ac7659d065f9581ee04e7c05476af60d0",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
-     "sha256": "c7e8a9269dbefbb38def024105851c4bd2484fac7b9ce05e13964f60e1753f31",
+     "sha256": "5b50f48ec5c8e614939b200b888fb3acbccae0b66e8761fe10717a3a69fc2bf8",
      "coverage": "application_strengthened_20261018",
      "selection_basis": "Existing domain route re-read; 2026-10-18 adds observed assertions, timing/presentation/custody limits without replacing prior scope."
     }
@@ -4766,9 +4878,9 @@
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
-     "sha256": "7218ac0bee50f8a346fe20788be9a5cde817818a38b7de934d3c62f18fd0a333",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "the live SAT/ec and framebuffer evidence comes from a private isolated session; the workflow carries the session contract"
+     "selection_basis": "the live SAT/ec and framebuffer evidence comes from a private isolated session; the workflow carries the session contract; 2026-11-02: reviewed explicit receipt/ROM/session consumption and scoped validation; private-session controls unchanged."
     },
     {
      "path": "tools/sms_wrapper/.agent/skills/sms-sprites-metasprite.md",
@@ -4801,15 +4913,20 @@
    "application_entrypoints": [
     {
      "path": "tools/sms_wrapper/.agent/workflows/release-rom.md",
-     "sha256": "ae177ad06efd49cde2014de5025baae6814d9e24bbceae5a4415c03fd62e61ba",
+     "sha256": "52b534c422f9a448c51524e0cfddffd342b9045b55026536e99e77696b17cdb7",
      "coverage": "existing_application_entrypoint",
-     "selection_basis": "the release workflow owns build_record/evidence projections; the lesson requires the source ROM SHA to equal the current ROM before an axis is promoted"
+     "selection_basis": "the release workflow owns build_record/evidence projections; the lesson requires the source ROM SHA to equal the current ROM before an axis is promoted; 2026-11-01: reviewed owner target60/floor58, raw windows and functional/per-frame limits."
     },
     {
      "path": "tools/sms_wrapper/.agent/workflows/async-promotion-loop.md",
      "sha256": "b686e9e87bb1444e9979a8faf18f15e69893306ead17afae8b97e8abad637f58",
      "coverage": "existing_application_entrypoint",
      "selection_basis": "async promotion carries evidence between lots; a stale projection cannot cross the lot boundary or inherit axes from another binary"
+    },
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/emulator-isolated-session.md",
+     "sha256": "d9fcd122b61bbdbc17163b1eff86042631802d130ec22a0afb461acaa69cdd31",
+     "selection_basis": "2026-11-02: same owning selector and native bundle/audio producers; explicit session cannot inherit another session media; consistency does not approve delivery."
     }
    ],
    "application_gap": null,
@@ -4833,6 +4950,133 @@
      "ambiguous": false
     }
    ]
+  },
+  {
+   "lesson_id": "L139",
+   "sources": [
+    "doc/curation/2026-10-27_l139_mapper_image_alias.json"
+   ],
+   "rule_section": "SMS_GLOBAL §131",
+   "current_rule_status": "fechada_com_ferramenta_e_correcao",
+   "application_entrypoints": [
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "private mapper diagnostics compare resident VRAM to the ROM and preserve the emulator/hardware claim boundary"
+    }
+   ],
+   "application_gap": null,
+   "historical_or_refuted": null,
+   "scope_or_open_limit": "Specific non-power-of-two mapper alias; size alone does not prove runtime mapping or hardware.",
+   "measuring_tools": [
+    {
+     "reference": "build_inner.py",
+     "matches": [
+      "build_inner.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "blastem_sms.py",
+     "matches": [
+      "blastem_sms.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "audit_blastem_sms.py",
+     "matches": [
+      "audit_blastem_sms.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    }
+   ]
+  },
+  {
+   "lesson_id": "L140",
+   "sources": [
+    "doc/curation/2026-10-27_l140_facing_cache_contract.json"
+   ],
+   "rule_section": "SMS_GLOBAL §132",
+   "current_rule_status": "fechada_com_ferramenta_e_correcao",
+   "application_entrypoints": [
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/blastem-sms-diagnostics.md",
+     "sha256": "32cebbe522c18985751616148592183a26dcbc00b68b6f8ecfae38edcf9a8163",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "private diagnostics distinguish resident facing bytes from submitted and displayed state"
+    }
+   ],
+   "application_gap": null,
+   "historical_or_refuted": null,
+   "scope_or_open_limit": "Facing layout and resident cache identity; not full SAT, visible contact or delivery.",
+   "measuring_tools": [
+    {
+     "reference": "mugen2sms/generators/versus_scene_cut.py",
+     "matches": [
+      "mugen2sms/generators/versus_scene_cut.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "build_inner.py",
+     "matches": [
+      "build_inner.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "blastem_sms.py",
+     "matches": [
+      "blastem_sms.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    },
+    {
+     "reference": "audit_blastem_sms.py",
+     "matches": [
+      "audit_blastem_sms.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    }
+   ]
+  },
+  {
+   "lesson_id": "L141",
+   "sources": [
+    "doc/curation/2026-11-27_l141_ficha_ilustrada.json"
+   ],
+   "rule_section": "SMS_GLOBAL §136",
+   "current_rule_status": "fechada_com_ferramenta",
+   "application_entrypoints": [
+    {
+     "path": "tools/sms_wrapper/.agent/workflows/playable-fighter.md",
+     "sha256": "718c51a43a248a0cca42539021bd771e1cd707319bc1fa39b1a7da5a85e8524f",
+     "coverage": "existing_application_entrypoint",
+     "selection_basis": "Encaminha a revisão de arte e de golpe ao aceite da edição ilustrada."
+    }
+   ],
+   "application_gap": null,
+   "historical_or_refuted": null,
+   "scope_or_open_limit": "Edição documental. Legibilidade e arte precisam de revisão. A ficha não mede runtime.",
+   "measuring_tools": [
+    {
+     "reference": "audit_character_sheet.py",
+     "matches": [
+      "audit_character_sheet.py"
+     ],
+     "exists": true,
+     "ambiguous": false
+    }
+   ]
   }
  ],
  "limits": [
@@ -4843,7 +5087,8 @@
   "Tool-reference parsing may include documented APIs whose filenames are omitted; manually review unresolved references.",
   "Domain labels are heuristic; many runtime lessons concern tooling, methods and art evidence.",
   "Entry-point selection is manually reviewed at domain level; route existence is not runtime execution, learner comprehension or full behavioral coverage.",
-  "Three application gaps deliberately remain empty until the coordinator teaches their missing application in canonical skills."
+  "Three application gaps deliberately remain empty until the coordinator teaches their missing application in canonical skills.",
+  "source_coverage_sha256 is the preserved historical coverage snapshot; L139–L141 were bound separately in this update."
  ],
  "application_records": [
   {
@@ -5499,6 +5744,136 @@
     "tools/sms_wrapper/.agent/workflows/curation-learning.md"
    ],
    "record_interpretation": "existing_lesson_application_with_tool_calibration_and_native_reviews"
+  },
+  {
+   "path": "doc/curation/2026-11-29_l124_cutscenes_cel_sms.json",
+   "sha256": "9766c9732c0e0b27220299e57f4aec5065e0c0d2b215bb37b9fa0528a8322793",
+   "type": "curation",
+   "defined_lesson_ids": [],
+   "referenced_lesson_ids": [
+    "L124"
+   ],
+   "applied_lesson_ids": [
+    "L124"
+   ],
+   "lessons_empty": true,
+   "has_validation_or_evidence": true,
+   "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "ampliação da aplicação de L124 ao método de cutscenes"
+   },
+   "application_entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+    "tools/sms_wrapper/.agent/workflows/art-review.md",
+    "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
+    "tools/sms_wrapper/.agent/workflows/curation-learning.md"
+   ],
+   "record_interpretation": "existing_lesson_application_with_cutscene_promotion_gate"
+  },
+  {
+   "path": "doc/curation/2026-12-13_cutscenes_e_atuacao_sms.json",
+   "sha256": "871af77fac3d0e76ce7a994b1bfc6bc4195d6175c5247830794e3583596c272a",
+   "type": "curation",
+   "defined_lesson_ids": [],
+   "referenced_lesson_ids": [
+    "L013",
+    "L056",
+    "L058",
+    "L061",
+    "L078",
+    "L079",
+    "L084",
+    "L104",
+    "L105",
+    "L113",
+    "L124",
+    "L133"
+   ],
+   "applied_lesson_ids": [
+    "L013",
+    "L056",
+    "L058",
+    "L061",
+    "L078",
+    "L079",
+    "L084",
+    "L104",
+    "L105",
+    "L113",
+    "L124",
+    "L133"
+   ],
+   "lessons_empty": true,
+   "has_validation_or_evidence": true,
+   "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "Aplicação das lições existentes em workflow central com preflight calibrado."
+   },
+   "application_entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/cutscene-production.md",
+    "tools/sms_wrapper/.agent/workflows/artwork-to-rom-lifecycle.md",
+    "tools/sms_wrapper/.agent/skills/sms-sprite-animation.md",
+    "tools/sms_wrapper/.agent/skills/sms-psg-composition.md",
+    "tools/sms_wrapper/.agent/skills/sms-vram-vblank-budget.md",
+    "tools/sms_wrapper/.agent/ARCHITECTURE.md",
+    "tools/sms_wrapper/.agent/pipelines/aaa_scene_v1.json",
+    "tools/sms_wrapper/.agent/workflows/new-scene.md",
+    "tools/sms_wrapper/.agent/workflows/new-audio.md",
+    "tools/sms_wrapper/.agent/skills/sms-pixel-translate.md",
+    "tools/sms_wrapper/.agent/skills/sms-vdp-tiles.md"
+   ],
+   "record_interpretation": "existing_lessons_with_mof_v002_reference_and_unapproved_jj_controls"
+  },
+  {
+   "path": "doc/curation/2026-12-15_alis_continuidade.json",
+   "sha256": "4667b73ee210bdb8267c885d2bdb6d2b9cb53d77a877a339512b2c93778e600d",
+   "type": "curation",
+   "defined_lesson_ids": [],
+   "referenced_lesson_ids": [
+    "L013",
+    "L060",
+    "L098",
+    "L102",
+    "L104",
+    "L105",
+    "L106",
+    "L107",
+    "L113",
+    "L124",
+    "L138"
+   ],
+   "applied_lesson_ids": [
+    "L013",
+    "L060",
+    "L098",
+    "L102",
+    "L104",
+    "L105",
+    "L106",
+    "L107",
+    "L113",
+    "L124",
+    "L138"
+   ],
+   "lessons_empty": true,
+   "has_validation_or_evidence": true,
+   "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "Aplicação de lições existentes. Aceite de gameplay continua pendente."
+   },
+   "application_entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/agent-session-bootstrap.md",
+    "tools/sms_wrapper/.agent/workflows/playable-fighter.md",
+    "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+    "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
+    "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
+    "tools/sms_wrapper/.agent/skills/sms-gameplay-experience-review.md",
+    "tools/sms_wrapper/.agent/pipelines/aaa_scene_v1.json"
+   ],
+   "record_interpretation": "existing_lessons_with_alis_pose_and_strike_controls"
   }
  ]
 }

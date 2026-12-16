@@ -6,6 +6,9 @@ System. Este runbook coordena `original-artwork.md`, `art-review.md`,
 substitui os contratos técnicos ou os documentos do projeto.
 Organização/retomada segue `artifact-organization.md`: um registro por projeto,
 heads por papel e revisão, decisões ligadas ao hash e reservas antes da escrita.
+Para um lutador, execute o recorte por personagem, ação e adversário em
+[`playable-fighter.md`](playable-fighter.md). A mesma fonte de arte alimenta
+a revisão do gesto e a medição do contato no duelo.
 
 ## Estados de promoção
 
@@ -71,6 +74,9 @@ aprovação de um estágio para outro nem de um hash para outro.
    restante. `source_pose_count` é desenho, não objeto VDP. Valores não medidos
    ficam `pending`/proposta. Rodar `audit_animation_contract.py`; após PNGs,
    `audit_animation_semantics.py` e revisão do movimento.
+   Antes do acabamento, aplicar coreografia corporal e teste gestual temporal
+   de `sms-sprite-animation.md`. Separar sete aplicações planejadas de efeitos
+   observados; não congelar postura para preservar identidade.
 7. **Produzir a prova técnica conforme o padrão do projeto.** Duas poses
    distintas (idle e ação), paleta, escala, canvas tile-alinhado, equipamento
    inteiro e mapa de tiles em painel separado. Essa prova valida a rota de
@@ -103,15 +109,55 @@ aprovação de um estágio para outro nem de um hash para outro.
     frame-paced e revisão da timeline. ACK ou screenshot estático não provam
     movimento. Igualdade pixel a pixel prova renderização daquela ROM, não
     anatomia, estilo, timing, gameplay ou qualidade AAA.
+    Abrir o checkpoint de seis eixos em `art-review.md`, com o gate existente
+    `audit_art_review_checklist.py`. Stepping confere estados; captura em run
+    livre e percepção contínua têm escopos próprios. `needs_evidence` conserva
+    a candidata/controle sem fabricar revisão temporal ou autorizar produção.
 11. **Integrar somente após a aprovação da conversão.** Obter revisão
     independente e humana do que aparece no ROM. Mapear paleta por material
     para P1 compartilhada; medir coexistência de elenco, cenário/HUD, VRAM,
     RAM, ROM/banking, SAT/scanline e pior VBlank da cena real. ROM diagnóstica
     fica fora de `res/` e não é entrega.
 12. **Fechar produção com evidência atual.** Validar gameplay/interação,
-    animação, FPS apropriado (50/60), áudio, memória e budgets conforme
-    GDD/TDD/spec. Mudança/relink da ROM exige evidência fresca. Declarar apenas
+    animação, alvo de 60 FPS com piso de 58 por janela válida (SMS_GLOBAL §133),
+    áudio, memória e budgets conforme GDD/TDD/spec. PAL50 é diagnóstico
+    regional. Mudança/relink da ROM exige evidência fresca. Declarar apenas
     eixos pagos e dentro do teto de claims aprovado.
+
+## Cutscenes e grafismos em cores chapadas
+
+Para decupagem, piloto, atuação e validação audiovisual, siga
+[produção de cutscenes](cutscene-production.md).
+
+Checkpoint obrigatório de autoria e curadoria (L124, SMS_GLOBAL §114).
+O agente construtor demonstra a técnica numa cena representativa antes de
+replicá-la. Se o lote corrige granulação, congele o enquadramento, registre
+o antes e depois e compare pixels isolados no mesmo recorte.
+
+Defina as tintas CRAM e o papel de cada tom antes da autoria. Preserve a
+paleta e os materiais estabelecidos ao passar de um plano para outro. Em
+cel shading, cada face usa uma cor do conjunto definido, com sombra, base e
+luz separadas por bordas. Resolva os detalhes por planos de cor, sem gradiente
+ou difusão de erro. Ao partir de uma fonte RGB, registre as amostras de cada
+material e o índice físico a que correspondem. Empacote os PNGs indexados por
+vizinho mais próximo e confira as arestas em escala nativa.
+
+Entregue e vincule pelo hash as placas de cenário, os cels dos atores e os
+efeitos. Use padrões e mapas de fundo para arquitetura e massas largas. Use
+sprites para partes móveis independentes ou ações de leitura rápida, como
+boca, olhos, cursor e descarga. Defina os apoios, a prioridade na SAT, o
+intervalo das exposições e os bytes de mapa em cada troca. Navegação, falas e
+mudanças de câmera mantêm suas marcas de entrada e saída.
+
+Para promover, use o [checklist obrigatório de cutscene](art-review.md#curadoria-de-cutscene-em-cel-shading).
+O agente construtor fornece a composição verificável, as amostras de
+material e o plano de atuação. O revisor independente confere a cena a
+1×, a 4× por vizinho mais próximo e em movimento antes do aceite do dono.
+
+Compare a composição com o framebuffer da mesma ROM. Em movimento, compare
+a ordem e a duração das exposições e observe a consequência do controle.
+Registre o pior VBlank e meça cada janela válida de FPS junto com o trecho
+funcional. Use o mesmo processo para fundo, figura e efeitos de outras cenas.
 
 ## Curadoria
 

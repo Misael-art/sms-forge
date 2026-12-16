@@ -1,0 +1,27 @@
+{
+  "schema": "character_sheet_v1",
+  "character": "Lucia",
+  "edition": "L1",
+  "docx": {
+    "path": "doc/ficha_tecnica_lucia_l1.docx",
+    "sha256": "f9b4e096ae6356720cc2889ab63b2e69dd87d5c6c05c84a42fa1c2e2e96f34a2"
+  },
+  "pdf": {
+    "path": "out/qa/lucia_plano_l1/ficha_tecnica_lucia_l1.pdf",
+    "sha256": "a82c87c1d79fe05d747bf9b1510201db1f53d4640f5cca9966f41554fd854d13"
+  },
+  "figures": {
+    "1": {
+      "blip": "68b203f27ba74183bfc979ad79a59af5b27c4ecc51bbd09ef258e7821ae4e45e"
+    }
+  },
+  "reference": {
+    "path": "data/source_art/concept_art/lucia_psychic_world/review_drafts/model_sheet_v2/Lucia_Model_Sheet_V2.png",
+    "sha256": "68b203f27ba74183bfc979ad79a59af5b27c4ecc51bbd09ef258e7821ae4e45e"
+  },
+  "command_list": {
+    "path": "doc/command-list-lucia-l1.md",
+    "sha256": "4d2b86a4aa6d1fb2ae413fac65da2a88aa241af0b42942ced8cf0957d0bd9e68"
+  },
+  "scope": "Proposta de luta, sem atlas nem ROM."
+}

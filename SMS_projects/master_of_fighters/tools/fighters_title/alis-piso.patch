@@ -1,0 +1,12 @@
+--- a/SMS_projects/master_of_fighters/src/alis_chapter.c
++++ b/SMS_projects/master_of_fighters/src/alis_chapter.c
+@@ -677,6 +677,9 @@
+     /* Lower the blue sky value one SMS step. Preserve HUD and costumes. */
+     mof_feedback.palette[14]=0x24;
+     SMS_setBGPaletteColor(14,0x24);
++    /* Cool the concrete behind the warm costumes. Keep feedback restoration in sync. */
++    mof_feedback.palette[9]=0x29;
++    SMS_setBGPaletteColor(9,0x29);
+ #endif
+ #endif
+ #endif

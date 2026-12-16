@@ -1,0 +1,111 @@
+{
+  "asset_id": "lucia-psychic-world-model-sheet-v03",
+  "status": "candidate_pending_owner_review",
+  "character": "LUCIA",
+  "sequence": 1,
+  "revision": 3,
+  "style_id": "CPS2-Alpha-Cel",
+  "franchise": "Psychic World",
+  "platform_era": "Sega Master System   ·   Master of Fighters",
+  "status_label": "V03   /   EM REVISÃO",
+  "layout": {
+    "art_x": 200,
+    "art_y": 120,
+    "view_labels": [
+      {
+        "text": "FRENTE",
+        "center_x": 341
+      },
+      {
+        "text": "PERFIL DIREITO",
+        "center_x": 650
+      },
+      {
+        "text": "COSTAS",
+        "center_x": 955
+      },
+      {
+        "text": "ROSTO  /  ESP BOOSTER",
+        "center_x": 1445
+      },
+      {
+        "text": "POSE-ASSINATURA  /  CONCENTRAÇÃO",
+        "center_x": 2005
+      }
+    ],
+    "view_label_y": 859,
+    "ruler_units": 6.5,
+    "ruler_top": 165,
+    "ruler_bottom": 826,
+    "ruler_x": 104,
+    "baseline_start_x": 152,
+    "baseline_end_x": 1090,
+    "baseline_label": "LINHA DE APOIO COMUM"
+  },
+  "cards": [
+    {
+      "title": "Documento / estilo",
+      "body": "Ficha de personagem   ·   CPS2-Alpha-Cel   ·   Catálogo 01\nStreet Fighter Zero (Alpha)   ·   Arcade CPS-2   ·   Anos 1990\nBengus é a referência de arte conceitual da Capcom. Ilustração do projeto via ImageGen."
+    },
+    {
+      "title": "Traço",
+      "body": "Ilustração digital com contorno escuro e linhas internas mais finas.\nSeparar a franja em mechas grandes. Manter o aro visível entre elas.\nO perfil mostra o encaixe do módulo ciano na altura da orelha."
+    },
+    {
+      "title": "Morfologia",
+      "body": "Rosto oval, olhos azuis grandes e franja alta.\nO cabelo longo acompanha a curva das costas até o quadril.\nAs ombreiras arredondadas deixam livre o movimento dos braços."
+    },
+    {
+      "title": "Sombra e luz",
+      "body": "Luz alta e frontal. Agrupar os brilhos do cabelo em arcos curtos.\nDefinir a sombra da franja sem cobrir os olhos.\nReservar os reflexos mais claros para o aro, as ombreiras e o ESP Booster."
+    },
+    {
+      "title": "Biotipo",
+      "body": "Porte esguio, ombros relaxados e pernas longas.\nNa concentração, girar o tronco e abrir a mão à frente do corpo.\nA inclinação dos ombros acompanha o gesto. A outra mão equilibra a pose."
+    },
+    {
+      "title": "Escala relativa",
+      "body": "H corresponde à distância do topo do crânio ao queixo, sem o volume do cabelo.\nCerca de 6,5 H na vista frontal. Frente, perfil e costas usam a mesma escala.\nO detalhe do rosto tem ampliação própria."
+    },
+    {
+      "title": "Paleta por material   /   SMS",
+      "body": "Cabelo   ·   Traje   ·   Armadura   ·   ESP   ·   Metal   ·   Pele   ·   Contorno\nProposta CRAM em hexadecimal, da esquerda para a direita.",
+      "chip_labels": [
+        "$17",
+        "$12",
+        "$11",
+        "$26",
+        "$21",
+        "$24",
+        "$10",
+        "$28",
+        "$2A",
+        "$1B",
+        "$06",
+        "$00"
+      ],
+      "chips": [
+        "#ff5555",
+        "#aa0055",
+        "#550055",
+        "#aa55aa",
+        "#5500aa",
+        "#0055aa",
+        "#000055",
+        "#00aaaa",
+        "#aaaaaa",
+        "#ffaa55",
+        "#aa5500",
+        "#000000"
+      ]
+    },
+    {
+      "title": "Fundo e alinhamento",
+      "body": "Fundo marfim liso. A linha de apoio une as três vistas em repouso.\nAlinhar o cinto, os punhos e o topo das botas entre as vistas.\nA mão aberta deve se destacar do cabelo e do tronco."
+    },
+    {
+      "title": "Identidade visual",
+      "body": "Lucia   ·   Psychic World   ·   ESP Booster\nCabelo magenta, arco prateado e módulos ciano nas laterais.\nTraje violeta, painéis sobre o short, ombreiras azuis e botas altas."
+    }
+  ]
+}

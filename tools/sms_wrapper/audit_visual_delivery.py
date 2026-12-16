@@ -14,6 +14,7 @@ Blockers permanentes (vocabulário estável):
   stage_contains_branding_or_reference_screen
   hud_overlap_or_clipping
   rom_asset_binding_unproven
+  cutscene_cel_review_unproven
   canvas_not_sms
 
 Uso:
@@ -34,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from audit_rom_asset_binding import audit as binding_audit, sha256_file  # noqa: E402
+from audit_art_review_checklist import CEL_CUTSCENE_KIND, audit as art_review_audit  # noqa: E402
 from png_io import read_indexed_png, write_indexed_png  # noqa: E402
 
 SMS_CANVAS = {(256, 192), (256, 224)}  # 224 só com VDPFEATURE_224LINES declarado
@@ -149,6 +151,24 @@ def audit(project, contract_path=None, delivery=False):
     if epoch in INELIGIBLE_EPOCHS and wants_delivery:
         if "wrong_visual_epoch" not in codes:
             codes.append("wrong_visual_epoch")
+
+    if wants_delivery and (data.get("scene_kind") == CEL_CUTSCENE_KIND or "cutscene_review" in data):
+        try:
+            review_path = data.get("cutscene_review")
+            if not isinstance(review_path, str) or not review_path.strip():
+                raise ValueError("cutscene_review ausente")
+            with open(_rel(project, review_path), encoding="utf-8") as stream:
+                manifest = json.load(stream)
+            review = art_review_audit(manifest, project, require_cel_cutscene=True)
+            if review["status"] != "pass":
+                detail = [item for key in ("problems", "failed_axes", "pending_axes")
+                          for item in review.get(key, [])]
+                raise ValueError(", ".join(detail) or review["status"])
+            if manifest["asset"]["sha256"] != data.get("cutscene_composition_sha256"):
+                raise ValueError("revisão não corresponde ao SHA da composição em entrega")
+        except (OSError, ValueError) as exc:
+            problems.append(f"cutscene_cel_review_unproven: {exc}")
+            codes.append("cutscene_cel_review_unproven")
 
     shas = {}
     for ch_spec in data.get("characters") or []:
@@ -334,6 +354,23 @@ def _self_check() -> int:
         json.dump(good, open(os.path.join(d, "doc", "visual_delivery_contract.json"), "w"))
         p, codes, _ = audit(d, delivery=True)
         assert not p, f"entrega válida reprovou: {p}"
+
+        from pathlib import Path
+        from tests.test_art_cel_cutscene import cel_cutscene_fixture
+
+        cutscene_contract = Path(d) / "doc" / "cutscene-contract.json"
+        cutscene = dict(good, scene_kind=CEL_CUTSCENE_KIND)
+        cutscene_contract.write_text(json.dumps(cutscene))
+        assert "cutscene_cel_review_unproven" in audit(d, cutscene_contract, delivery=True)[1]
+        checklist = cel_cutscene_fixture(Path(d))
+        (Path(d) / "cel-review.json").write_text(json.dumps(checklist))
+        cutscene.update(cutscene_review="cel-review.json",
+                        cutscene_composition_sha256="0" * 64)
+        cutscene_contract.write_text(json.dumps(cutscene))
+        assert "cutscene_cel_review_unproven" in audit(d, cutscene_contract, delivery=True)[1]
+        cutscene["cutscene_composition_sha256"] = checklist["asset"]["sha256"]
+        cutscene_contract.write_text(json.dumps(cutscene))
+        assert not audit(d, cutscene_contract, delivery=True)[0]
 
         # Época D1 + probes idênticos + HAMOOPIG + escala baixa + HUD overlap
         probe = os.path.join(d, "res", "sprites", "spr_kairo_vant_probe.png")

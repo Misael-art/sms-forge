@@ -1,0 +1,156 @@
+--- a/SMS_projects/master_of_fighters/src/retrodev_intro.c
++++ b/SMS_projects/master_of_fighters/src/retrodev_intro.c
+@@ -1,5 +1,6 @@
+ #ifdef MOF_RETRODEV_INTRO
+ #ifdef MOF_MUNDOS_OFFICIAL
++#include "../inc/alis_chapter.h"
+ #pragma codeseg SMSBANK_MAGIC
+ #pragma constseg SMSBANK_MAGIC
+ #else
+@@ -46,6 +47,11 @@
+     SMS_setBackdropColor(0u);
+     backdrop(0x3fu);
+
++#ifdef MOF_FIGHTERS_TITLE
++    extern volatile unsigned char mof_runtime_phase;
++    unsigned char held=0u;
++    mof_runtime_phase=15u;
++#endif
+     for (frame=0u; frame<RETRODEV_TOTAL; ++frame) {
+         SMS_waitForVBlank();
+         if (!frame) SMS_displayOn();
+@@ -73,7 +79,18 @@
+         if (mof_vline<mof_min_vline) mof_min_vline=mof_vline;
+         if (mof_vline<192u) ++mof_vblank_overrun;
+         ++mof_presented_frame;
++#ifdef MOF_FIGHTERS_TITLE
++        {
++            unsigned char keys=(unsigned char)SMS_getKeysStatus();
++            if (keys & ~held & (PORT_A_KEY_1|PORT_A_KEY_2)) break;
++            held=keys;
++        }
++#endif
+     }
++#ifdef MOF_FIGHTERS_TITLE
++    SMS_displayOff();
++    SMS_setBGScrollY(0);
++#endif
+     PSGStop();
+ }
+ #endif
+--- a/SMS_projects/master_of_fighters/src/dedicatoria.c
++++ b/SMS_projects/master_of_fighters/src/dedicatoria.c
+@@ -1,5 +1,6 @@
+ #ifdef MOF_DEDICATION
+ #ifdef MOF_MUNDOS_OFFICIAL
++#include "../inc/alis_chapter.h"
+ #pragma codeseg SMSBANK_MAGIC
+ #pragma constseg SMSBANK_MAGIC
+ #else
+@@ -23,6 +24,11 @@
+     SMS_setSpriteMode(SPRITEMODE_NORMAL);
+     SMS_useFirstHalfTilesforSprites(0);
+     mof_vblank_end_high=0u;
++#ifdef MOF_FIGHTERS_TITLE
++    extern volatile unsigned char mof_runtime_phase;
++    unsigned char held=(unsigned char)SMS_getKeysStatus();
++    mof_runtime_phase=16u;
++#endif
+     for (frame=0u; frame<MOF_DEDICATION_FRAMES; ++frame) {
+         SMS_waitForVBlank();
+         if (!(frame&3u)) {
+@@ -39,6 +45,13 @@
+         if (mof_vline>mof_vblank_end_high) mof_vblank_end_high=mof_vline;
+         if (mof_vline<192u) ++mof_vblank_overrun;
+         ++mof_presented_frame;
++#ifdef MOF_FIGHTERS_TITLE
++        {
++            unsigned char keys=(unsigned char)SMS_getKeysStatus();
++            if (keys & ~held & (PORT_A_KEY_1|PORT_A_KEY_2)) break;
++            held=keys;
++        }
++#endif
+     }
+     PSGStop();
+     SMS_setAddr(0x82ffu);
+--- a/SMS_projects/master_of_fighters/src/mundos_native.inc
++++ b/SMS_projects/master_of_fighters/src/mundos_native.inc
+@@ -85,11 +85,58 @@
+     SMS_loadSpritePalette(palette+16u);
+ }
+
++#ifdef NATIVE_BRIDGES
++/* 1..240 write bytes, FE delays a short burst, FF selects the VDP border.
++   During a duel only the write opcode is used, entirely inside VBlank. */
++static void native_bridge(const uint8_t *run) __z88dk_fastcall __naked
++{
++    (void)run;
++    __asm
++        ld c,#0xbe
++    bridge_next:
++        ld a,(hl)
++        inc hl
++        or a
++        ret z
++        cp #254
++        jr z,bridge_delay
++        jr nc,bridge_band
++        ld b,a
++        ld a,(hl)
++        inc hl
++        out (#0xbf),a
++        ld a,(hl)
++        inc hl
++        out (#0xbf),a
++        otir
++        jr bridge_next
++    bridge_delay:
++        ld b,(hl)
++        inc hl
++    bridge_spin:
++        djnz bridge_spin
++        jr bridge_next
++    bridge_band:
++        ld a,(hl)
++        inc hl
++        out (#0xbf),a
++        ld a,#0x87
++        out (#0xbf),a
++        jr bridge_next
++    __endasm;
++}
++#endif
++
++
+ static void native_shutter_upload(uint8_t source_bank,uint8_t packet_bank,
+                                   uint16_t destination,const uint8_t *source,uint16_t size)
+ {
+     MUNDOS_MAP(source_bank);
+-    UNSAFE_SMS_VRAMmemcpy(destination,source,size);
++#ifdef NATIVE_BRIDGES
++    if (destination==0xffffu) native_bridge(source);
++    else
++#endif
++        UNSAFE_SMS_VRAMmemcpy(destination,source,size);
+     MUNDOS_MAP(packet_bank);
+ }
+
+@@ -164,7 +211,7 @@
+     }
+     if (flags & 8u) SMS_displayOn();
+ #ifdef NATIVE_JJ_PAN
+-    if (target==0xfcu) return mof_mundos_page;
++    if (target==0xfcu || target==0xf8u) return mof_mundos_page;
+ #endif
+     return target ? pose : mof_mundos_page;
+ }
+@@ -257,6 +304,9 @@
+         if (keys & (keys ^ buttons)) break;
+         buttons=keys;
+         batch=packet[5u] & 2u;
++#ifdef NATIVE_BRIDGES
++        if (packet[1]==0xf8u) batch=0;
++#endif
+         pose=native_packet(packet+1u,bank);
+         packet+=size;
+         MUNDOS_MAP(NATIVE_AUDIO);

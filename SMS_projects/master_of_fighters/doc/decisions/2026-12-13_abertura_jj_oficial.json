@@ -1,0 +1,49 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "date": "2026-12-13",
+  "decision": "integrated",
+  "scope": "development_rom_opening",
+  "authority": "Pedido explícito do proprietário de incluir o final validado do J.J.",
+  "rom_sha256": "fff38c2731418945db8b16afabe963db0ea3855b7adcd5a0094608eb36ae8d0a",
+  "previous_rom_sha256": "d63eaee4761809c2eb559789927f5d0091e198c0c401183ccc2b835b5a5b7075",
+  "official_rom": "out/rom/master_of_fighters.sms",
+  "archived_rom": "changelog/roms/build_v003/rom.sms",
+  "build_manifest": "changelog/roms/build_v003/build_manifest.json",
+  "validation": {
+    "scope": "opening through title and modes on NTSC",
+    "fps": {
+      "jj": [
+        59.19762453253791,
+        59.01365922850504
+      ],
+      "titulo": [
+        58.76794743091654,
+        58.979732648481125
+      ],
+      "menu": [
+        58.765063671318586,
+        59.07844474554727
+      ]
+    },
+    "probe": "out/qa/fighters_title/jj03/session.json",
+    "capture": "out/qa/fighters_title/jjfilm2/session.json",
+    "r17": "changelog/roms/build_v003/r17.json",
+    "vblank_overruns": 0,
+    "audio_audit": "out/qa/fighters_title/jjfilm2/audio.log",
+    "framebuffer_match": 522,
+    "draws_unchanged": 5,
+    "nominal_session_id": "158820db576d473fabc7389f62887ab3",
+    "nominal_replay": "out/qa/fighters_title/nominal003/session.json"
+  },
+  "source": {
+    "pilot_sha256": "6726a04f47fe427cbb8e83f82a5ae07c3697312ceb456ed5ef00a740ffcfe226",
+    "base_sha256": "3ce2c85542e7fae7ba20c568d31acb958f970319f3d637b8cad43de75298e50b",
+    "source_audio": "2a9165a7f0a1be6d6a0942d985af8fd2c110993e736e5c3e16ce99d6603fc5ff",
+    "cut": 1305,
+    "resume": 157,
+    "stream_sha256": "1112a2cc85977e59b8c134e62e0b251508136d8e9aa271ad7debae938609ff3e",
+    "bridge_sha256": "f09759d8a133e112de6069d1aa1542599e070098cbab93cda55aef37e3978c58",
+    "loop_offset": 156,
+    "selection": false
+  }
+}

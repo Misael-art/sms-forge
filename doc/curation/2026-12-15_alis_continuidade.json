@@ -1,0 +1,110 @@
+{
+  "curation_id": "2026-12-15_alis_continuidade",
+  "date": "2026-12-15",
+  "title": "Alis em Palma · manter a escala e mostrar o golpe no momento certo",
+  "kind": "application_of_existing_lessons",
+  "authorization": "O dono pediu continuidade prática das lições de desenho, interface e resposta dos golpes nas ferramentas e especializações do SMSForge.",
+  "scope": "Método para lutadores. Palma é o porto indicado pelo GDD de Master of Fighters. As cores, medidas e tempos de Alis são locais. Sem mudanças na ROM ou nas decisões de arte.",
+  "lessons": [],
+  "applied_lesson_ids": [
+    "L013",
+    "L060",
+    "L098",
+    "L102",
+    "L104",
+    "L105",
+    "L106",
+    "L107",
+    "L113",
+    "L124",
+    "L138"
+  ],
+  "rule_section": "SMS_GLOBAL §§87–92, 109, 133, 135",
+  "entrypoints": [
+    "tools/sms_wrapper/.agent/workflows/agent-session-bootstrap.md",
+    "tools/sms_wrapper/.agent/workflows/playable-fighter.md",
+    "tools/sms_wrapper/.agent/skills/sms-fighter-direction.md",
+    "tools/sms_wrapper/.agent/skills/sms-visual-excellence.md",
+    "tools/sms_wrapper/.agent/skills/sms-fight-input-proof.md",
+    "tools/sms_wrapper/.agent/skills/sms-gameplay-experience-review.md",
+    "tools/sms_wrapper/.agent/pipelines/aaa_scene_v1.json"
+  ],
+  "tool_that_measures": [
+    "audit_fighter_continuity.py --require poses",
+    "audit_fighter_continuity.py --require strikes",
+    "audit_sprite_cutout.py",
+    "audit_art_review_checklist.py",
+    "audit_luma_floor.py",
+    "audit_duel_contacts.py",
+    "measure_runtime_probe.py",
+    "measure_worst_frame.py"
+  ],
+  "art": [
+    "Travar escala da vista e posição do chão. Medir separadamente corpo, cabelo, mão e equipamento em guarda, descida, guarda baixa, extensão, salto, queda e retorno nas duas faces.",
+    "Conferir luz, contorno, material e forma contra o model sheet na fonte, no índice, no pacote e no framebuffer. Investigar primeiro a etapa onde surge a diferença.",
+    "Provar os glifos da língua real, hierarquia, paleta, quebras, contador e troca de páginas na escala nativa. Repetir sobre o fundo mais difícil com efeitos. Leitura e fidelidade pedem revisão visual."
+  ],
+  "gameplay": [
+    "Comparar a borda física com leituras úteis, início da ação, pose de preparação e pose ativa, contato, reação e primeiro comando livre. Não mostrar uma decisão especulativa.",
+    "Cobrir leve, forte, especial e conflito de prioridade em ambos os lados, durante carga e na saída do hitstop. Retestar defesa e recuperação. Preservar os bytes de entrada no comparativo.",
+    "O atalho de frente e quatro leituras de pressão são propostas da Alis. A latência, a sensação de controle e os FPS exigem provas separadas."
+  ],
+  "evidence": {
+    "consumer": "SMS_projects/master_of_fighters",
+    "revision": "9bcde98fc62f60c705384614f73c5316210c473d",
+    "source": "doc/10-memory-bank.md",
+    "private_recovery": ".runtime/backups/alis60/curadoria-1512.tar",
+    "baseline": "out/qa/fighters_title/palma_cel4",
+    "candidate": "out/qa/fighters_title/palma_cel_toque",
+    "drill": "out/qa/fighters_title/controle_toque",
+    "visual": "Campos 38, 139 e 239. As poses 0, 10 e 11 têm 21, 21 e 19 pixels de pele no recorte, largura de 7, altura de 6, 7 e 7. Última linha preta do apoio em 143. O recorte não mede a cabeça inteira.",
+    "controls": "13 pressões de reconhecimento. No par A/B com entrada idêntica, a falsa preparação aos +4 sumiu. O chute alto chegou ao contato em 18 em vez de 25. A espada atrasou +2 no par e +5 no primeiro atalho.",
+    "limits": "Amostras históricas de Emulicious, sem nova execução. Treino, P1 contra Eco. As três janelas do comparativo ficaram abaixo de 58 FPS. Um estouro no campo 1602. Sem promoção.",
+    "profiles": [
+      {
+        "path": "doc/curation/evidence/2026-12-15_alis/poses.json",
+        "sha256": "4471e71edbf038d598ac26408b36179f9e8e842947a553b4a5c18bfeb0fa7d72",
+        "expected_exit": 0,
+        "reason": "Três janelas de pele e três apoios"
+      },
+      {
+        "path": "doc/curation/evidence/2026-12-15_alis/toques.json",
+        "sha256": "a6594426fa961f35e83dd4565b3b12f1bb4939a35289cb588c3e6c92c34b9e9e",
+        "expected_exit": 0,
+        "reason": "13 entradas sem decisão repetida, sem avaliar sincronia de contato"
+      },
+      {
+        "path": "doc/curation/evidence/2026-12-15_alis/antes.json",
+        "sha256": "d06de591bed1584fdbab388f6c114af0bfdd45cad502a9a4d6f128d026fbf69c",
+        "expected_exit": 1,
+        "reason": "wrong_light e premature nos campos relativos +4 dos dois fortes"
+      },
+      {
+        "path": "doc/curation/evidence/2026-12-15_alis/depois.json",
+        "sha256": "9eaaa63835ac25540a3376b3f0a8043c48f4838ac103aa70ec06952a7aba72a5",
+        "expected_exit": 1,
+        "reason": "active-contact = 2 em 570"
+      },
+      {
+        "path": "doc/curation/evidence/2026-12-15_alis/atalho.json",
+        "sha256": "dd2326cdb0d7f560fcc21e947de6e490069f2ccd9114ff6367fe89841c34a797",
+        "expected_exit": 1,
+        "reason": "active-contact = 5 em 870"
+      }
+    ],
+    "recovery_sha256": "a8feaac008521330f3ae06f25b5555e34b9a8de4145bf986460a6ba407797233"
+  },
+  "follow_up": "Rever a publicação da espada nos campos 585 e 881 das respectivas sessões e o envio do Slash no campo 1602. Repetir sob carga e vincular os novos relatórios ao SHA. Não atribuir a causa sem medição.",
+  "promotion_status": {
+    "new_lesson_ids": false,
+    "registry_unchanged": true,
+    "status": "Aplicação de lições existentes. Aceite de gameplay continua pendente."
+  },
+  "validation": {
+    "host": "Jupiter, ambiente do run_host.sh e Fôlego. Um processo de teste por vez, reserva de 680 MiB de RAM e 440 MiB de disco, margens de 4 e 10 GiB e limite preventivo de 90 °C.",
+    "tests": "171/171 no selftest, sem o probe opcional de projeto. 79 ferramentas com self-check. Sincronia documental e de aprendizado aprovadas.",
+    "calibration": "Os cinco perfis produziram as saídas esperadas. Os três negativos foram conferidos pelo motivo específico.",
+    "limits": "A primeira execução substituiu PYTHONPATH e perdeu o módulo de áudio. A bateria inteira foi repetida com o ambiente padrão, sem mudar gates. Nenhuma nova ROM ou sessão de jogo.",
+    "local_logs": ".runtime/tmp/alis_curadoria_1512/*.final.log"
+  }
+}

@@ -1,7 +1,7 @@
 # skill: sms-vdp-tiles
 
 ## Verdades duras
-- Grid 8×8; pattern table 32 bytes/tile (4bpp); **448 tiles BG (índices 0–447)**
+- Grid 8×8; pattern table 32 bytes/tile (4bpp); **448 posições de padrão antes da PNT em 0x3800**
   — name table é entrada de 16 bits por tile (§6 SMS_GLOBAL).
 - **Existem** flip e subpaleta por tile no BG: `TILE_FLIPPED_X/Y`,
   `TILE_USE_SPRITE_PALETTE`, `TILE_PRIORITY` — provado no framebuffer
@@ -19,7 +19,9 @@
 
 ## Checklist de cena
 1. Storyboard em grid 8×8 ANTES de arte.
-2. Contagem de tiles únicos ≤448 (índices 0–447; metatile 16×16 quando passar).
+2. Conte padrões residentes simultâneos, incluindo sprites e reservas.
+   Metatiles compactam o mapa. Para economizar padrões, reúse tiles
+   idênticos ou espelhados e planeje [residência e troca](sms-vram-vblank-budget.md#câmera-e-publicação).
 3. Layout VRAM fixo declarado no TDD antes do primeiro asset.
 
 ## Ferramentas

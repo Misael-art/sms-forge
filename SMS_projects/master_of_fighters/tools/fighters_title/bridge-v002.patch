@@ -1,0 +1,84 @@
+--- a/SMS_projects/master_of_fighters/src/alis_chapter.c
++++ b/SMS_projects/master_of_fighters/src/alis_chapter.c
+@@ -226,6 +226,9 @@
+     if ((page>=MOF_PROLOGUE_SELECT && page<=MOF_PROLOGUE_WIN2)
+ #ifdef MOF_RETRODEV_INTRO
+         || page==MOF_RETRODEV_INTRO_PAGE || page==MOF_PAGE_TITLE
++#ifdef MOF_FIGHTERS_TITLE
++        || page>=MOF_TITLE_PAGE
++#endif
+ #endif
+ #ifdef MOF_DEDICATION
+         || page==MOF_DEDICATION_PAGE
+@@ -346,6 +349,7 @@
+ }
+ #endif
+
++#ifndef MOF_FIGHTERS_TITLE
+ static void chapter_title(void)
+ {
+ #ifdef MOF_ALIS_MATCHUP
+@@ -374,6 +378,8 @@
+ #endif
+ }
+
++#endif
++
+ #ifdef MOF_ALIS_MATCHUP
+ /* Menu code runs from the slot used by page data and songs. Re-select its
+    bank in fixed ROM before returning from each operation that changes slots. */
+@@ -385,6 +391,15 @@
+     SMS_mapROMBank(MOF_PAN_BANK);
+ }
+ #endif
++#ifdef MOF_FIGHTERS_TITLE
++/* Only fixed code may swap out the executable page of the front end. */
++uint8_t mof_front(void);
++void menu_page(uint8_t page)
++{
++    load_page(page);
++    SMS_mapROMBank(MOF_FIGHTERS_TITLE);
++}
++#else
+ void menu_page(uint8_t page)
+ {
+     show_page(page);
+@@ -408,6 +423,7 @@
+     mof_chapter_theme(mof_presentation->opening_song);
+     SMS_mapROMBank(MOF_PAN_BANK);
+ }
++#endif
+
+ #ifdef MOF_ALIS_PROLOGUE
+ extern volatile uint8_t mof_min_vline, mof_vline;
+@@ -537,7 +553,11 @@
+     PSGStop();
+     SMS_mapROMBank(MOF_STORY_CODE_BANK);
+     selected=mof_prologue_select(story);
++#ifdef MOF_FIGHTERS_TITLE
++    SMS_mapROMBank(MOF_FIGHTERS_TITLE);
++#else
+     menu_opening();
++#endif
+     return selected;
+ }
+ #else
+@@ -556,8 +576,18 @@
+ #ifdef MOF_PALMA_VERSIONS
+     if (!chapter.target) mof_stage_choice=2;
+ #endif
++#ifdef MOF_FIGHTERS_TITLE
++    for (;;) {
++        battle_stop();
++        PSGStop();
++        SMS_mapROMBank(MOF_FIGHTERS_TITLE);
++        if (mof_front()) break;
++        retrodev_opening();
++    }
++#else
+     SMS_mapROMBank(MOF_PAN_BANK);
+     mof_banked_menu();
++#endif
+ }
+ #else
+ #define MENU_ENTRY mof_chapter_menu

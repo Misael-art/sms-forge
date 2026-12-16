@@ -19,6 +19,30 @@ região e voltas quando o caminho puder exceder um frame (§103).
 3. Registrar em `13-spec-cenas.md` com campo `method` ≠ "estimado".
 4. Fechar orçamento SEM medir o degrau seguinte é proibido (§18).
 
+## Câmera e publicação
+
+Para uma panorâmica de [cutscene](../workflows/cutscene-production.md),
+desenhe a área percorrida além da janela. Mantenha a escala e anote
+origem inicial, final e deslocamento inteiro por campo. Ao descer, a
+origem Y cresce e os pontos da arte sobem na tela. Se a base deve
+continuar preenchida, teste a interseção do material do ator com a
+última linha em cada campo. Uma franja solta pode enganar esse teste.
+
+- No perfil 192, a PNT circular tem 28 linhas de tiles. As 24 alinhadas
+  passam a 25 tocadas com deslocamento vertical fracionário de tile.
+  Calcule as linhas visíveis inclusive nas bordas e no retorno em 224.
+- Para cada padrão, marque última leitura antiga, primeira leitura nova
+  e slot. Libere só após o último uso em todas as referências. Prepare
+  padrões e entradas fora da janela antes de revelar. Em mapa alternativo,
+  desconte a área reservada da capacidade e confira a volta ao mapa normal.
+- Prefira reaproveitamento exato e flips válidos. Se faltar espaço, reduza
+  a residência pelo percurso antes de aproximar blocos parecidos. Compare
+  os recortes que passam pela borda e pelo centro.
+- Some os dois atores, efeitos, SAT total e por linha, PNT, CRAM, scroll,
+  trocas de banco, áudio e custo de abrir cada rajada. Meça o pior VBlank
+  na publicação real. Se o prazo falhar, agrupe transferências adjacentes
+  e antecipe dados em posições livres. Verifique de novo o efeito no corte.
+
 ## Diagnóstico e validade dos dados (SMS_GLOBAL §§97–98)
 
 Use baseline anterior ao trabalho e fronteiras da mesma janela selada antes

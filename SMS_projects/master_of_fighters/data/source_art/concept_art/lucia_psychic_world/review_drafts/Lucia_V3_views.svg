@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="720" viewBox="0 0 2000 720">
+  <defs>
+    <image id="source" width="1536" height="1024" xlink:href="model_sheet_v2/lucia_v2_fonte_imagegen.png"/>
+    <clipPath id="front"><rect x="72" y="7" width="300" height="993"/></clipPath>
+    <clipPath id="profile"><rect x="390" y="9" width="253" height="987"/></clipPath>
+    <clipPath id="back"><rect x="730" y="7" width="310" height="991"/></clipPath>
+    <clipPath id="action"><rect x="1067" y="7" width="413" height="1000"/></clipPath>
+  </defs>
+  <rect width="2000" height="720" fill="#f7f4ed"/>
+  <use xlink:href="#source" clip-path="url(#front)" transform="translate(-10 27) scale(.68)"/>
+  <use xlink:href="#source" clip-path="url(#profile)" transform="translate(99 30) scale(.68)"/>
+  <use xlink:href="#source" clip-path="url(#back)" transform="translate(153 29) scale(.68)"/>
+  <image xlink:href="model_sheet_v3/lucia_v3_rosto_imagegen.png" x="904" y="95" width="721" height="557"/>
+  <use xlink:href="#source" clip-path="url(#action)" transform="translate(939 22) scale(.68)"/>
+</svg>

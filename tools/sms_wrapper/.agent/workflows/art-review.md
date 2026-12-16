@@ -211,6 +211,47 @@ Inspect every character individually, then the full roster board:
   conformance, animation semantics, integration, and emulator validation remain
   separate gates; an art review never implies a delivery claim.
 
+## Curadoria de cutscene em cel shading
+
+Antes de promover uma cutscene SMS com direção cel, rode
+`audit_art_review_checklist.py --manifest <checklist.json> --project-root <raiz> --require-cel-cutscene`.
+Use `asset.kind: sms_cel_cutscene` e o PNG da montagem como `asset`. Declare
+`palette_before_art`, `material_shadow_flow_coherence`,
+`semantic_palette_role_confinement`, `pixel_clusters`,
+`native_size_readability` e `layered_motion`. Use o identificador do plano
+em `required_characters` e na linha correspondente em `characters`. Os seis
+eixos exigem parecer, revisão independente e aceite do dono.
+
+No objeto `cutscene_cel`, registre:
+
+- `authorship_plan` e `motion_plan`, cada um com `path` e `sha256`. O plano de
+  autoria fixa as tintas por material antes da produção. O plano de atuação
+  diz quais partes usam tiles de fundo e quais usam sprites, com registro,
+  cadência, prioridade e orçamento.
+- `p0` e `p1_opaque` com os códigos CRAM planejados. O índice transparente
+  do sprite fica fora da lista opaca.
+- `background` com `path` e `sha256`. Cada PNG independente em `foreground`
+  acrescenta `id`, `origin: [x,y]` e `plane: background` ou `sprite`.
+  A ordem dessa lista é a ordem da sobreposição.
+- `flat_samples` com `layer`, `material`, `box: [x0,y0,x1,y1]` de fim
+  exclusivo e `cram`. Inclua amostras nos planos de cor de cada camada,
+  sobretudo onde a gradação ou o ruído apareceram.
+- `mode: new_art` para arte nova ou `mode: grain_correction` para correção de
+  granulação. Na correção, `comparison.before` aponta para o PNG anterior
+  por caminho e SHA. Use `comparison.box` para a mesma janela nos dois PNGs.
+
+O gate verifica hashes, tintas, alfa binário, amostras de cor sólida e
+composição pixel a pixel. Ele conta pixels isolados no recorte comparável.
+O revisor verifica continuidade, nitidez e detalhe intencional a 1× e
+4× por vizinho mais próximo, e confere a leitura das partes em movimento.
+A medição de pixels isolados auxilia o parecer, sem taxa universal de aceite.
+
+Na entrega visual, o contrato identifica `scene_kind: sms_cel_cutscene`,
+`cutscene_review` com o caminho do checklist e
+`cutscene_composition_sha256` com o SHA da composição atual. Ausência,
+pendência ou divergência bloqueiam `audit_visual_delivery.py`.
+Os gates do VDP e o replay vinculado à ROM provam timing, scanline e render.
+
 ## Current Master of Fighters review
 
 The user-supplied 2026-10-04 board had reported defects on all seven characters.
@@ -244,3 +285,91 @@ contorno acrescentados. Registrar ordem de mudanças, recomputação, desempate,
 limite de iterações e critério de parada se houver cleanup iterativo. Ponto
 fixo/zero ilhas não prova luz, anatomia ou qualidade; revisar em 1× e NN ampliado.
 Parecer independente declarado precisa apontar seu relatório preservado por SHA.
+
+## Checkpoint estático e temporal (aplicação L113/L123/L127)
+
+Direção julga identidade/linguagem; animação julga atuação; conversão adapta a
+representação; runtime a apresenta. O revisor declara exatamente o que observou.
+
+| Eixo | Método que pode sustentá-lo | Limite |
+|---|---|---|
+| `image_inspection` | `still` ou `framewise` | Anatomia/material no quadro; não movimento |
+| `frame_analysis` | `framewise` | Transições discretas; não sensação contínua |
+| `order_exposure` | `timeline` | Ordem, exposições e terminal; não ritmo convincente |
+| `continuous_motion` | `continuous` | Playback normal realmente percebido; lenta auxilia |
+| `rom_presentation` | `rom_framewise` ou `rom_continuous` | Só ROM/SHA/sessão e janela declarados |
+| `owner_acceptance` | `owner_decision` | Decisão explícita no hash/papel, independente das anteriores |
+
+Formalizar em `sms_art_temporal_review_v1`, aceito pelo gate existente
+`audit_art_review_checklist.py --manifest <checkpoint> --project-root <raiz>
+--verify-hashes`. O schema temporal sempre verifica hashes; a flag preserva a
+convenção da CLI estática. Rodar `--self-check` antes. Código 0: declarações completas;
+2: pendência honesta; 1: contrato inválido ou reprovação. Não é detector de
+beleza, força, anatomia, percepção verdadeira ou AAA.
+
+Contrato:
+- `producer`; `subjects.source` e, quando existentes, `subjects.sms` e
+  `subjects.rom`, cada um `{path, sha256}`. Paths relativos à raiz informada.
+- `sequence`: `expected_ids`, `actual_ids` na ordem contratada,
+  `duration_ticks` positivos por elemento, `tick_definition`, `expected_terminal`
+  e `terminal`. IDs/imagens repetidos e holds finitos são legítimos. Hold
+  infinito exige outro perfil/contrato de observação, não inventar duração.
+  `registration` opcional tem uma linha por elemento com `id`, `scale:[num,den]`,
+  `offset:[x,y]` e `rationale`; escala comum não significa offset imóvel.
+  É consistência declarada, não medição de pixels nem detecção de anatomia.
+- `observations`: `id`, `target` (`source`, `sms` ou `rom`), `subject_sha256`,
+  `method`, `reviewer`, `report:{path,sha256}` e `media:{path,sha256}`. Pareceres
+  históricos ficam intactos; o checkpoint cita seu escopo, sem reemitir aceite.
+  `continuous` exige `normal_speed_perceived:true` e `capture_mode` igual a
+  `authored_preview` ou `realtime`; alvo ROM só aceita `realtime`. Métodos ROM
+  exigem alvo `rom`, `rom_sha256` e `session_id`. `owner_decision` dispensa mídia,
+  exige `decision:accepted|rejected`, reviewer diferente do produtor e arquivo
+  da decisão. Gate valida custódia/declarações, não autentica autoria/percepção.
+- `axes`: exatamente os seis eixos da tabela, cada um com `status`
+  (`pass`, `fail`, `needs_evidence`), `note` e `observation_ids`. PASS/FAIL
+  precisam do método próprio; FPS/framebuffer match não aprovam arte.
+- `next_decision`: `keep_control` enquanto pendente; `keep` após fechamento;
+  `adjust_exposures` ou `repair_pose` exigem `observed_defect` concreto.
+- Para edição indexada restrita, `edit_boundary:{before:{path,sha256},
+  after:{path,sha256},rectangles:[[x0,y0,x1,y1]]}` verifica índices fora das
+  regiões semiabertas, dimensões, PLTE e transparência exatas. O gate mede o
+  delta autorizado, não se o reparo ficou bom; remapeamento de material usa
+  contrato próprio e revisão de todas as regiões afetadas, sem essa invariância.
+
+Com `--verify-hashes`, relatórios JSON precisam ligar a mídia em `artifacts`
+(lista de `{path,sha256}`) ou `media_sha256`; decisão liga o alvo em `artifacts`
+ou `subject_sha256`. Campos explícitos de identidade e negação de percepção
+são confrontados com a observação. Ausência de binding não é preenchida com
+aprovação inferida; preservar relatório original e pendência.
+
+Checklists estáticos v1 permanecem compatíveis. Ligá-los por
+`temporal_checkpoint:{path,sha256}` ao promover animação; PASS nos eixos
+`continuous_motion`, `normal_speed_reading`, `temporal_quality` ou
+`perceived_motion` exige esse vínculo. Sem ele o PASS antigo não vira
+qualificação temporal. O vínculo precisa incluir o hash do asset revisado.
+
+Sem percepção contínua, conservar os PASS estáticos no seu escopo e marcar
+`needs_evidence`; disponibilizar fonte/ROM normal e lenta identificadas, com
+intervalos e perguntas concretas. Não repetir gerações, builds ou reviews
+equivalentes. O próximo observador decide manter, ajustar exposições (ritmo) ou
+corrigir pose (trajetória/apoio/pega); não esconder construção ruim com holds.
+Oclusão legítima não é equipamento ausente; salto/agachamento não é mudança de
+escala. Exigir contratos e observação antes de classificar defeito.
+
+### Encerramento do aceite e alcance da percepção
+
+Aplicação Social/Hayato/J.J., 2026-10-30: aprovação explícita do dono encerra
+seu recorte mesmo quando a interface do agente não percebe playback. Registrar
+`owner_decision_closed:true`, `owner_acceptance:pass`, `owner_request:null` e
+`keep_control` quando outro eixo continuar pendente. Não pedir esse aceite
+novamente, regenerar ou repetir QA sem defeito/objetivo novo. O relatório ainda
+retorna pendência de evidência, com `owner_decision_closed:true`; isso não
+revoga a decisão do dono nem autoriza promoção global.
+
+O gate confronta o JSON da decisão: `actor_role:owner`, `decision` igual à
+observação e, se presentes, `duration_ticks` iguais à sequência. SHA da arte
+igual não transfere aceite para outro timing. A decisão precisa ter seu
+próprio papel/hash; aprovação não é relato de sessão assistida. Hayato aprovou
+o ajuste de tempos com lâmina original e rejeitou a deformação; J.J. aprovou
+a amostra corrigida sem projétil/FX. São decisões específicas, não receitas
+universais de timing, smear ou tamanho de arma.

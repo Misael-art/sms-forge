@@ -1,0 +1,84 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "artifact_id": "shinobi-a-boca-do-sol-09",
+  "date": "2026-12-13",
+  "decision": "approved",
+  "actor": "project_owner",
+  "actor_role": "owner",
+  "scope": "cutscene",
+  "source_note": "O proprietário aprovou a revisão 09 apresentada no Emulicious e pediu o registro e a curadoria do método. A referência inclui arte, atuação, falas, duração e mixagem.",
+  "limits": "Piloto isolado. Revisão independente e integração na abertura ou na luta não estão cobertas por este aceite.",
+  "rom_sha256": "28202fbff1f398a04939fb4903cc83463383b4c7b2d244a20e6ea17528e973c3",
+  "psg_sha256": "c1316ea072c08eebcbad80f24343abdac80f7ff32f1e9be5fb09b02a9f03e5a2",
+  "session": "9fb919b582b540e3b461565a385acf6d",
+  "candidate": "out/candidates/ritual_piloto_09",
+  "art": "out/diagnostics/ritual_piloto_r9",
+  "files": [
+    {
+      "role": "rom",
+      "path": "out/candidates/ritual_piloto_09/rom/master_of_fighters.sms",
+      "bytes": 262144,
+      "sha256": "28202fbff1f398a04939fb4903cc83463383b4c7b2d244a20e6ea17528e973c3"
+    },
+    {
+      "role": "video",
+      "path": "out/qa/ritual_piloto/t9/A-Boca-do-Sol.mp4",
+      "bytes": 2488925,
+      "sha256": "f95cdea6ca85153717a13db8483d6e1cf7fe21de8681e0de6170ba973b072d34"
+    },
+    {
+      "role": "mask_video",
+      "path": "out/qa/ritual_piloto/t9/mascara-emulicious.mp4",
+      "bytes": 1666153,
+      "sha256": "eb4fcf3370342659f686eff9fc2067a89fc0b2e4ab2f6eb67da816de9120c75b"
+    },
+    {
+      "role": "audio",
+      "path": "out/qa/ritual_piloto/t9/A-Boca-do-Sol.wav",
+      "bytes": 800756,
+      "sha256": "75d2d33c557af20cea5d008fda468f2a86b5b33aaa71dc0d4e630e8f0ac65586"
+    },
+    {
+      "role": "emulicious",
+      "path": "out/qa/ritual_piloto/t9/sessao.json",
+      "bytes": 2788,
+      "sha256": "454178452caee6842fa6afa527c527f822405fb8c767377f982d75cd6e683b01"
+    },
+    {
+      "role": "fps",
+      "path": "out/qa/ritual_piloto/t9/ritual_fps.json",
+      "bytes": 2169,
+      "sha256": "71e655d77c6ce657932d8209cdf915393feaebaf43e1195556fdd1a2c7537862"
+    },
+    {
+      "role": "sync",
+      "path": "out/qa/ritual_piloto/t9/sincronia.json",
+      "bytes": 1365,
+      "sha256": "b8fb68b583c6fa1fa600915c47594b0c7573c251aa96f01f37b93a1107cb7fef"
+    },
+    {
+      "role": "effect",
+      "path": "out/qa/ritual_piloto/t9/mascara.json",
+      "bytes": 847,
+      "sha256": "68016a0400fe995702619fb11d2a9e05ccf7f604211000b27dddb72393e9218a"
+    },
+    {
+      "role": "timing",
+      "path": "out/diagnostics/ritual_piloto_r9/marcas.json",
+      "bytes": 4024,
+      "sha256": "95e11b68205f33e3862bf396c7ef7f000279165d8fce0a4e66d2c49bafbe6c2e"
+    },
+    {
+      "role": "plan",
+      "path": "tools/ritual_piloto/plano.md",
+      "bytes": 6548,
+      "sha256": "676659134ec0b830f1685db0f9008bc5c3c385ed7813e0ff9e51baac7b3870d7"
+    },
+    {
+      "role": "psg",
+      "path": "out/diagnostics/ritual_piloto_r9/sol.psg",
+      "bytes": 1799,
+      "sha256": "c1316ea072c08eebcbad80f24343abdac80f7ff32f1e9be5fb09b02a9f03e5a2"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+--- a/SMS_projects/master_of_fighters/inc/alis_chapter.h
++++ b/SMS_projects/master_of_fighters/inc/alis_chapter.h
+@@ -33,6 +33,7 @@
+ extern MofChapter chapter;
+ extern const MofChapterPresentation *mof_presentation;
+ #ifdef MOF_ALIS_MAGIC
++void chapter_cell(uint8_t x,uint8_t y,uint16_t tile);
+ /* One background per opponent; the attack supplies its own fixed-ROM callbacks. */
+ void mof_chapter_reaction(uint8_t target,uint8_t duration,void (*prepare)(void),void (*draw)(uint8_t));
+ #endif
+@@ -58,7 +59,6 @@
+ extern MofPortScene mof_port_scene;
+ void mof_port_bind(void);
+ void mof_port_environment(uint8_t reset);
+-void chapter_cell(uint8_t x,uint8_t y,uint16_t tile);
+ #endif
+ void mof_camera_strip(uint8_t bank,const uint8_t *strip);
+ #endif
+--- a/SMS_projects/master_of_fighters/inc/duel_combat.h
++++ b/SMS_projects/master_of_fighters/inc/duel_combat.h
+@@ -8,7 +8,7 @@
+     int8_t slide[2];
+     uint8_t fall[2], jump_charge[2], guard_load[2], guard_window[2];
+     uint8_t landing[2], spark[2], command[2], command_age[2];
+-    uint8_t palma_hits[2], cutscene_return, frozen_buttons[2], scroll_y;
++    uint8_t palma_hits[2], cutscene_return, frozen_buttons[2], scroll_y, rush[2], brake[2];
+ } MofCombat;
+ typedef char MofCombatRamSize[sizeof(MofCombat)<=0x80u ? 1 : -1];
+
+--- a/SMS_projects/master_of_fighters/inc/fighters_journey.h
++++ b/SMS_projects/master_of_fighters/inc/fighters_journey.h
+@@ -5,5 +5,8 @@
+ #define MOF_JOURNEY 60u
+ void mof_faceoff(void);
+ void mof_round_call(void);
++void alis_score_init(void);
++void alis_score(void);
++unsigned char alis_rush(unsigned char player_id,unsigned char keys);
+ #endif
+ #endif
+--- a/SMS_projects/master_of_fighters/src/alis_chapter.c
++++ b/SMS_projects/master_of_fighters/src/alis_chapter.c
+@@ -673,6 +673,11 @@
+ #ifdef MOF_ALIS_FEEDBACK
+     memset(&mof_feedback,0,sizeof(mof_feedback));
+     memcpy(mof_feedback.palette,(const void *)MOF_PORT_PALETTE,16);
++#ifdef MOF_JOURNEY
++    /* Lower the blue sky value one SMS step. Preserve HUD and costumes. */
++    mof_feedback.palette[14]=0x24;
++    SMS_setBGPaletteColor(14,0x24);
++#endif
+ #endif
+ #endif
+     SMS_loadTiles((const void *)0x8000,MOF_ARENA_FIRST,MOF_ARENA_BYTES);
+@@ -775,7 +780,9 @@
+         uint8_t charge=chapter.meter[i]>>1;
+ #endif
+ #ifdef MOF_ALIS_MAGIC
++#ifndef MOF_JOURNEY
+         if (chapter.meter[i]==8 && (chapter.subsecond&8)) charge=0;
++#endif
+ #endif
+         if (charge!=old_gauge[i]) {
+             uint8_t k;
+@@ -794,6 +801,12 @@
+         }
+     }
+     stage_environment(0);
++#ifdef MOF_JOURNEY
++    SMS_saveROMBank();
++    SMS_mapROMBank(MOF_JOURNEY);
++    alis_score();
++    SMS_restoreROMBank();
++#else
+     /* Append after the scene and both gauges. If this frame filled the PNT
+        queue, keep the old display value and retry on the next presentation. */
+     for (i=0;i<2;++i) {
+@@ -808,6 +821,7 @@
+         chapter_cell(x+1u,2,MOF_DIGIT_TILE+(hits ? hits%10u : 10u));
+         displayed_combo[i]=hits;
+     }
++#endif
+ }
+
+ void mof_chapter_publish_hud(uint8_t banner)
+--- a/SMS_projects/master_of_fighters/src/alis_magic.c
++++ b/SMS_projects/master_of_fighters/src/alis_magic.c
+@@ -446,6 +446,11 @@
+ #endif
+ static inline void glyph_cell(int16_t col,uint8_t row,uint8_t stamp)
+ {
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++    /* These four cells of the two 3x4 Laconian arcs are exact copies of
++       the clean stage for all 58 backgrounds. Keep the underlying owner. */
++    if (stamp==79 || stamp==82 || stamp==93 || stamp==96) return;
++#endif
+     if ((uint16_t)(col-1)<31u)
+         append_glyph(((uint16_t)row<<5)+(uint8_t)col,stamp);
+ }
+@@ -517,9 +522,10 @@
+         int16_t x=f->x,y=144+d->body[i].y_offset;
+ #ifdef MOF_ALIS_CHOREOGRAPHY
+ #ifdef MOF_ALIS_COMBAT
+-        if (mof_combat.landing[i]) glyph(GL_DUST,x,141,f->face_right,scroll);
++        if (mof_combat.landing[i] || mof_combat.brake[i])
++            glyph(GL_DUST,x+(f->face_right ? -6 : 6),141,f->face_right,scroll);
+         else if (d->hitstop && mof_combat.spark[i])
+-            glyph(mof_combat.spark[i]==2 ? GL_SHIELD_SPARK : GL_SABER,
++            glyph(mof_combat.spark[i]==3 ? GL_MIRROR : mof_combat.spark[i]==2 ? GL_SHIELD_SPARK : GL_SABER,
+                   x+(f->face_right ? 11 : -11),y-34,f->face_right,scroll);
+         if (mof_magic.palma[i]>=MOF_PALMA_RISE && mof_magic.palma[i]<=MOF_PALMA_RELEASE)
+             glyph(GL_GOLD_ARC,x+(f->face_right ? 23 : -23),y-30,f->face_right,scroll);
+--- a/SMS_projects/master_of_fighters/src/alis_magic_presentation.inc
++++ b/SMS_projects/master_of_fighters/src/alis_magic_presentation.inc
+@@ -23,6 +23,67 @@
+     return result;
+ }
+
++#if defined(MOF_JOURNEY) && defined(__SDCC)
++#include <stddef.h>
++typedef char MagicPublishLayout[offsetof(MofMagic,upload)==283 &&
++    offsetof(MofMagic,next)==121 && offsetof(MofMagic,count)==86 &&
++    sizeof(MofMagicTile)==5 && MOF_BANNER_TILE==432 ? 1 : -1];
++
++/* A single pass over the 5-byte directory. C is the slot; B is the
++   remaining count. The SDK uses HL=VRAM byte address, DE=ROM source. */
++void mof_magic_publish(void) __naked
++{
++    __asm
++        ld a,(_mof_magic+86)
++        or a
++        ret z
++        ld b,a
++        ld c,#0
++        ld hl,#(_mof_magic+123)
++    spell_next:
++        push hl
++        ld l,c
++        ld h,#0
++        ld de,#(_mof_magic+283)
++        add hl,de
++        ld a,(hl)
++        pop hl
++        or a
++        jr z,spell_keep
++        ld e,(hl)
++        inc hl
++        ld d,(hl)
++        inc hl
++        ld a,(hl)
++        ld (_ROM_bank_to_be_mapped_on_slot2),a
++        push hl
++        push bc
++        ld a,c
++        rrca
++        rrca
++        rrca
++        ld l,a
++        and #1
++        add a,#0x36
++        ld h,a
++        res 0,l
++        call _UNSAFE_SMS_VRAMmemcpy32
++        pop bc
++        pop hl
++        jr spell_advance
++    spell_keep:
++        inc hl
++        inc hl
++    spell_advance:
++        inc hl
++        inc hl
++        inc hl
++        inc c
++        djnz spell_next
++        ret
++    __endasm;
++}
++#else
+ void mof_magic_publish(void)
+ {
+     uint8_t i;
+@@ -39,6 +100,8 @@
+     }
+
+ }
++
++#endif
+
+ /* Reuse the ordinary dirty HUD packet, so flashing a low bar never
+    demands an extra pass over the players during VBlank. */
+--- a/SMS_projects/master_of_fighters/src/duel_combat.c
++++ b/SMS_projects/master_of_fighters/src/duel_combat.c
+@@ -110,11 +110,20 @@
+     if (motion->mode == MOF_MOTION_AIR || (event & MOF_MOTION_LANDED))
+         state->air_step = (int8_t)((motion->x >> 4) - alis->x);
+     if (event & MOF_MOTION_LAUNCHED) {
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++        if (alis->fighter==MOF_DUEL_ALIS) {
++            if (jump==1u) motion->y=-90;
++            if (jump==2u) { motion->y=-153; motion->vx+=motion->vx/2; }
++            motion->vy=motion->y+10;
++        } else
++#endif
++        {
+         if (jump==1u) motion->y=motion->vy=motion->y/2;
+         if (jump==2u) {
+             motion->y+=motion->y/4;
+             motion->vy=motion->y+alis->def->motion.gravity;
+             motion->vx+=motion->vx/2;
++        }
+         }
+         state->transition = 0;
+         state->air_age = 0;
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_port.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_port.inc
+@@ -148,6 +148,13 @@
+         (mof_magic.caster[MIRROR_PLAYER].pose || mof_magic.caster[MIRROR_PLAYER].dizzy)) {
+ #endif
+         pose=mof_magic.caster[MIRROR_PLAYER].dizzy ? MOF_MIRROR_HIT_HEAD : mof_magic.caster[MIRROR_PLAYER].pose;
++        goto encode_pose;
++    }
++#endif
++#ifdef MOF_JOURNEY
++    if (actor->state==MOF_DUEL_READY && mof_combat.rush[MIRROR_PLAYER]) {
++        pose=MOF_MIRROR_ALIS_WALK_FORWARD_2;
++        following=MOF_MIRROR_ALIS_WALK_FORWARD_3;
+         goto encode_pose;
+     }
+ #endif
+@@ -218,6 +225,10 @@
+ #endif
+             {
+                 following = mirror_action_start[action];
++#ifdef MOF_JOURNEY
++                if (action<4 && actor->fighter==MOF_DUEL_ALIS && !actor->guarding)
++                    pose=following;
++#endif
+                 future = following + 1u;
+                 if (action >= MOF_DUEL_AIR_NORMALS && state->motion.mode == MOF_MOTION_AIR) {
+                     pose = mirror_action_start[action & 0xFEu];
+@@ -273,10 +284,10 @@
+     view->frame = pose * 2u + face;
+     *next = following == MIRROR_EMPTY ? following : following * 2u + face;
+     *later = future == MIRROR_EMPTY ? future : future * 2u + face;
+-    /* A heavy contact shakes the defender by one pixel while the round is
++    /* A heavy contact shakes the defender by two pixels while the round is
+        frozen. Spilled poses keep X so the shake never rebuilds the PNT. */
+     if (duel.hitstop && (duel.hitstop_target == (MIRROR_PLAYER | MOF_DUEL_HITSTOP_SHAKE) ||
+         duel.hitstop_target == (MOF_DUEL_HITSTOP_BOTH | MOF_DUEL_HITSTOP_SHAKE)) &&
+         !mirror_frames[view->frame].spill)
+-        view->x += duel.hitstop & 1u ? 1u : (uint8_t)-1;
++        view->x += duel.hitstop & 1u ? 2u : (uint8_t)-2;
+ }
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_render.inc
+@@ -3,11 +3,19 @@
+ #define MIRROR_EMPTY 255u
+ #define MIRROR_SLOT_COUNT 4u
+ #define MIRROR_BG_BASE 288u
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++/* The upper bound is chosen before allocating a slot. Partial uploads
++   remain pinned and may never be advertised as resident. */
++static uint8_t sprite_budget,preload_budget;
++#define MIRROR_UPLOAD_BUDGET sprite_budget
++#define MIRROR_PRELOAD_BUDGET preload_budget
++#else
+ #define MIRROR_UPLOAD_BUDGET 8u
+ #if defined(MOF_ALIS_CHAPTER)
+ #define MIRROR_PRELOAD_BUDGET 10u
+ #else
+ #define MIRROR_PRELOAD_BUDGET 14u
++#endif
+ #endif
+
+ typedef struct {
+@@ -26,7 +34,8 @@
+ } MirrorUpload;
+
+ static MirrorSlot mirror_cache[2][MIRROR_SLOT_COUNT];
+-static MirrorView mirror_display[2], mirror_submit[2], mirror_wanted[2];
++MirrorView mirror_display[2], mirror_wanted[2];
++static MirrorView mirror_submit[2];
+ static uint8_t mirror_next[2], mirror_later[2];
+ static uint8_t mirror_live_slot[2], mirror_submit_slot[2];
+ static MirrorUpload mirror_uploads[8];
+@@ -64,11 +73,9 @@
+     for (key=0;key<sizeof(mirror_frames)/sizeof(mirror_frames[0]);++key) {
+         const MofMirrorFrame *frame=&mirror_frames[key];
+         mirror_index.spills[key]=frame->spill;
+-#ifndef MOF_HAYATO_AIR_ATLAS
+         mirror_index.counts[key]=frame->count;
+         mirror_index.banks[key]=frame->bank;
+         mirror_index.patterns[key]=frame->address+17u+2u*frame->count;
+-#endif
+     }
+ }
+ #else
+@@ -500,6 +507,15 @@
+     uint8_t first = priority == MIRROR_EMPTY ? duel.tick & 1u : priority;
+     uint8_t key[2], x[2];
+     mirror_sat_dirty = mirror_bg_dirty = mirror_bg_batch = mirror_upload_count = mirror_upload_tiles = 0u;
++#ifdef MOF_HAYATO_AIR_ATLAS
++    /* Ordinary Alis pairs share a direct per-key spill directory. */
++    if (duel.fighters[0].fighter==MOF_DUEL_ALIS && !mirror_old_bg_count &&
++        !(FRAME_SPILL(mirror_wanted[0].frame)|FRAME_SPILL(mirror_wanted[1].frame)|
++          FRAME_SPILL(mirror_next[0])|FRAME_SPILL(mirror_next[1])|
++          FRAME_SPILL(mirror_later[0])|FRAME_SPILL(mirror_later[1]))) {
++        goto sprite_only;
++    }
++#endif
+     has_spill = mirror_old_bg_count ||
+         ACTOR_SPILL(0u,mirror_wanted[0].frame) || ACTOR_SPILL(1u,mirror_wanted[1].frame);
+ #ifdef MOF_ALIS_MAGIC
+@@ -507,6 +523,9 @@
+                         ACTOR_SPILL(0u,mirror_later[0])|ACTOR_SPILL(1u,mirror_later[1]))) {
+         /* A fully resident set needs no scheduling, including a transition
+            to another pose already pinned in this owner's four slots. */
++#ifdef MOF_HAYATO_AIR_ATLAS
++        sprite_only:;
++#endif
+         uint8_t tag0=mirror_index.slots[0][mirror_wanted[0].frame];
+         uint8_t tag1=mirror_index.slots[1][mirror_wanted[1].frame];
+         if ((tag0&0xfcu)==4u && (tag1&0xfcu)==4u &&
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_request.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_request.inc
+@@ -27,7 +27,14 @@
+    private atlas shares keys with Alis, but its packet belongs only to P1. */
+ static void mirror_resolve_request(void)
+ {
+-    const MofMirrorFrame *frame = mirror_definition(request_owner, request_key);
++    const MofMirrorFrame *frame;
++    if (request_owner || duel.fighters[0].fighter==MOF_DUEL_ALIS) {
++        request_total=mirror_index.counts[request_key];
++        request_patterns=mirror_index.patterns[request_key];
++        request_bank=mirror_index.banks[request_key]+(request_owner ? MOF_MIRROR_COSTUME_BANKS : 0u);
++        return;
++    }
++    frame = mirror_definition(request_owner, request_key);
+     request_total = frame->count;
+     request_patterns = frame->address + 17u + 2u * request_total;
+     request_bank = frame->bank + (request_owner ? MOF_MIRROR_COSTUME_BANKS : 0u);
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
+@@ -1,3 +1,4 @@
++#include "../inc/fighters_journey.h"
+ #ifdef MOF_ALIS_FEEDBACK
+ #include "../inc/alis_feedback.h"
+ #endif
+@@ -168,6 +169,9 @@
+     *next = impact;
+ }
+
++#ifdef MOF_JOURNEY
++void mirror_write_probe(void);
++#else
+ static MIRROR_PROBE_INLINE void mirror_write_actor(volatile uint8_t *out, uint8_t player, const MirrorView *want)
+ {
+     const MofDuelFighter *actor = &duel.fighters[player];
+@@ -218,6 +222,7 @@
+     mof_duel_trace[4] = stamp + 1u;
+ }
+
++#endif
+ static void mirror_reset(void)
+ {
+     uint8_t player;
+@@ -422,11 +427,19 @@
+     load_hud_tiles();
+ #if defined(MOF_ALIS_CHAPTER)
+     mof_chapter_arena();
++#ifdef MOF_JOURNEY
++    SMS_mapROMBank(MOF_JOURNEY);
++    alis_score_init();
++#endif
+ #else
+     SMS_setNextTileatLoc(0u);
+     for (row = 0u; row < 24u; ++row)
+         for (col = 0u; col < 32u; ++col)
+             SMS_setTile(256u + mof_duel_bg_rows[row]);
++#endif
++#ifdef MOF_JOURNEY
++    sprite_budget=8;
++    preload_budget=10;
+ #endif
+     mirror_render_boot();
+     current_life[0] = current_life[1] = 255u;
+@@ -577,6 +590,21 @@
+                 SMS_mapROMBank(MOF_RULE_BANK);
+                 p1=mof_magic.pad[0]; p2=mof_magic.pad[1];
+             }
++#ifdef MOF_JOURNEY
++            if (mof_combat.brake[0]) --mof_combat.brake[0];
++            if (mof_combat.brake[1]) --mof_combat.brake[1];
++            if ((p1|p2)&12 || duel.body[0].motion.previous_horizontal ||
++                duel.body[1].motion.previous_horizontal || mof_combat.rush[0] || mof_combat.rush[1] ||
++                duel.body[0].motion.tap_left || duel.body[1].motion.tap_left) {
++                SMS_mapROMBank(MOF_JOURNEY);
++                if (duel.fighters[0].fighter==MOF_DUEL_ALIS &&
++                    ((p1&12) || duel.body[0].motion.previous_horizontal ||
++                     duel.body[0].motion.tap_left || mof_combat.rush[0])) p1=alis_rush(0,p1);
++                if ((p2&12) || duel.body[1].motion.previous_horizontal ||
++                    duel.body[1].motion.tap_left || mof_combat.rush[1]) p2=alis_rush(1,p2);
++                SMS_mapROMBank(MOF_RULE_BANK);
++            }
++#endif
+             if (mof_magic.locked[0]) mof_duel_commands_reset(&mirror_commands[0],magic_last_keys[0]);
+             else
+ #endif
+@@ -612,12 +640,14 @@
+         x2 = duel.fighters[1].x;
+         mof_runtime_phase = 1u;
+ #ifdef MOF_ALIS_MAGIC
+-        if (n1!=MOF_DUEL_NO_NORMAL || n2!=MOF_DUEL_NO_NORMAL || !ground_step(p1,p2))
++        if (duel.hitstop || n1!=MOF_DUEL_NO_NORMAL || n2!=MOF_DUEL_NO_NORMAL || !ground_step(p1,p2))
+ #endif
+             mof_duel_step_normal(&duel, p1, p2, n1, n2);
+         CHAPTER_LINE(1);
+-        mirror_walk(0u, x1);
+-        mirror_walk(1u, x2);
++        if (duel.fighters[0].x!=x1) mirror_walk(0u,x1);
++        else mirror_walk_dir[0]=mirror_walk_tick[0]=0;
++        if (duel.fighters[1].x!=x2) mirror_walk(1u,x2);
++        else mirror_walk_dir[1]=mirror_walk_tick[1]=0;
+ #if defined(MOF_ALIS_CHAPTER)
+         if (n1==MOF_DUEL_SUPER && duel.fighters[0].state==MOF_DUEL_ATTACK &&
+             duel.fighters[0].standing_normal==n1) {
+@@ -672,6 +702,18 @@
+             (mirror_next[1] == MIRROR_EMPTY ||
+              (mirror_later[1] == MIRROR_EMPTY && !(p2 & (MOF_DUEL_ONE | MOF_DUEL_TWO)))))
+             mirror_forecast_impact(0u, &mirror_next[1], &mirror_later[1]);
++#ifdef MOF_JOURNEY
++        /* Plan large spell packets before scheduling the inactive sprite
++           slots. Frozen fields reuse patterns and keep the full allowance. */
++        sprite_budget=8;
++        preload_budget=10;
++        if (mof_magic.live_step && mof_magic.busy) {
++            SMS_mapROMBank(MOF_MAGIC_BANK);
++            mof_magic_plan(&duel,16u-((duel.fighters[0].x+duel.fighters[1].x)>>4));
++            if (mof_magic.count>=9) sprite_budget=preload_budget=0;
++            else if (mof_magic.count>=5) sprite_budget=preload_budget=4;
++        }
++#endif
+         mirror_prepare();
+         CHAPTER_LINE(3);
+ #ifdef MOF_ALIS_MAGIC
+@@ -681,8 +723,14 @@
+             mof_magic.count=mof_magic.old_count;
+             memset(mof_magic.upload,0,mof_magic.count);
+         } else {
++#ifdef MOF_JOURNEY
++        if (mof_magic.live_step && mof_magic.busy) {
++            /* Already planned with the current camera before mirror_prepare. */
++        } else
++#endif
+         if (mof_magic.busy
+ #ifdef MOF_ALIS_COMBAT
++            || mof_combat.brake[0] || mof_combat.brake[1]
+             || (duel.hitstop && (mof_combat.spark[0] || mof_combat.spark[1])) ||
+             mof_combat.landing[0] || mof_combat.landing[1]
+ #endif
+@@ -700,7 +748,8 @@
+         if (duel.fighters[0].life!=current_life[0] || duel.fighters[1].life!=current_life[1]) prepare_hud();
+         else hud_count[0]=hud_count[1]=0;
+ #ifdef MOF_ALIS_MAGIC
+-        magic_prepare_life();
++        if (current_life[0]<=25 || current_life[1]<=25 || hud_count[0] || hud_count[1])
++            magic_prepare_life();
+         mof_chapter_stage_hud();
+ #endif
+         mof_cadence_lines[2] = SMS_getVCount();
+@@ -805,6 +854,9 @@
+ #endif
+         ++mof_presented_frame;
+         mof_runtime_phase = 3u;
++#ifdef MOF_JOURNEY
++        SMS_mapROMBank(MOF_JOURNEY);
++#endif
+         mirror_write_probe();
+         CHAPTER_LINE(4);
+ #if defined(MOF_ALIS_CHAPTER)
+--- a/SMS_projects/master_of_fighters/src/duel_motion_step.inc
++++ b/SMS_projects/master_of_fighters/src/duel_motion_step.inc
+@@ -8,6 +8,9 @@
+ {
+     int16_t previous_vy = motion->vy;
+     motion->y += motion->vy;
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++    if (gravity==10 && previous_vy>=0) gravity=12;
++#endif
+     motion->vy += gravity;
+     if (motion->y >= 0) {
+         motion->y = motion->vy = 0;
+--- a/SMS_projects/master_of_fighters/src/duel_rules.c
++++ b/SMS_projects/master_of_fighters/src/duel_rules.c
+@@ -448,6 +448,7 @@
+             return;
+         }
+         if (mof_combat.fall[player]==MOF_COMBAT_HARD) mof_combat.landing[player]=8;
++        else mof_combat.brake[player]=4;
+ #endif
+         enter(duel, fighter, MOF_DUEL_DOWNED);
+     } else if (fighter->state == MOF_DUEL_DOWNED && age >=
+@@ -721,7 +722,7 @@
+     int16_t height_delta = motion->y - other->y;
+     int16_t speed_delta = motion->vy - other->vy;
+     int16_t projected_gravity = other->mode == MOF_MOTION_AIR ? 0 :
+-        (int16_t)alis->def->motion.gravity * (ALIS_CROSS_TICKS * (ALIS_CROSS_TICKS - 1) / 2);
++        (int16_t)(alis->def->motion.gravity==10 ? 12 : alis->def->motion.gravity) * (ALIS_CROSS_TICKS * (ALIS_CROSS_TICKS - 1) / 2);
+ #else
+     int16_t height_delta = motion->y, speed_delta = motion->vy;
+     const int16_t projected_gravity = ALIS_JUMP_GRAVITY * (ALIS_CROSS_TICKS * (ALIS_CROSS_TICKS - 1) / 2);
+@@ -779,7 +780,7 @@
+     target->hit_duration=heavy ? MOF_DUEL_HEAVY_HITSTUN : MOF_DUEL_LIGHT_HITSTUN;
+ #ifdef MOF_ALIS_COMBAT
+     if (!landed) target->hit_duration=heavy ? 9u : 5u;
+-    mof_combat.spark[victim]=landed ? (heavy ? 2u : 1u) : 0u;
++    mof_combat.spark[victim]=landed ? (heavy ? 2u : 1u) : 3u;
+ #endif
+     freeze_impact(duel,victim,heavy,landed);
+ }
+@@ -832,6 +833,9 @@
+         (flags&(MOF_EFFECT_SHOVE|MOF_MOVE_HEAVY)) ? 2 : 1);
+ #endif
+     impact_timing(duel,victim,flags&(MOF_EFFECT_FINISH|MOF_MOVE_HEAVY),!guard);
++#ifdef MOF_ALIS_COMBAT
++    if (!guard && mof_magic.palma[attacker]==MOF_PALMA_GOLD_HIT) duel->hitstop=15;
++#endif
+     target->held=target->guarding=0;
+     if (guard) {
+         target->reaction=MOF_REACT_GUARD_STAND+guard-1u;
+@@ -951,6 +955,12 @@
+ #endif
+                   result==MOF_DUEL_LANDED);
+ #endif
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++    if (result==MOF_DUEL_LANDED && source->fighter==MOF_DUEL_ALIS && source->standing_normal==2u) {
++        if (duel->hitstop<7u) duel->hitstop=7u;
++        target->hit_duration=14u;
++    }
++#endif
+     target->held = target->guarding = 0u;
+     if (result == MOF_DUEL_LANDED) {
+         uint8_t amount = damage[source->fighter];
+--- a/SMS_projects/master_of_fighters/src/fighter_alis.inc
++++ b/SMS_projects/master_of_fighters/src/fighter_alis.inc
+@@ -123,8 +123,12 @@
+
+ static const MofFighterDef mof_fighter_alis = {
+     alis_moves,
+-    /* Jump arc only: walking still goes through the two-body solver. */
++    /* Q12.4 jump and dash. The two-body solver owns walking. */
++#if defined(MOF_ALIS_MATCHUP) && MOF_ALIS_MATCHUP == 2
++    {0,0,48,0,0,0,96,142,10,8,0,10},
++#else
+     {0u, 0u, 0u, 0u, 0u, 0u, 96u, 234u, 24u, 0u, 0u, 0u},
++#endif
+     /* stand, crouch, folding, air, air_braced */
+     {-11,-53,13,-3}, {-11,-33,11,-2}, {-13,-40,11,-2}, {-12,-46,11,-4}, {-12,-46,11,-15},
+     34u,           /* neck: head hits overlap above 34 px */
+--- a/SMS_projects/master_of_fighters/src/fighters_journey.c
++++ b/SMS_projects/master_of_fighters/src/fighters_journey.c
+@@ -195,3 +195,35 @@
+     mof_runtime_phase=0;
+ }
+ #endif
++
++#ifdef MOF_JOURNEY
++#include "../inc/duel_probe.h"
++#include <string.h>
++extern MofDuel duel;
++typedef struct { uint8_t frame,x; int8_t y; } MirrorView;
++extern MirrorView mirror_wanted[2], mirror_display[2];
++extern volatile uint8_t __at(0xC770) mof_duel_trace[74];
++extern volatile uint8_t __at(0xC7C8) mof_mirror_reaction[2];
++extern volatile uint8_t __at(0xC7CA) mof_mirror_action[2];
++#define MIRROR_EMPTY 255u
++void mirror_write_probe(void)
++{
++    uint8_t stamp=mof_duel_trace[4]|1u;
++    mof_duel_trace[4]=stamp;
++    mof_duel_probe_word(mof_duel_trace+6,duel.tick);
++#define player 0
++#include "alis_trace_actor.inc"
++#undef player
++#define player 1
++#include "alis_trace_actor.inc"
++#undef player
++    mof_duel_trace[4]=stamp+1u;
++}
++#endif
++
++#ifdef MOF_JOURNEY
++#include "../inc/alis_magic.h"
++#include "../inc/duel_combat.h"
++#include "alis_score.inc"
++#include "alis_rush.inc"
++#endif

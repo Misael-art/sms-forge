@@ -1,0 +1,12 @@
+--- a/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
++++ b/SMS_projects/master_of_fighters/src/duel_mirror_round.inc
+@@ -87,7 +87,8 @@
+         return MOF_DUEL_NO_NORMAL;
+     action = buttons == MOF_DUEL_ONE ? 0u : 2u;
+     if (input->hold_age[action >> 1] >=
+-        (mirror_posture[player] == MOF_INPUT_AIRBORNE ? MIRROR_AIR_HOLD - 1u : MOF_DUEL_HOLD - 3u))
++        (mirror_posture[player] == MOF_INPUT_AIRBORNE ? MIRROR_AIR_HOLD - 1u :
++         (actor->fighter == MOF_DUEL_ALIS ? MOF_DUEL_HOLD - 1u : MOF_DUEL_HOLD - 3u)))
+         ++action;
+     action += mirror_posture[player] * 4u;
+ #ifdef MOF_HAYATO_VERSUS_PILOT

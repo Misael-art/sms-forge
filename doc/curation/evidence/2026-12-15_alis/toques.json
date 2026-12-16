@@ -1,0 +1,203 @@
+{
+  "schema": "sms_fighter_continuity_v1",
+  "strikes": {
+    "rom": "1b9be5118daba515b77d31022162de9870ce2ae03ae1526fbbaea2688d8c4d31",
+    "port": 1,
+    "session": {
+      "path": "out/qa/fighters_title/controle_toque/session.json",
+      "sha256": "2750ad14482144a2e3db4ac4addfab9b622f73c91539e2cda41aac6fcbb7a4a6"
+    },
+    "trace": {
+      "path": "out/qa/fighters_title/controle_toque/toques.json",
+      "sha256": "8e0508e880fdaed2ace708a8a325e2651738e49134dcf8bc07dfa241a56fd38a"
+    },
+    "pad": {
+      "path": "out/qa/fighters_title/controle_toque/front.inputs",
+      "sha256": "3795df7cf20022b12ff43cd2e14f10f9fe6cf3bab2866e38d685da51f12c58f9"
+    },
+    "cases": [
+      {
+        "start": 65,
+        "keys": 16,
+        "held_vdp": 1,
+        "move": 0,
+        "attack_vdp": [
+          0,
+          3
+        ],
+        "active_vdp": [
+          0,
+          9
+        ]
+      },
+      {
+        "start": 137,
+        "keys": 32,
+        "held_vdp": 1,
+        "move": 2,
+        "attack_vdp": [
+          0,
+          3
+        ],
+        "active_vdp": [
+          0,
+          13
+        ]
+      },
+      {
+        "start": 212,
+        "keys": 16,
+        "held_vdp": 2,
+        "move": 0,
+        "attack_vdp": [
+          0,
+          4
+        ],
+        "active_vdp": [
+          0,
+          10
+        ]
+      },
+      {
+        "start": 283,
+        "keys": 32,
+        "held_vdp": 2,
+        "move": 2,
+        "attack_vdp": [
+          0,
+          4
+        ],
+        "active_vdp": [
+          0,
+          12
+        ]
+      },
+      {
+        "start": 360,
+        "keys": 16,
+        "held_vdp": 3,
+        "move": 0,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          11
+        ]
+      },
+      {
+        "start": 433,
+        "keys": 32,
+        "held_vdp": 3,
+        "move": 2,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          13
+        ]
+      },
+      {
+        "start": 510,
+        "keys": 16,
+        "held_vdp": 4,
+        "move": 1,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          15
+        ]
+      },
+      {
+        "start": 592,
+        "keys": 32,
+        "held_vdp": 4,
+        "move": 3,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          15
+        ]
+      },
+      {
+        "start": 870,
+        "keys": 24,
+        "held_vdp": 2,
+        "move": 1,
+        "attack_vdp": [
+          0,
+          2
+        ],
+        "active_vdp": [
+          0,
+          16
+        ]
+      },
+      {
+        "start": 968,
+        "keys": 40,
+        "held_vdp": 2,
+        "move": 3,
+        "attack_vdp": [
+          0,
+          2
+        ],
+        "active_vdp": [
+          0,
+          12
+        ]
+      },
+      {
+        "start": 1060,
+        "keys": 16,
+        "held_vdp": 47,
+        "move": 1,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          17
+        ]
+      },
+      {
+        "start": 1170,
+        "keys": 32,
+        "held_vdp": 48,
+        "move": 3,
+        "attack_vdp": [
+          0,
+          5
+        ],
+        "active_vdp": [
+          0,
+          17
+        ]
+      },
+      {
+        "start": 1720,
+        "keys": 24,
+        "held_vdp": 2,
+        "move": 1,
+        "attack_vdp": [
+          0,
+          2
+        ],
+        "active_vdp": [
+          0,
+          12
+        ]
+      }
+    ]
+  }
+}

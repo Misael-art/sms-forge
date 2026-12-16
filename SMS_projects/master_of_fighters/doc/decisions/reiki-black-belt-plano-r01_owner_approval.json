@@ -1,0 +1,29 @@
+{
+  "schema": "sms_artifact_decision_v1",
+  "artifact_id": "reiki-black-belt-plano-r01",
+  "character_id": "black_belt_karateka",
+  "scope": "planning_sheet",
+  "decision": "approved",
+  "actor_role": "owner",
+  "actor": "project_owner",
+  "date": "2026-12-14",
+  "source_note": "Ao receber o plano R1 de Reiki, o proprietário respondeu “Aprovado. Registre o plano”.",
+  "approval_scope": "Plano R1 de Reiki (Black Belt), com 22 ações e proposta de ensaio do Direto de Base. Valores de balanceamento aguardam medição. Não abrange a prancha V2, sprites, implementação, equivalência editorial ou aceite da ROM.",
+  "files": [
+    {
+      "role": "document",
+      "path": "doc/ficha_tecnica_reiki_r1.docx",
+      "sha256": "4594a0f4d6767da77b82512be1d75e61c25a17f61f3cebd589f53069083546fc"
+    },
+    {
+      "role": "command_list",
+      "path": "doc/command-list-reiki-r1.md",
+      "sha256": "e37d37d649e6a7dc6966d18587e8d293818b526b95aa772373c7683ca23011d4"
+    },
+    {
+      "role": "contract",
+      "path": "doc/ficha_tecnica_reiki_r1.json",
+      "sha256": "e75cb59a2ae6863d7b9ee5dab2c15bf462ac97371ba23bc32ebd9150967d95d5"
+    }
+  ]
+}

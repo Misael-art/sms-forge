@@ -1,0 +1,32 @@
+--- a/SMS_projects/master_of_fighters/src/alis_chapter.c
++++ b/SMS_projects/master_of_fighters/src/alis_chapter.c
+@@ -272,9 +272,16 @@
+ #ifdef MOF_DEDICATION
+     const uint8_t *payload;
+ #endif
++#ifdef MOF_ALGOL_OFFICIAL
++    extern volatile uint16_t mof_mundos_tick;
++    mof_mundos_tick=0;
++#endif
+     load_page(MOF_RETRODEV_INTRO_PAGE);
+     SMS_mapROMBank(MOF_RETRODEV_CODE_BANK);
+     mof_retrodev_intro();
++#ifdef MOF_ALGOL_OFFICIAL
++    if (SMS_getKeysStatus() & (PORT_A_KEY_1|PORT_A_KEY_2)) return;
++#endif
+ #ifdef MOF_DEDICATION
+     payload=load_page(MOF_DEDICATION_PAGE);
+     UNSAFE_SMS_VRAMmemcpy(0x3000u,payload,1536u);
+--- a/SMS_projects/master_of_fighters/src/mundos_native.inc
++++ b/SMS_projects/master_of_fighters/src/mundos_native.inc
+@@ -227,6 +227,10 @@
+     uint16_t frame;
+     SMS_displayOff();
+     SMS_disableLineInterrupt();
++#ifdef MOF_ALGOL_OFFICIAL
++    /* A dedication cut still owns the current pad edge. */
++    if (buttons) return;
++#endif
+ #ifdef NATIVE_DRAW_START
+     native_draw_encounter();
+ #endif

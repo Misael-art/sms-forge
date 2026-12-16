@@ -1,0 +1,45 @@
+{
+  "schema": "character_sheet_v1",
+  "character": "Dr. Ferdinand Social",
+  "edition": "D2",
+  "docx": {
+    "path": "doc/ficha_tecnica_dr_social_d2.docx",
+    "sha256": "e3e00dfee6211cfd0141ee9ca97d41497a6a6add6e785eda42e756104a5195d0"
+  },
+  "pdf": {
+    "path": "out/qa/social_plano_d2/ficha_tecnica_dr_social_d2.pdf",
+    "sha256": "2da3401687cb47502916b598bf0d42b7832016efcd128099c5e0bd9a824fd022"
+  },
+  "figures": {
+    "1": {
+      "blip": "ddce2f5a302dd679610c1b0eb915ce10718a5df852f80e4a78af18db33426644"
+    }
+  },
+  "reference": {
+    "path": "data/source_art/concept_art/dr_social/dr_social_model_sheet_cps2_alpha_cel_v4.png",
+    "sha256": "ddce2f5a302dd679610c1b0eb915ce10718a5df852f80e4a78af18db33426644"
+  },
+  "command_list": {
+    "path": "doc/command-list-dr-social-d2.md",
+    "sha256": "cc27e2cbd8eee7c14937335931a0b715a0a61e1e2bb16baf980daf6f4c2d0cd1"
+  },
+  "scope": "Proposta de 15/12/2026. O plano preserva as seis ações da D1 e propõe 18 novas. O congelamento dos sprites de 04/11 continua vigente. Sem encomenda de arte, implementação ou prova em ROM.",
+  "actions": 24,
+  "pages": 34,
+  "baseline": {
+    "path": "doc/ficha_tecnica_dr_social_d1.json",
+    "sha256": "be77c498395868ca33b63f166fd8c2e8dbedd9d0fdd5deb557988577bd0489c7"
+  },
+  "preserved_actions": [
+    "P01",
+    "B01",
+    "P02",
+    "E01",
+    "E02",
+    "S01"
+  ],
+  "freeze": {
+    "path": "doc/decisions/dr-social-ingame-freeze_owner_direction_20261104.json",
+    "sha256": "197f10007aa5b26c9e14929c9c1c8d844533b766b3c590496871285ca354ab8f"
+  }
+}

@@ -1,0 +1,29 @@
+--- a/SMS_projects/master_of_fighters/src/alis_chapter.c
++++ b/SMS_projects/master_of_fighters/src/alis_chapter.c
+@@ -173,7 +173,7 @@ void mof_chapter_theme(uint16_t song)
+ #ifdef MOF_ALIS_MATCHUP
+     battle_stop();
+     if (chapter.music && battle_p2==MOF_DUEL_ALIS && song==mof_presentation->battle_song) {
+-        battle_start();
++        battle_start(1);
+         return;
+     }
+ #endif
+@@ -210,7 +210,7 @@ static const uint8_t *load_page(uint8_t page)
+     SMS_mapROMBank(page);
+     length=*(const uint16_t *)data;
+     SMS_loadBGPalette(data+2);
+-#ifdef MOF_ALIS_MAGIC
++#if defined(MOF_ALIS_MAGIC) && !defined(MOF_ALGOL_OFFICIAL)
+     /* The Lutz brow tiles use a stationary gold palette during lightning. */
+     if (page==MOF_GUARDIANS_PAGE+2u) SMS_loadSpritePalette((const uint8_t *)0xbff0);
+ #endif
+@@ -473,7 +473,7 @@ void mof_story_theme(uint8_t bank,const void *score)
+     mof_story_music_bank=0;
+     if (chapter.music && bank) {
+         mof_story_music_bank=bank;
+-        if (bank==MOF_BATTLE_BANK) battle_start();
++        if (bank==MOF_BATTLE_BANK) battle_start(0);
+         else {
+             SMS_mapROMBank(bank);
+             PSGPlay((void *)score);
