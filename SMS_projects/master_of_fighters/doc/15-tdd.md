@@ -1,5 +1,37 @@
 # 15-tdd — master_of_fighters
 
+## V005 · Passos em Palma
+
+O banco 63 lê os toques depois dos comandos especiais e antes da física.
+Perfis de Alis e Hayato usam velocidades iniciais Q12.4 de 64 e 80.
+O avanço aplica 6×4 + 4×3 + 2×2 e o recuo 4×5 + 2×3 + 2×2 px.
+A trajetória respeita os pivôs e as bordas. O peso é um contador do
+caminhante em contato no banco 60. Ambos os ciclos de passada continuam
+durante os dois passos de resistência. O estado adicional ocupa 10 bytes
+no bloco C880, reiniciado por round.
+
+[Partículas de solo](../src/palma_dust.inc). Cinco padrões autorais de
+efeito em 361, 363–365 e 371, livres no mapa de Palma do banco 38.
+Na linha 17, a base 263 usa a tinta 9. As duas marcas do avanço usam
+três células cada e o bit 9 de espelhamento horizontal da PNT quando
+o lutador olha para a esquerda. Custo de até seis escritas por lado
+na troca da origem, nenhuma entrada adicional na SAT. A fila é a do HUD.
+A composição de magia tem prioridade. Conferir de novo os índices e a
+linha de base antes de mudar o mapa de Palma.
+
+[Contador de golpes](../src/alis_score.inc). A lógica de dano mantém
+`combo_received` na vítima. O HUD lê o valor pelo índice do atacante,
+mantém P1 nas colunas 2 a 5 e P2 nas colunas 26 a 29 da linha 3,
+independentemente da orientação. Até quatro entradas na fila por lado,
+com nova tentativa se faltar espaço. O padrão 368 recompõe o céu.
+Os dois pássaros usam a linha 4 em Palma. O medidor SUPER mantém a linha 2.
+
+[Teste nativo](../tools/test_alis_control.c) e
+[replay com dois controles](../tools/fighters_title/prova_passos_v005.py).
+O [delta de integração](../tools/fighters_title/movimento-v005.patch)
+documenta apenas a mudança sobre as fontes locais da V005 de áudio.
+Ele já foi aplicado neste checkout.
+
 ## V005 · Transições sonoras
 
 [Atalho na árvore de produção](../tools/fighters_title/atalho-v005.patch).

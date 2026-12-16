@@ -9,4 +9,12 @@
 #include "../inc/alis_feedback.h"
 #endif
 #include "alis_magic_input.inc"
+#include "../inc/fighters_journey.h"
+#if defined(MOF_JOURNEY) && defined(__SDCC)
+#include "SMSlib.h"
+#include "../inc/duel_combat.h"
+extern MofDuel duel;
+#include "alis_rush.inc"
+#include "palma_dust.inc"
+#endif
 #endif

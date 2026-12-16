@@ -21,6 +21,15 @@ def record():
     origin=addr('PSGMusicStatus')
     size=0xc7f8-origin
     assert 0<size<=256 and addr('PSGMusicStart')==origin+1
+    rows=record_pads(inputs,origin,commands)
+    check_cuts(rows,report["jornada"]["cuts"])
+
+
+def record_pads(inputs,origin,commands):
+    """Store both pads, the RAM range ending at C7F8, framebuffer and isolated PCM."""
+    count=len(inputs)//2
+    size=0xc7f8-origin
+    assert len(inputs)==2*count and 0<size<=256
     spool=r.s/'evidence'
     (spool/'jornada.inputs').write_bytes(inputs)
     _,m=em.load(r.s)
@@ -66,6 +75,10 @@ def record():
         probe=origin,lead=lead,peak=_peak(data),route=m['audio_route'],cuts=cuts)
     print('Cortes',cuts,flush=True)
     save()
+    return rows
+
+
+def check_cuts(rows,cuts):
     # No cadence borrowed from the opening, even for the first visible frame.
     logo=[int.from_bytes(b[1:3],'little') for _,b in rows if b[-11]==5]
     assert len(logo)>130 and len(set(logo))==1
@@ -125,18 +138,19 @@ def route():
     if 'fps' in args:r.fps('arena_fps',3.6)
 
 
-r.s=em.start(r.rom,ttl=360,sms_fm='fm' in args)
-report['session']=r.s.name
-try:
-    route()
-    snap('final')
-    if 'fps' not in args:
-        bundle=em.publish(r.s,'final.png',r.P/'out/evidence/sessions')
-        ok,reason=em.check_bundle(bundle)
-        assert ok,reason
-        report['bundle']=str(bundle.relative_to(r.P))
-finally:
-    report['cleanup']=em.close_session(r.s)
-    report['closed']=em.load(r.s)[1]['state']
-    save()
-    assert report['closed']=='closed'
+if __name__=='__main__':
+    r.s=em.start(r.rom,ttl=360,sms_fm='fm' in args)
+    report['session']=r.s.name
+    try:
+        route()
+        snap('final')
+        if 'fps' not in args:
+            bundle=em.publish(r.s,'final.png',r.P/'out/evidence/sessions')
+            ok,reason=em.check_bundle(bundle)
+            assert ok,reason
+            report['bundle']=str(bundle.relative_to(r.P))
+    finally:
+        report['cleanup']=em.close_session(r.s)
+        report['closed']=em.load(r.s)[1]['state']
+        save()
+        assert report['closed']=='closed'

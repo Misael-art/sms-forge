@@ -1,5 +1,25 @@
 # 11-gdd — master_of_fighters
 
+## V005 · Distância e contato em Palma
+
+Dois toques horizontais na mesma direção com uma soltura entre eles
+ativam o deslocamento rápido. A frente é a direção do rival. A janela é
+de dez atualizações de luta. Sem obstáculo, o segundo toque dispara 40 px
+de avanço em 12 atualizações ou 30 px de recuo em oito. O passo do
+primeiro toque é separado. Recuar cria espaço e continua vulnerável.
+A sequência com botão mantém prioridade para a técnica do lutador.
+
+Na caminhada frontal contra o rival em repouso, o par se move 1 px a cada
+três atualizações. Mantém 24 px entre os pivôs. Soltar a direção, chegar
+à borda ou encontrar resistência interrompe o arrasto. O dash para no
+contato. Segurar a frente depois dele passa à caminhada.
+
+O primeiro acerto fica sem texto. O contador surge em `2 HITS`, no alto
+à esquerda para P1 e à direita para P2. A posição é fixa mesmo depois
+da troca de lados. A guarda interrompe a sequência. Depois da recuperação,
+o último total permanece por 36 atualizações para leitura. Um novo golpe
+isolado apaga a contagem anterior.
+
 ## V005 · Do título à luta
 
 O botão 1 ou 2 durante a vinheta, a dedicatória ou a montagem vai direto

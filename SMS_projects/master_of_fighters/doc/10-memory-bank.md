@@ -1,5 +1,39 @@
 # 10-memory-bank — master_of_fighters
 
+## 15/12/2026 · V005 · Movimento em Palma e contagem de golpes
+
+[ROM oficial](../out/rom/master_of_fighters.sms) · [cópia](../changelog/roms/build_v005_passos/rom.sms) · [decisão e medidas](decisions/2026-12-15_passos_v005.json)
+
+SHA-256 `e606cfb8a416c2119c7c1d690953d815a0d8b98ee537131985f351a7ad8a0c14`. [Retorno à V005 de áudio](../changelog/roms/build_v005_audio/rom.sms).
+A ROM incorpora o avanço de 40 px, o recuo de 30 px, as duas marcas de poeira,
+o arrasto de 1 px a cada três atualizações e o placar de combos fixo por jogador a partir de 2 HITS.
+Os testes nativos também cobrem a inversão de lados e duas casas no placar.
+
+- [Dois controles](../out/qa/mof_passos/hits/session.json). P1 deslocou o
+  par de [167, 191] a [181, 205]. A soltura manteve
+  [181, 205]. Na borda, [187, 211]. P2 trouxe os dois a
+  [155, 179]. [P1](../out/qa/mof_passos/hits/p1_2hit.png) e
+  [P2](../out/qa/mof_passos/hits/p2_2hit.png) fizeram dois acertos,
+  com leitura das células de VRAM e retirada do indicador.
+- [Emulicious nominal](../out/qa/mof_passos/filme/jornada-sms.mp4) e
+  [campos](../out/qa/mof_passos/filme/trajeto.json). Separação mínima de 24 px
+  na caminhada e de 22 px na reação visual ao impacto.
+  A reação desloca o desenho da vítima em até 2 px. A sonda de VBlank
+  registrou 0 estouros. As duas sessões foram encerradas.
+- [Verificação do placar](../out/qa/mof_passos/filme/placar.json).
+  O primeiro acerto de cada controle ficou sem texto. O segundo abriu
+  o indicador no canto do jogador que atacou, sem mudar o canto do rival.
+  [Lições](retrospectiva-movimento-palma-v005.md) e
+  [próxima revisão de Hayato](prompt-revisao-hayato-kenseiden.md).
+- Versus em repouso registrou 59,228 e 59,181 FPS.
+  No replay, ida 58,754, volta 59,964, dash 57,458, p1 52,476, p2 53,861, rota 57,923 FPS. Usar as janelas sem arredondamento no JSON.
+  **Desempenho reprovado** na rota. O [registro de prazos](../out/qa/mof_passos/filme/prazos.json)
+  mostra 51 intervalos sem apresentação nova. O maior atraso foi de
+  2 campos consecutivos, nas amostras [751, 787, 1422, 1458]. Revisar o custo de
+  contato e o preparo dos padrões antes de aceitar o desempenho.
+  O áudio isolado passou na amostra. O ganho de escuta do vídeo é 8×.
+  A integração é para desenvolvimento. A revisão humana continua pendente.
+
 ## 15/12/2026 · V005 · Áudio da abertura ao primeiro round
 
 [ROM oficial](../out/rom/master_of_fighters.sms) · [arquivo](../changelog/roms/build_v005_audio/rom.sms) · [decisão e medições](decisions/2026-12-15_mix_final_v005.json)

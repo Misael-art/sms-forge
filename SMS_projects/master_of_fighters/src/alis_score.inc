@@ -26,25 +26,28 @@ void alis_score_init(void)
     shown[0]=shown[1]=super_phase[0]=super_phase[1]=combo_tail[0]=combo_tail[1]=0;
 }
 
+/* Row 3 stays in screen space. Ownership is by controller, not facing.
+   A solitary blow never opens the counter. After recovery leave the last
+   multi-hit total readable, then restore the solid sky under each gauge. */
 void alis_score(void)
 {
     uint8_t i;
     if (!shown[0] && !shown[1] && chapter.combo[0]<2 && chapter.combo[1]<2 &&
         !super_phase[0] && !super_phase[1] && chapter.meter[0]<8 && chapter.meter[1]<8) return;
     for(i=0;i<2;++i) {
-        uint8_t hits=chapter.combo[i],x=i ? 19 : 9;
+        uint8_t hits=chapter.combo[i],x=i ? 26 : 2;
         uint8_t phase=chapter.meter[i]==8 ? 1+((chapter.subsecond>=15 && chapter.subsecond<30) || chapter.subsecond>=45) : 0;
-        if(hits>=2) combo_tail[i]=24;
+        if(hits>=2) combo_tail[i]=36;
         else if(!hits && combo_tail[i]) {
             --combo_tail[i];
             hits=shown[i];
         } else hits=combo_tail[i]=0;
         if(hits!=shown[i] && mof_chapter_pnt.count<=2*MAGIC_TILES+11) {
-            chapter_cell(x,2,hits>=10 ? 420+hits/10 : 430);
-            chapter_cell(x+1,2,hits ? 420+hits%10 : 430);
+            chapter_cell(x,3,hits>=10 ? 420+hits/10 : 368);
+            chapter_cell(x+1,3,hits ? 420+hits%10 : 368);
             if(!hits || !shown[i]) {
-                chapter_cell(x+2,2,hits ? 265 : 430);
-                chapter_cell(x+3,2,hits ? 266 : 430);
+                chapter_cell(x+2,3,hits ? 265 : 368);
+                chapter_cell(x+3,3,hits ? 266 : 368);
             }
             shown[i]=hits;
         }

@@ -1,5 +1,27 @@
 # 13-spec-cenas — master_of_fighters
 
+## V005 · Palma, deslocamento e leitura da sequência
+
+O plano de 256 × 192 conserva o chão em Y=144. Entre X=44 e X=211,
+o contato de dois lutadores de pé exige separação de 24 px. Os testes
+de bordo devem incluir o empurrão nos dois sentidos e a soltura antes
+da parede. A animação continua nos dois passos de esforço entre avanços.
+
+| Elemento | Área reservada | Composição |
+| --- | --- | --- |
+| Combo P1 | X=16–47, Y=24–31 | Quatro células do fundo, da dezena até HITS |
+| Combo P2 | X=208–239, Y=24–31 | Mesmo tamanho, fixo no canto oposto |
+| Pássaros | Y=32–39 | Duas aves afastadas, fora dos indicadores |
+| Poeira | Y=136–143 | Até três células por marca, seis escritas numa troca de origem por lutador |
+
+O primeiro golpe fica sem texto. Testar P1 acertando no canto direito e
+P2 no esquerdo. A fila de 47 comandos é compartilhada com efeitos, ambiente
+e medidores. A marca usa cinco padrões de 32 bytes pré-carregados sem novo
+sprite. O [TDD](15-tdd.md) detalha os índices e a
+[retrospectiva](retrospectiva-movimento-palma-v005.md) orienta a regressão.
+A contagem de escritas é um limite de projeto. A aprovação de desempenho
+depende da medição de cada janela do replay.
+
 ## Guardiões de Algol · planos sustentados de 15/12/2026
 
 Janela de 224 × 112 em 256 × 192 NTSC. Oito planos de Alis e seus aliados, mais a reação do defensor. Os 392 padrões exatos da ilustração substituem o agrupamento aproximado. Pico simulado de oito sprites por linha e 25 na SAT. [Relatório](../out/diagnostics/algol_sms04/report.json) · [Campos do Emulicious](../out/qa/algol_sms04/campos.json). A arena não participa do orçamento.

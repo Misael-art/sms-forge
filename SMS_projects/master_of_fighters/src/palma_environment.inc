@@ -7,7 +7,10 @@ static uint8_t flight_clock,flight[2],scanner;
 static void port_bird(uint8_t bird, uint8_t advance)
 {
     uint8_t phase=flight[bird], column=phase>>2;
-#if defined(MOF_PALMA_VERSIONS)
+#if defined(MOF_JOURNEY)
+    /* Keep the fixed hit-counter band clear. The birds are 17 columns apart. */
+    const uint8_t row=4;
+#elif defined(MOF_PALMA_VERSIONS)
     uint8_t row=active_arena==STAGE_CLASSIC_BANK ? 3u+bird : 3u;
 #elif defined(MOF_PORT_CLOUDS)
     const uint8_t row=3; /* Both birds circle in clear sky, 17 columns apart. */
